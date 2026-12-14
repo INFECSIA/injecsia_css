@@ -16,6 +16,10 @@
 - **Decision:** Limit responsive spacing prefixes (`sm`–`2xl`) to `0, 1, 2, 3, 4, 6, 8, 12, 16`.
 - **Rationale:** Keeps the full gzipped bundle (29.5 KB) well below the 50 KB budget in [`PROJECT_RULES.md`](PROJECT_RULES.md).
 
+## ADR-005: Single-Source Metadata & Zero-Dependency Quality Gates
+- **Decision:** Source all version/build/codename metadata from `package.json`, validate assembled CSS with `build/analyzers/css-analyzer.mjs` (AST, specificity, token cycles, SHA-256 hashes), and drive Chromium browser E2E/a11y/visual pixel-diff checks via Node 22 built-in CDP WebSocket helpers.
+- **Rationale:** Preserves `npm install`-free contributor setup while delivering real browser rendering and WCAG verification guarantees.
+
 ## Related Governance Documents
 
 - [`AGENTS.md`](AGENTS.md) · [`ARCHITECTURE.md`](ARCHITECTURE.md) · [`PROJECT_RULES.md`](PROJECT_RULES.md) · [`TASKS.md`](TASKS.md) · [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md)

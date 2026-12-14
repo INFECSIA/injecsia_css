@@ -15,3 +15,5 @@ jobs:
           node-version: "22"
       - name: Run full release verification
         run: node scripts/release.mjs
+      - name: Verify npm pack tarball contents
+        run: npm pack --dry-run

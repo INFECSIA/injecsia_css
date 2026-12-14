@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-      - name: Build, validate, audit, and test
+      - name: Clean build, validate, audit, unit, integration, and security tests
         run: npm run check
-      - name: Verify package exports
-        run: npm run package:check
+      - name: Verify package exports and npm pack dry-run
+        run: npm run package:check && npm pack --dry-run

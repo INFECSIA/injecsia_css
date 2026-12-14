@@ -441,18 +441,22 @@ sadələşdirilmiş görünüş alır.
 ## Build və test
 
 ```bash
-npm run build         # dist/ + docs/assets/animations.generated.js
-npm run dev           # http://localhost:3000/docs/
-npm test              # node:test unit + integration testləri
-npm run audit         # ölçü büdcələri, layer, coverage yoxlamaları
-npm run validate      # CSS balans, @import və JSON config yoxlamaları
-npm run package:check # package.json export yoxlaması
-npm run check         # build + validate + audit + test
+npm run build         # dist/ + quality-report.json + docs/assets/animations.generated.js
+npm run dev           # http://127.0.0.1:3000/docs/ (avtomatik build yoxlaması ilə)
+npm test              # unit + integration + security testləri
+npm run test:a11y     # Chromium WCAG 2.2 AA kontrast, klaviatura, DOM audit
+npm run test:e2e      # Chromium interaktiv komponent, responsive & RTL E2E
+npm run test:visual   # Chromium PNG pixel-diff vizual reqressiya
+npm run test:perf     # build və brauzer performans büdcələri
+npm run audit         # ölçü büdcələri, SHA-256, CSS AST & metadata yoxlamaları
+npm run validate      # CSS AST struktur, @import və JSON config yoxlamaları
+npm run package:check # package.json export & README import yoxlaması
+npm run check         # build + validate + audit + test + perf
 ```
 
-Build **sıfır asılılıqla** işləyir: `build/` CSS modullarını birləşdirir və
-minify edir, `generators/` isə spacing/responsive/animasiya utility-lərini
-generasiya edir. `npm install` lazım deyil.
+Build **sıfır asılılıqla** işləyir: `build/` CSS modullarını birləşdirir,
+AST keyfiyyət yoxlaması aparır və minify edir, `generators/` isə
+spacing/responsive/animasiya utility-lərini generasiya edir. `npm install` lazım deyil.
 
 ---
 
@@ -481,7 +485,7 @@ generasiya edir. `npm install` lazım deyil.
 
 ```bash
 npm run dev
-# → http://localhost:3000/docs/
+# → http://127.0.0.1:3000/docs/
 ```
 
 | Səhifə | Məzmun |
@@ -492,6 +496,7 @@ npm run dev
 | [`docs/animations.html`](docs/animations.html) | 104 animasiya qalereyası + axtarış |
 | [`docs/utilities.html`](docs/utilities.html) | utility referansı |
 | [`docs/themes.html`](docs/themes.html) | temalar, token kataloqu, layer-lər |
+| [`docs/COMPONENTS.md`](docs/COMPONENTS.md) | 13 komponentin CSS vs HTML vs JS kontraktları |
 | [`examples/`](examples/README.md) | 7 praktik HTML nümunəsi |
 
 ---

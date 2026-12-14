@@ -13,16 +13,20 @@ asılılıqsızdır — başlamaq üçün `npm install` lazım deyil.
 ```bash
 git clone <repo>
 cd injecsia
-npm run build         # dist/ və docs/assets/animations.generated.js
-npm run dev           # http://localhost:3000/docs/
-npm test              # node:test unit + integration testləri
-npm run validate      # CSS balans, @import və JSON yoxlamaları
-npm run audit         # ölçü büdcələri və struktur yoxlamaları
-npm run check         # build + validate + audit + test
+npm run build           # dist/, quality-report.json və animations.generated.js
+npm run dev             # http://127.0.0.1:3000/docs/
+npm test                # unit + integration + security testləri
+npm run test:a11y       # Chromium WCAG 2.2 kontrast, klaviatura və DOM audit
+npm run test:e2e        # Chromium komponent, responsive və tema testləri
+npm run test:visual     # Chromium PNG pixel-diff vizual reqressiya
+npm run validate        # CSS AST, @import və JSON yoxlamaları
+npm run audit           # ölçü büdcələri, SHA-256 və struktur yoxlamaları
+npm run check           # build + validate + audit + test + perf
 ```
 
-Build sıfır asılılıqla işləyir: `build/` modullarını birləşdirir,
-`generators/` isə spacing/responsive/animasiya utility-lərini yaradır.
+Qaydalar, adlandırma konvensiyaları və breaking-change siyasəti üçün
+[`ARCHITECTURE.md`](ARCHITECTURE.md) və [`docs/COMPONENTS.md`](docs/COMPONENTS.md)
+fayllarına baxın.
 
 ## Layihə quruluşu
 

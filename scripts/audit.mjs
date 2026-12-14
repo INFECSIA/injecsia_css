@@ -2,12 +2,15 @@
 /**
  * INJECSIA audit — quality gates that do not need a browser.
  *
- * Verifies bundle sizes against the published budgets, coverage counts,
- * layer structure, reduced-motion handling, and the documentation set.
+ * Verifies bundle sizes against the published budgets, metadata single source
+ * of truth, SHA-256 checksums, CSS quality report, layer structure,
+ * reduced-motion handling, and the documentation set.
  */
 import { readFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { META } from '../build/config/build.config.mjs';
+import { sha256 } from '../build/analyzers/css-analyzer.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -34,8 +37,10 @@ async function exists(file) {
 }
 
 async function main() {
-  const statsRaw = await readFile(path.join(DIST, 'stats.json'), 'utf8');
-  const stats = JSON.parse(statsRaw);
+  const stats = JSON.parse(await readFile(path.join(DIST, 'stats.json'), 'utf8'));
+  const qualityReport = JSON.parse(await readFile(path.join(DIST, 'quality-report.json'), 'utf8'));
+  const nav = JSON.parse(await readFile(path.join(DOCS, 'config', 'navigation.json'), 'utf8'));
+  const distPkg = JSON.parse(await readFile(path.join(DIST, 'package.json'), 'utf8'));
   const full = await readFile(path.join(DIST, 'injecsia.css'), 'utf8');
   const min = await readFile(path.join(DIST, 'injecsia.min.css'), 'utf8');
 
@@ -51,6 +56,7 @@ async function main() {
     'injecsia.components.css',
     'injecsia.layers.css',
     'stats.json',
+    'quality-report.json',
     'package.json',
   ];
 
@@ -65,6 +71,7 @@ async function main() {
     'animations.html',
     'utilities.html',
     'themes.html',
+    'COMPONENTS.md',
     'assets/demo.css',
     'assets/demo.js',
     'assets/animations.generated.js',
@@ -98,9 +105,53 @@ async function main() {
   check('layer declaration order', ordered && full.includes('@layer injecsia.reset,'));
 
   const pkg = JSON.parse(await readFile(path.join(ROOT, 'package.json'), 'utf8'));
-  check('package version 1.3.7', pkg.version === '1.3.7');
-  check('bundle identity banner', full.startsWith('/*! !NJECS!A v1.3.7 "Delta" build 3117'));
+  check(`package version matches META (${META.version})`, pkg.version === META.version);
+  check(
+    'single-source metadata synced across stats/docs/dist',
+    stats.version === META.version &&
+      stats.build === META.build &&
+      stats.codename === META.codename &&
+      nav.version === META.version &&
+      nav.build === META.build &&
+      nav.codename === META.codename &&
+      distPkg.version === META.version
+  );
+  check('prepack build hook configured', pkg.scripts?.prepack === 'npm run build');
+  check(
+    'bundle identity banner',
+    full.startsWith(`/*! ${META.displayName} v${META.version} "${META.codename}" build ${META.build}`)
+  );
   check('legacy prefixes removed', !full.includes('--u-') && !/\.u-[a-z]/.test(full));
+
+  // Verify SHA-256 bundle checksums match files on disk
+  let checksumsValid = Array.isArray(stats.files) && stats.files.length > 0;
+  for (const file of stats.files || []) {
+    const rawBuf = await readFile(path.join(DIST, file.name));
+    const minBuf = await readFile(path.join(DIST, file.min));
+    if (sha256(rawBuf) !== file.sha256 || sha256(minBuf) !== file.minSha256) {
+      checksumsValid = false;
+    }
+  }
+  check('bundle SHA-256 integrity checksums verified', checksumsValid);
+
+  // Verify CSS AST quality gates
+  const q = qualityReport.quality || {};
+  check(
+    'CSS AST zero duplicate declarations',
+    Array.isArray(q.duplicateDeclarations) && q.duplicateDeclarations.length === 0
+  );
+  check(
+    'CSS AST zero colliding selector rules',
+    Array.isArray(q.collidingRules) && q.collidingRules.length === 0
+  );
+  check(
+    'CSS AST zero undefined required tokens',
+    Array.isArray(q.tokens?.undefinedRequiredTokens) && q.tokens.undefinedRequiredTokens.length === 0
+  );
+  check(
+    'CSS AST zero circular token dependencies',
+    Array.isArray(q.tokens?.cycles) && q.tokens.cycles.length === 0
+  );
 
   const reset = await readFile(path.join(ROOT, 'src', 'foundations', 'reset', 'normalize.css'), 'utf8');
   const elements = await readFile(path.join(ROOT, 'src', 'elements', 'structure.css'), 'utf8');

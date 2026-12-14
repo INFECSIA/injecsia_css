@@ -13,8 +13,5 @@ function run(cmd, args) {
 }
 
 run('node', ['build/index.mjs']);
-run('node', ['scripts/validate.mjs']);
-run('node', ['scripts/audit.mjs']);
-run('node', ['scripts/package-check.mjs']);
-run('npm', ['test']);
+run('npm', ['run', 'test:all']);
 console.log('Release verification completed successfully.');

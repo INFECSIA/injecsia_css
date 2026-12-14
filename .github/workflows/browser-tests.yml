@@ -16,5 +16,5 @@ jobs:
           node-version: "22"
       - name: Build bundles
         run: npm run build
-      - name: Run E2E and visual contract tests
-        run: npm run test:e2e && node --test tests/visual/visual.spec.mjs
+      - name: Run headless Chromium E2E and PNG visual pixel-diff tests
+        run: npm run test:e2e && npm run test:visual

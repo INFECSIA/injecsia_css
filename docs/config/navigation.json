@@ -4,12 +4,30 @@
   "codename": "Delta",
   "build": "3117",
   "pages": [
-    { "path": "index.html", "title": "Sənəd" },
-    { "path": "elements.html", "title": "Elementlər" },
-    { "path": "attributes.html", "title": "Atributlar" },
-    { "path": "animations.html", "title": "Animasiyalar" },
-    { "path": "utilities.html", "title": "Utility" },
-    { "path": "themes.html", "title": "Temalar" }
+    {
+      "path": "index.html",
+      "title": "Sənəd"
+    },
+    {
+      "path": "elements.html",
+      "title": "Elementlər"
+    },
+    {
+      "path": "attributes.html",
+      "title": "Atributlar"
+    },
+    {
+      "path": "animations.html",
+      "title": "Animasiyalar"
+    },
+    {
+      "path": "utilities.html",
+      "title": "Utility"
+    },
+    {
+      "path": "themes.html",
+      "title": "Temalar"
+    }
   ],
   "examples": [
     "basic-html",

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -6,15 +7,19 @@ export const SRC = path.join(ROOT, 'src');
 export const DIST = path.join(ROOT, 'dist');
 export const DOCS = path.join(ROOT, 'docs');
 
+const pkg = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+const releaseMeta = pkg.injecsia || {};
+
 export const META = {
-  name: 'injecsia',
-  displayName: '!NJECS!A',
-  author: 'INFECSIA',
-  version: '1.3.7',
-  build: '3117',
-  codename: 'Delta',
-  license: 'MIT',
-  description: 'universal, classless-first CSS framework',
+  name: pkg.name,
+  displayName: releaseMeta.displayName || '!NJECS!A',
+  author: pkg.author || 'INFECSIA',
+  authorBrand: releaseMeta.authorBrand || '!NFECS!A',
+  version: pkg.version,
+  build: String(releaseMeta.build || '1'),
+  codename: releaseMeta.codename || 'Core',
+  license: pkg.license || 'MIT',
+  description: releaseMeta.tagline || 'universal, classless-first CSS framework',
 };
 
 export const BUDGETS = {

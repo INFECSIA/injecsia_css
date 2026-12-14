@@ -1,0 +1,1211 @@
+# INJECSIA CSS
+# EXTRA ULTRA PROFESSIONAL — FULL TECHNICAL AUDIT REPORT
+
+**Audit tarixi:** 14.12.2026  
+**Layihə:** INJECSIA CSS  
+**Versiya:** 1.3.7 — Delta  
+**Build:** 3117  
+**Müəllif:** INFECSIA  
+**Lisenziya:** MIT  
+**Audit obyekti:** `injecsia_css-main (1).zip`  
+**Audit rejimi:** Mənbə kodunun statik təhlili, build, test, paketləmə və təhlükəsizlik yoxlamaları.
+
+---
+
+# 1. İCRA XÜLASƏSİ — EXECUTIVE SUMMARY
+
+INJECSIA CSS geniş funksionallığa malik, modullaşdırılmış, generator əsaslı CSS framework layihəsidir.
+
+Layihənin əsas məqsədi semantik HTML elementlərini, HTML atributlarını, CSS utility siniflərini, design token-ləri, komponentləri, animasiyaları və responsive mexanizmləri vahid CSS ekosistemində birləşdirməkdir.
+
+Audit nəticəsində layihənin mühəndislik baxımından yaxşı qurulduğu, lakin Production istifadəsinə keçməzdən əvvəl həll edilməli mühüm məsələlərin olduğu müəyyən edildi.
+
+### Əsas nəticələr
+
+| Göstərici | Nəticə |
+|---|---:|
+| ZIP arxivindəki elementlər | 316 |
+| Mənbə faylları | 232 |
+| CSS mənbə faylları | 114 |
+| MJS faylları | 43 |
+| Build nəticəsi | PASS |
+| Əsas audit yoxlamaları | 53/53 PASS |
+| Unit və Integration testləri | 16/16 PASS |
+| Accessibility adlı testlər | 4/4 PASS |
+| E2E adlı testlər | 3/3 PASS |
+| Package check | PASS |
+| Utility və komponent sinifləri | 2 989 |
+| Animasiya keyframe-ləri | 107 |
+| Full CSS gzip | 29.5 KB |
+
+### Ən vacib aşkarlamalar
+
+1. Development server-də real olaraq təsdiqlənmiş Path Traversal təhlükəsizlik boşluğu.
+2. Təmiz mənbə arxivindən NPM paketinin hazırlanmasında `dist/` fayllarının buraxılması.
+3. Development server-in ilkin build prosesini avtomatik təmin etməməsi.
+4. E2E testlərinin real brauzer avtomatlaşdırması olmaması.
+5. Accessibility testlərinin faktiki WCAG uyğunluğunu təsdiqləməməsi.
+6. CSS sintaksis yoxlamasının tam CSS parser səviyyəsində olmaması.
+7. Buraxılış metadatasının müxtəlif fayllarda təkrarlanması.
+
+**İlkin hökm: Layihənin arxitekturası güclüdür, lakin təhlükəsizlik və release mexanizmləri üzrə düzəlişlər tələb olunur.**
+
+---
+
+# 2. LAYİHƏNİN STRUKTUR AUDİTİ
+
+Layihə təsadüfi CSS fayllarının bir yerə yığılması formasında deyil. Aydın modul bölgüsü və ayrıca build sistemi mövcuddur.
+
+Əsas qovluqlar:
+
+| Qovluq | Təyinat | Qiymətləndirmə |
+|---|---|---|
+| `src/` | Əsas CSS mənbələri | Çox yaxşı |
+| `build/` | Build və bundle sistemi | Çox yaxşı |
+| `generators/` | Avtomatik CSS generatorları | Çox yaxşı |
+| `scripts/` | Audit, validation, server və release | Yaxşı |
+| `docs/` | Sənədləşmə və nümayiş səhifələri | Yaxşı |
+| `examples/` | İstifadə nümunələri | Yaxşı |
+| `tests/` | Test infrastrukturu | Təkmilləşdirilməlidir |
+| `.github/` | CI/CD və repository konfiqurasiyası | Yaxşı |
+
+### 2.1 Mənbə kodunun bölgüsü
+
+| Fayl növü | Say |
+|---|---:|
+| CSS | 116 |
+| MJS | 43 |
+| Markdown | 22 |
+| YAML | 15 |
+| HTML | 14 |
+| JSON | 8 |
+| JS | 2 |
+| SVG | 2 |
+| Digər | 10 |
+| **Cəmi** | **232** |
+
+Qeyd: 116 CSS faylının 114-ü `src/` daxilində yoxlanılan mənbə CSS fayllarıdır.
+
+### Qiymətləndirmə
+
+Mənbə kodunun modullara bölünməsi düzgün qərardır. Bu struktur gələcəkdə yeni komponentlər, utility-lər, animasiyalar, tema mexanizmləri və responsive funksiyalar əlavə etməyə imkan verir.
+
+---
+
+# 3. CSS ARXİTEKTURASININ DƏRİNLİKLİ AUDİTİ
+
+Bu layihənin ən güclü tərəflərindən biri CSS Cascade Layers sistemidir.
+
+Layihədə 11 əsas layer müəyyən edilib:
+
+| № | Layer | Funksiya |
+|---|---|---|
+| 1 | `injecsia.reset` | CSS reset |
+| 2 | `injecsia.tokens` | Design token-lər |
+| 3 | `injecsia.base` | Əsas element stilləri |
+| 4 | `injecsia.elements` | HTML elementləri |
+| 5 | `injecsia.attributes` | HTML atributlarına əsaslanan stillər |
+| 6 | `injecsia.states` | İnteraktiv vəziyyətlər |
+| 7 | `injecsia.layout` | Layout mexanizmləri |
+| 8 | `injecsia.components` | UI komponentləri |
+| 9 | `injecsia.animations` | Animasiya sistemi |
+| 10 | `injecsia.utilities` | Utility sinifləri |
+| 11 | `injecsia.themes` | Tema və vizual dəyişikliklər |
+
+### Müsbət tərəflər
+
+- CSS prioritetlərinin idarə olunması üçün əvvəlcədən müəyyən edilmiş sistem mövcuddur.
+- Modullar arasında stil toqquşmalarının azaldılması nəzərdə tutulub.
+- Utility sinifləri komponent stillərindən ayrılıb.
+- Reset və base qaydaları ayrıca idarə olunur.
+- Tema dəyişiklikləri ayrıca layer-də saxlanılır.
+
+### Risklər
+
+Layer sisteminin mövcudluğu bütün CSS konfliktlərinin avtomatik həll edilməsi demək deyil.
+
+Aşağıdakılar real brauzer sınaqları ilə yoxlanmalıdır:
+
+- Eyni elementə bir neçə layer-dən stil tətbiqi.
+- Xarici CSS framework-lərlə inteqrasiya.
+- İstifadəçinin öz CSS qaydalarının üstünlüyü.
+- `!important` qaydalarının layer-lərlə qarşılıqlı təsiri.
+- Shadow DOM daxilində komponent istifadəsi.
+- Üçüncü tərəf komponentlərinin stilləri.
+
+**Qiymətləndirmə: 9.0/10**
+
+---
+
+# 4. DESIGN TOKEN SİSTEMİNİN AUDİTİ
+
+Layihədə `--inj-` prefiksli CSS custom properties sistemi mövcuddur.
+
+Əsas token kateqoriyaları:
+
+- Colors
+- Spacing
+- Radius
+- Typography
+- Shadows
+- Sizing
+- Transitions
+- Breakpoints
+- Z-index
+
+Bu yanaşma layihənin vahid vizual identikliyini qorumaq üçün düzgün seçimdir.
+
+### Xüsusilə müsbət məqamlar
+
+1. Token adlandırılması ardıcıldır.
+2. Rənglər ayrıca sistemdə saxlanılır.
+3. Responsive ölçülər üçün token infrastrukturu mövcuddur.
+4. Animasiya keçidləri mərkəzləşdirilib.
+5. OKLCH rəng modeli üçün dəstək nəzərdə tutulub.
+6. Fərqli temalar eyni token sistemindən istifadə edə bilir.
+
+### Təkmilləşdirmə istiqamətləri
+
+- Token-lər arasında dependency validation əlavə edilməlidir.
+- İstifadə olunmayan token-lərin aşkarlanması avtomatlaşdırılmalıdır.
+- Tema dəyişikliklərinin bütün komponentlərə təsiri vizual yoxlanmalıdır.
+- Kontrast nisbətləri avtomatik hesablanmalıdır.
+- Token-lərin semantik və primitive kateqoriyaları daha dəqiq ayrılmalıdır.
+
+**Qiymətləndirmə: 9.0/10**
+
+---
+
+# 5. RESPONSIVE DESIGN AUDİTİ
+
+Layihədə beş əsas breakpoint yoxlanılır:
+
+| Breakpoint | Ölçü |
+|---|---:|
+| Small | 640px |
+| Medium | 768px |
+| Large | 1024px |
+| Extra Large | 1280px |
+| 2X Large | 1536px |
+
+Əlavə olaraq:
+
+- Container Queries
+- Flexbox
+- Grid
+- Aspect Ratio
+- Responsive Sizing
+- Responsive Typography
+- Orientation
+- Coarse Pointer
+
+mexanizmləri mövcuddur.
+
+### Qiymətləndirmə
+
+Responsive sistemin texniki təməli yaxşıdır.
+
+Lakin aşağıdakı ekran ölçülərində real vizual yoxlama ayrıca aparılmalıdır:
+
+| Cihaz kateqoriyası | Test ölçüsü |
+|---|---|
+| Kiçik mobil | 280px |
+| Standart mobil | 360px |
+| Böyük mobil | 430px |
+| Kiçik tablet | 640px |
+| Tablet | 768px |
+| Kiçik laptop | 1024px |
+| Desktop | 1280px |
+| Böyük desktop | 1536px |
+| Ultra-wide | 1920px |
+
+Xüsusilə mobil cihazlarda horizontal overflow, mətn daşması, komponentlərin sıxılması və touch hədəfləri yoxlanmalıdır.
+
+**Qiymətləndirmə: 8.5/10**
+
+# 6. RESPONSIVE, RTL VƏ BROWSER COMPATIBILITY
+
+## 6.1 RTL dəstəyi
+
+Layihədə `[dir="rtl"]` selektorları və istiqamətə uyğun CSS qaydaları mövcuddur.
+
+Bu, ərəb, fars və Azərbaycan dilində sağdan sola yazılan interfeyslərin dəstəklənməsi üçün faydalıdır.
+
+Yoxlanmalı məqamlar:
+
+- `margin-inline` və `padding-inline` istifadəsi.
+- `inset-inline-start` və `inset-inline-end`.
+- Flexbox istiqamətinin düzgün idarə edilməsi.
+- Icon və dekorativ elementlərin istiqaməti.
+- Breadcrumb və navigation davranışı.
+- Form elementlərinin RTL vəziyyəti.
+
+**Risk:** RTL selektorlarının mövcudluğu bütün komponentlərin vizual baxımdan RTL uyğun olduğunu sübut etmir.
+
+## 6.2 Brauzer uyğunluğu
+
+Mənbə kodunda müasir CSS texnologiyalarından istifadə edilir:
+
+- CSS Cascade Layers
+- Container Queries
+- `:has()`
+- OKLCH
+- CSS Custom Properties
+- `color-mix()` və müasir rəng mexanizmləri
+- Native HTML dialog və interaktiv elementlər üçün stillər.
+
+Bunlar müasir brauzerlər üçün yaxşı texnoloji bazadır.
+
+Lakin aşağıdakı brauzerlərdə faktiki uyğunluq ayrıca test edilməlidir:
+
+| Brauzer | Yoxlama prioriteti |
+|---|---|
+| Chrome | Yüksək |
+| Edge | Yüksək |
+| Firefox | Yüksək |
+| Safari | Yüksək |
+| Samsung Internet | Yüksək |
+| Android WebView | Yüksək |
+| iOS Safari | Yüksək |
+
+Xüsusilə Android WebView və iOS Safari üçün ayrıca uyğunluq matrisi yaradılmasını tövsiyə edirəm.
+
+**Qiymətləndirmə: 7.8/10 — mənbə səviyyəsində yaxşı, real brauzer təsdiqi natamamdır.**
+
+---
+
+# 7. UI COMPONENTS AUDİTİ
+
+Layihədə aşağıdakı komponent kateqoriyaları mövcuddur:
+
+| Komponent | Mövcudluq |
+|---|---|
+| Accordion | Var |
+| Alert | Var |
+| Avatar | Var |
+| Badge | Var |
+| Breadcrumb | Var |
+| Button | Var |
+| Card | Var |
+| Field | Var |
+| Modal | Var |
+| Navigation | Var |
+| Pagination | Var |
+| Tabs | Var |
+| Tooltip | Var |
+
+Bu komponentlər ayrıca CSS modulları şəklində təşkil edilib.
+
+### Güclü tərəflər
+
+- Komponentlərin ayrı fayllarda saxlanılması.
+- Button variantlarının ayrıca idarə edilməsi.
+- Card strukturunun header, body və footer hissələrinə bölünməsi.
+- Form elementlərinin ayrıca modullaşdırılması.
+- Komponentlərin utility sistemi ilə birgə istifadəsi.
+
+### Kritik məsələ
+
+CSS komponenti ilə funksional UI komponenti eyni şey deyil.
+
+Məsələn:
+
+**Modal komponentinin CSS-i** onun görünüşünü müəyyən edir.
+
+Amma aşağıdakı funksiyalar ayrıca HTML və JavaScript implementasiyası tələb edə bilər:
+
+- Açılma və bağlanma.
+- Escape düyməsi.
+- Focus trapping.
+- Focus restoration.
+- Background scroll locking.
+- Overlay klik davranışı.
+- Accessibility announcement.
+
+INJECSIA CSS sıfır runtime JavaScript asılılığı olan CSS framework kimi təqdim olunur. Buna görə bu funksiyaların hamısının framework tərəfindən avtomatik təmin edildiyini düşünmək düzgün olmaz.
+
+Eyni prinsip Tabs, Tooltip, Accordion və Navigation üçün də keçərlidir.
+
+### Tövsiyə
+
+Hər komponent üçün üç ayrı kateqoriya sənədləşdirilməlidir:
+
+1. CSS ilə təmin edilən funksionallıq.
+2. Native HTML vasitəsilə təmin edilən funksionallıq.
+3. İstifadəçi tərəfindən JavaScript ilə təmin edilməli funksionallıq.
+
+**Qiymətləndirmə: 8.5/10**
+
+---
+
+# 8. ANIMATION ENGINE AUDİTİ
+
+Layihədə 107 keyframe və uyğun animasiya helper sinifləri mövcuddur.
+
+Bu, kifayət qədər geniş animasiya kitabxanasıdır.
+
+Mövcud animasiya arxitekturası aşağıdakı kateqoriyalara ayrılıb:
+
+- Attention
+- Emphasis
+- Entrance
+- Exit
+- Loading
+- Transitions
+- Effects
+- Helpers
+- Controls
+
+### Güclü tərəflər
+
+- Animasiya sisteminin ayrıca modul olması.
+- Generator vasitəsilə animasiya infrastrukturu.
+- Helper siniflərinin mövcudluğu.
+- Reduced Motion dəstəyi.
+- Animasiya və keçidlərin ayrılması.
+
+### Təkmilləşdirmə tələb edən sahələr
+
+**Performans:**
+
+- `transform` və `opacity` əsaslı animasiyalara üstünlük.
+- Lazımsız layout recalculation yaradan animasiyaların azaldılması.
+- Böyük elementlərdə blur və filter istifadəsinin optimallaşdırılması.
+- Uzun animasiyalarda GPU resurslarının nəzərə alınması.
+
+**İstifadə rahatlığı:**
+
+- Animation duration tokenləri.
+- Animation delay tokenləri.
+- Animation iteration idarəetməsi.
+- Animation direction.
+- Animation fill mode.
+- Animation play state.
+- Hover və focus vəziyyətləri üçün animasiya variantları.
+
+**Accessibility:**
+
+- `prefers-reduced-motion`.
+- `prefers-reduced-transparency`.
+- Animasiya intensivliyinin idarə edilməsi.
+- Vestibular həssaslığı olan istifadəçilər üçün hərəkətin məhdudlaşdırılması.
+
+Qeyd: Bunlar təkmilləşdirmə və yoxlama istiqamətləridir; hamısının hazırda çatışmadığı iddia edilmir.
+
+**Qiymətləndirmə: 8.8/10**
+
+---
+
+# 9. ACCESSIBILITY — WCAG 2.2 AA AUDİTİ
+
+Bu bölmə xüsusi əhəmiyyət daşıyır.
+
+Layihədə accessibility üçün ayrıca modullar mövcuddur:
+
+- Focus Visible
+- Forced Colors
+- Reduced Motion
+- Screen Reader
+- ARIA States
+- Interactive Attributes
+
+Mənbə kodunda accessibility istiqamətində yaxşı mühəndislik qərarları var.
+
+Lakin test nəticələri ilə real uyğunluq arasında fərq qoyulmalıdır.
+
+### 9.1 Faktiki icra edilmiş testlər
+
+| Test | Nəticə |
+|---|---|
+| Reduced motion qaydalarının mövcudluğu | PASS |
+| Reduced transparency qaydalarının mövcudluğu | PASS |
+| 44px target-size tokeni | PASS |
+| High Contrast tokenləri | PASS |
+| Forced Colors qaydaları | PASS |
+| Focus-visible qaydaları | PASS |
+| Skip-link qaydaları | PASS |
+| Docs səhifələrində main landmark | PASS |
+
+Ümumi: 4/4 accessibility test faylındakı testlər uğurla keçib.
+
+### 9.2 Aşkarlanmış test əhatəsi problemi
+
+`tests/accessibility/axe.spec.mjs` faylının adına baxmayaraq, onun daxilində axe-core kitabxanası ilə real accessibility skanı aparılmır.
+
+Test CSS faylında müəyyən mətnlərin və selektorların mövcudluğunu yoxlayır.
+
+`contrast.spec.mjs` də faktiki kontrast nisbətini hesablamır.
+
+`keyboard.spec.mjs` isə brauzerdə klaviatura ilə real fokus hərəkətini icra etmir.
+
+Bu səbəbdən 4/4 PASS nəticəsi WCAG 2.2 AA uyğunluğu sertifikasiyası hesab edilə bilməz.
+
+### 9.3 Əlavə edilməli testlər
+
+| Test | Tələb |
+|---|---|
+| axe-core | Real HTML accessibility analizi |
+| Color Contrast | 4.5:1 və 3:1 meyarlarının yoxlanması |
+| Keyboard Navigation | Faktiki klaviatura sınağı |
+| Focus Management | Modal və interaktiv komponentlər |
+| Screen Reader | NVDA, VoiceOver, TalkBack |
+| Forced Colors | Windows High Contrast |
+| Reduced Motion | Brauzer sistem parametri |
+| Zoom | 200% və 400% |
+| Reflow | 320 CSS pixel genişlik |
+| Target Size | WCAG 2.2 meyarları |
+
+**Qiymətləndirmə: 6.5/10**
+
+Bu qiymət accessibility arxitekturasına deyil, onun faktiki təsdiqlənmə səviyyəsinə aiddir.
+
+---
+
+# 10. PERFORMANCE AUDİTİ
+
+Bu layihənin ən yaxşı nəticələrindən biri bundle ölçüləridir.
+
+Build nəticələri:
+
+| Paket | Raw | Gzip |
+|---|---:|---:|
+| Full | 269.9 KB | 29.5 KB |
+| Core | 60.6 KB | 8.2 KB |
+| Utilities | 146.2 KB | 17.9 KB |
+| Animations | 61.1 KB | 6.3 KB |
+| Components | 33.2 KB | 4.7 KB |
+| Tokens | 12.1 KB | 2.3 KB |
+| Reset | 2.9 KB | 0.8 KB |
+
+### 10.1 Bundle büdcələri
+
+| Paket | Limit | Faktiki | Nəticə |
+|---|---:|---:|---|
+| Core | 15 KB | 8.2 KB | PASS |
+| Core + Utilities | 30 KB | 25.6 KB | PASS |
+| Full | 50 KB | 29.5 KB | PASS |
+
+Full bundle müəyyən edilmiş limitin təxminən 59%-ni istifadə edir.
+
+Bu, yaxşı nəticədir.
+
+### 10.2 Performans üzrə əlavə yoxlamalar
+
+Aşağıdakı məsələlər hələ ayrıca ölçülməlidir:
+
+- Real səhifələrdə CSS parse vaxtı.
+- Style recalculation.
+- Layout və paint xərcləri.
+- Böyük DOM ağaclarında selector performansı.
+- Animasiya zamanı frame drop.
+- Mobil cihazlarda render performansı.
+- İlk render zamanı CSS yüklənməsi.
+- Fərqli bundle-ların eyni səhifədə birlikdə yüklənməsi.
+
+**Qiymətləndirmə: 9.2/10**
+
+Qeyd: Bu qiymət build ölçülərinə və paket arxitekturasına aiddir, real cihaz benchmark nəticəsi deyil.
+
+---
+
+# 11. BUILD SYSTEM VƏ GENERATOR AUDİTİ
+
+Layihədə ayrıca build infrastrukturu yaradılıb.
+
+Əsas komponentlər:
+
+| Modul | Təyinat |
+|---|---|
+| `build/index.mjs` | Əsas build |
+| `build/bundlers/concatenate.mjs` | CSS birləşdirilməsi |
+| `build/bundlers/minify.mjs` | Minifikasiya |
+| `build/bundlers/optimize.mjs` | Optimallaşdırma |
+| `build/config/` | Build konfiqurasiyası |
+| `build/tasks/build-css.mjs` | CSS build |
+| `build/tasks/build-docs.mjs` | Docs build |
+| `build/tasks/build-stats.mjs` | Statistikalar |
+| `build/tasks/generate.mjs` | Generator icrası |
+
+Generator sistemi:
+
+- Tokens
+- Responsive
+- Animations
+- Utilities
+
+### Müsbət tərəflər
+
+1. Build prosesi modullaşdırılıb.
+2. Generatorlar ayrıca saxlanılır.
+3. Statistik məlumatlar yaradılır.
+4. Minifikasiya ayrıca həyata keçirilir.
+5. Bir neçə CSS entry point mövcuddur.
+6. Bundle büdcələri avtomatik yoxlanılır.
+
+### Təkmilləşdirmə
+
+Build prosesinə əlavə olaraq aşağıdakılar faydalı olardı:
+
+- CSS AST validation.
+- Duplicate selector detection.
+- Duplicate declaration detection.
+- Dead CSS detection.
+- Unused token detection.
+- CSS specificity report.
+- Browser compatibility report.
+- Source map dəstəyi.
+- Build reproducibility yoxlaması.
+
+**Qiymətləndirmə: 8.7/10**
+
+# 12. SECURITY AUDIT — TƏHLÜKƏSİZLİK
+
+Bu auditin ən ciddi texniki nəticəsi development server-də aşkar edilmiş Path Traversal boşluğudur.
+
+## 12.1 Path Traversal — Təsdiqlənmiş boşluq
+
+**Fayl:** `scripts/dev-server.mjs`
+
+Mövcud kod:
+
+```javascript
+const file = path.resolve(ROOT, `.${pathname}`);
+
+if (!file.startsWith(ROOT)) {
+  response.writeHead(403);
+  response.end('Forbidden');
+  return;
+}
+```
+
+Burada istifadə olunan `startsWith(ROOT)` yoxlaması kifayət qədər təhlükəsiz deyil.
+
+Səbəb: layihə qovluğunun adı ilə eyni prefiksə malik başqa qovluğun yolu da yoxlamadan keçə bilər.
+
+### Praktik təhlükəsizlik sınağı
+
+Audit zamanı layihə qovluğunun yanında test qovluğu yaradıldı:
+
+`injecsia_css-main-evil/probe.txt`
+
+Fayla xüsusi test mətni yazıldı.
+
+Development server başladıldı və aşağıdakı sorğu göndərildi:
+
+```text
+http://127.0.0.1:31871/..%2finjecsia_css-main-evil/probe.txt
+```
+
+Nəticə:
+
+| Gözlənilən | Faktiki |
+|---|---|
+| HTTP 403 Forbidden | HTTP 200 OK |
+| Fayla giriş qadağan edilməli idi | Faylın məzmunu qaytarıldı |
+
+**Nəticə: Path Traversal boşluğu praktik olaraq təsdiqləndi.**
+
+### Tövsiyə edilən düzəliş
+
+Yolun layihə kökü daxilində olub-olmadığı `path.relative()` ilə yoxlanmalıdır.
+
+Məsələn:
+
+```javascript
+const file = path.resolve(ROOT, `.${pathname}`);
+const relative = path.relative(ROOT, file);
+
+if (
+  relative === '..' ||
+  relative.startsWith(`..${path.sep}`) ||
+  path.isAbsolute(relative)
+) {
+  response.writeHead(403);
+  response.end('Forbidden');
+  return;
+}
+```
+
+Bu, ilkin prefiks problemini həll edir.
+
+Lakin əlavə olaraq simvolik linklərə qarşı `realpath()` yoxlaması da edilməlidir. Çünki layihə daxilində yerləşən simvolik link layihədən kənardakı fayla yönələ bilər.
+
+### Əlavə təhlükəsizlik tövsiyələri
+
+1. Default host `127.0.0.1` olmalıdır.
+2. `0.0.0.0` yalnız istifadəçi bunu açıq şəkildə tələb etdikdə aktivləşdirilməlidir.
+3. HTTP metodları məhdudlaşdırılmalıdır.
+4. URL decoding və path normalization təhlükəsiz ardıcıllıqla aparılmalıdır.
+5. Symlink traversal ayrıca test edilməlidir.
+6. Path traversal üçün avtomatlaşdırılmış mənfi testlər əlavə edilməlidir.
+
+**Prioritet: P1 — düzəldilmədən buraxılışa çıxarılmamalıdır.**
+
+## 12.2 Digər təhlükəsizlik istiqamətləri
+
+| Təhlükəsizlik sahəsi | Vəziyyət |
+|---|---|
+| Path traversal | Təsdiqlənmiş problem |
+| Symlink traversal | Yoxlanmalıdır |
+| Server host exposure | Risk mövcuddur |
+| XSS | Tam yoxlanılmayıb |
+| MIME handling | Əsas dəstək mövcuddur |
+| HTTP method restriction | Təkmilləşdirilməlidir |
+| Dependency security | Əlavə audit tələb edir |
+| Supply-chain security | Təkmilləşdirilməlidir |
+| Secrets management | Arxivdə aşkar edilmiş konkret problem yoxdur |
+| CSP | Server səviyyəsində ayrıca siyasət yoxdur |
+
+Qeyd: XSS və dependency təhlükəsizliyi üzrə konkret boşluq təsdiqlənməyib. Bu sahələr əlavə sınaq tələb edir.
+
+---
+
+# 13. NPM PACKAGE VƏ RELEASE AUDİTİ
+
+Bu bölmə layihənin yayımlanması üçün kritik əhəmiyyət daşıyır.
+
+`package.json` daxilində:
+
+```json
+{
+  "main": "dist/injecsia.css",
+  "style": "dist/injecsia.css",
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ]
+}
+```
+
+Export sistemi də `dist/` qovluğundakı CSS fayllarına istinad edir.
+
+### 13.1 Təmiz mənbədən paketləmə sınağı
+
+Orijinal arxiv yenidən təmiz qovluğa çıxarıldı.
+
+Sonra:
+
+```bash
+npm pack --dry-run --json
+```
+
+icra edildi.
+
+Nəticə:
+
+| Göstərici | Nəticə |
+|---|---:|
+| Paketə daxil edilən fayllar | 118 |
+| `package.json` | Var |
+| `dist/injecsia.css` | Yoxdur |
+| `dist/` qovluğu | Yoxdur |
+| Paket ölçüsü | 171 990 bayt |
+
+Əsas problem: `package.json` daxilində `prepack` lifecycle skripti yoxdur.
+
+Bu səbəbdən təmiz mənbədən standart `npm pack` çağırışı əvvəlcə build etmir.
+
+### 13.2 Mövcud release mexanizmi
+
+` scripts/release.mjs` aşağıdakı mərhələləri icra edir:
+
+1. Build.
+2. CSS validation.
+3. Audit.
+4. Package check.
+5. Unit və integration testləri.
+
+Bu yaxşı yanaşmadır.
+
+Ancaq `npm run release` ilə `npm pack` eyni əməliyyat deyil.
+
+Release yoxlamasının uğurlu olması təmiz mənbədən birbaşa NPM paketinin də düzgün yaranacağını avtomatik təmin etmir.
+
+### 13.3 Tövsiyə edilən dəyişiklik
+
+`package.json` daxilində:
+
+```json
+{
+  "scripts": {
+    "prepack": "npm run build"
+  }
+}
+```
+
+əlavə edilməlidir.
+
+Daha sonra təmiz checkout üzərində aşağıdakılar yoxlanmalıdır:
+
+```bash
+npm pack --dry-run --json
+```
+
+Paketin daxilində bütün export fayllarının mövcudluğu təsdiqlənməlidir.
+
+### 13.4 Package check haqqında vacib qeyd
+
+`npm run package:check` uğurla keçdi.
+
+Lakin bu test build-dən sonra aparılıb. Çünki `package-check.mjs` `dist/` qovluğundakı faylların mövcudluğunu yoxlayır.
+
+Deməli:
+
+- Build-dən sonra paket yoxlaması: PASS.
+- Təmiz mənbədən birbaşa NPM paketləməsi: `dist/` olmadan natamam.
+
+Bu iki nəticə bir-birinə zidd deyil.
+
+**Prioritet: P1/P2 — release prosesində düzəliş tələb olunur.**
+
+---
+
+# 14. DEVELOPMENT SERVER AUDİTİ
+
+`npm run dev` aşağıdakı skripti başladır:
+
+```bash
+node scripts/dev-server.mjs
+```
+
+Serverin məqsədi docs və examples səhifələrini lokal mühitdə göstərməkdir.
+
+Aşkarlanmış məsələlər:
+
+1. Server build prosesini avtomatik başlatmır.
+2. Default olaraq `0.0.0.0` ünvanında dinləyir.
+3. Path traversal boşluğu mövcuddur.
+4. HTTP metodları ayrıca məhdudlaşdırılmır.
+5. Symlink təhlükəsizliyi təmin edilməyib.
+
+### Tövsiyə edilən development workflow
+
+Təmiz layihədə:
+
+```bash
+npm run dev
+```
+
+çağırıldıqda aşağıdakılar avtomatik yoxlanmalıdır:
+
+- Node.js versiyası.
+- Build nəticələrinin mövcudluğu.
+- Build-in aktuallığı.
+- Docs resurslarının əlçatanlığı.
+- Server portunun vəziyyəti.
+- Təhlükəsiz host konfiqurasiyası.
+
+Development server-in build-dən əvvəl və sonra düzgün işləməsi ayrıca test edilməlidir.
+
+---
+
+# 15. TEST SYSTEM AUDIT — TEST SİSTEMİNİN AUDİTİ
+
+Layihədə test infrastrukturu mövcuddur. Bu, müsbət göstəricidir.
+
+Amma testlərin adlandırılması ilə faktiki əhatə dairəsi arasında fərqlər var.
+
+## 15.1 Unit testləri
+
+Nəticə: 16/16 PASS.
+
+Yoxlanılan sahələr:
+
+- Build.
+- Generatorlar.
+- Design token-lər.
+- Utility-lər.
+- Responsive mexanizmlər.
+- CSS layer ardıcıllığı.
+- Tema sistemi.
+- Custom properties.
+
+Bu testlər layihənin daxili məntiqi üçün faydalıdır.
+
+## 15.2 Integration testləri
+
+Nəticə: əsas test dəsti uğurla keçib.
+
+Yoxlanılan sahələr:
+
+- Docs səhifələri.
+- CSS entry point-lər.
+- Responsive qaydalar.
+- Tema uyğunluğu.
+- Bundle strukturu.
+
+Bu testlər modulların birləşdirilməsini yoxlamaq üçün faydalıdır.
+
+## 15.3 E2E testləri
+
+Nəticə: 3/3 PASS.
+
+Lakin testlərin faktiki məzmunu aşağıdakılardır:
+
+- Komponent primitive-lərinin bundle daxilində mövcudluğu.
+- Layout primitive-lərinin mövcudluğu.
+- Tema tokenlərinin və fixture-lərin uyğunluğu.
+
+Bunlar real brauzer E2E testləri deyil.
+
+Playwright, Puppeteer və ya başqa browser automation vasitəsilə faktiki brauzer ssenariləri icra edilmir.
+
+## 15.4 Visual regression
+
+`tests/visual/visual.spec.mjs` mövcuddur.
+
+Amma onun faktiki yoxlaması:
+
+- Screenshot qovluğunun mövcudluğu.
+- HTML fixture daxilində `<main>` elementinin olması.
+
+ilə məhdudlaşır.
+
+Pixel-diff və ya screenshot müqayisəsi həyata keçirilmir.
+
+Bu səbəbdən hazırkı Visual Regression infrastrukturu tam funksional hesab edilə bilməz.
+
+## 15.5 Test sisteminin təkmilləşdirilməsi
+
+Mənim tövsiyəm testləri aşağıdakı səviyyələrə ayırmaqdır:
+
+| Test kateqoriyası | Məqsəd |
+|---|---|
+| Unit | Ayrı funksiyaların yoxlanılması |
+| Integration | Modulların qarşılıqlı işləməsi |
+| Browser E2E | Real brauzer davranışı |
+| Accessibility | WCAG və axe-core |
+| Visual Regression | Screenshot müqayisəsi |
+| Performance | CSS render və runtime ölçüləri |
+| Security | Path traversal, XSS və digər risklər |
+| Package | NPM paketinin real quraşdırılması |
+| Compatibility | Müxtəlif brauzerlər |
+
+**Qiymətləndirmə: 6.0/10**
+
+# 16. DOCUMENTATION AUDIT — SƏNƏDLƏŞMƏ
+
+Layihədə kifayət qədər geniş sənədləşmə sistemi mövcuddur.
+
+Əsas sənədlər:
+
+| Fayl | Təyinat |
+|---|---|
+| `README.md` | Layihənin əsas təqdimatı |
+| `ARCHITECTURE.md` | Arxitektura |
+| `PROJECT_RULES.md` | Layihə qaydaları |
+| `AGENTS.md` | AI agent təlimatları |
+| `DEVELOPMENT.md` | İnkişaf mühiti |
+| `CONTRIBUTING.md` | Contribution qaydaları |
+| `SECURITY.md` | Təhlükəsizlik |
+| `CHANGELOG.md` | Dəyişiklik tarixçəsi |
+| `ROADMAP.md` | Gələcək inkişaf |
+| `KNOWN_ISSUES.md` | Məlum problemlər |
+| `DECISIONS.md` | Texniki qərarlar |
+| `TASKS.md` | Tapşırıqlar |
+
+Bu, xüsusilə AI agentləri ilə işləyən layihələr üçün müsbət arxitekturadır.
+
+### Tövsiyələr
+
+Sənədləşməyə aşağıdakı məlumatlar da əlavə edilməlidir:
+
+- Hər modulun API müqaviləsi.
+- CSS class naming convention.
+- Token naming convention.
+- Component usage contract.
+- Browser compatibility matrix.
+- Breaking changes siyasəti.
+- Release checklist.
+- Deprecated API siyahısı.
+- Real browser test nəticələri.
+
+**Qiymətləndirmə: 8.5/10**
+
+---
+
+# 17. MAINTAINABILITY — GƏLƏCƏK İNKİŞAF VƏ TEXNİKİ DƏSTƏK
+
+Layihənin gələcəkdə genişləndirilməsi üçün kifayət qədər yaxşı struktur yaradılıb.
+
+Yeni komponent əlavə etmək üçün mövcud komponent arxitekturasından istifadə etmək mümkündür.
+
+Yeni utility əlavə etmək üçün generator sistemindən istifadə etmək mümkündür.
+
+Yeni token əlavə etmək üçün foundations/tokens strukturundan istifadə etmək mümkündür.
+
+Yeni animasiya əlavə etmək üçün animations və generators strukturları mövcuddur.
+
+### Əsas risk
+
+Layihə böyüdükcə generatorlar və statik CSS arasında uyğunsuzluq yaranması mümkündür.
+
+Bunun qarşısını almaq üçün:
+
+1. Generatorların vahid metadata mənbəyindən istifadə etməsi.
+2. Hər generator üçün unit test.
+3. Duplicate class detection.
+4. Duplicate token detection.
+5. İstifadə olunmayan utility detection.
+6. Build determinism yoxlaması.
+
+əlavə edilməlidir.
+
+**Qiymətləndirmə: 8.5/10**
+
+---
+
+# 18. CI/CD VƏ AUTOMATION AUDIT
+
+Layihədə GitHub Actions workflow-ları mövcuddur.
+
+Əsas workflow-lar:
+
+- Accessibility
+- Browser Tests
+- CI
+- CSS Validation
+- Performance
+- Documentation Deployment
+- Release
+
+Əlavə olaraq:
+
+- Dependabot
+- Husky
+- Commit Message Validation
+- Pre-commit Hooks
+
+mövcuddur.
+
+Bu, layihənin sadəcə lokal kompüterdə işləməsi üçün deyil, komanda və repository səviyyəsində inkişaf etdirilməsi üçün də nəzərdə tutulduğunu göstərir.
+
+### Əsas çatışmazlıqlar
+
+Browser workflow real browser testləri icra etmir.
+
+Visual workflow real screenshot müqayisəsi aparmır.
+
+Release workflow real NPM publish nəticəsini ayrıca təsdiqləmir.
+
+### Tövsiyə edilən CI/CD arxitekturası
+
+| Mərhələ | Avtomatik yoxlama |
+|---|---|
+| Commit | Format və basic validation |
+| Pull Request | Unit və integration |
+| Pull Request | CSS parser |
+| Pull Request | Security tests |
+| Pull Request | Browser E2E |
+| Pull Request | Accessibility |
+| Pull Request | Visual regression |
+| Release | Full build |
+| Release | Package verification |
+| Release | Bundle budget |
+| Release | Changelog validation |
+| Publish | NPM package verification |
+
+**Qiymətləndirmə: 8.0/10**
+
+---
+
+# 19. ÜMUMİ TEXNİKİ QİYMƏTLƏNDİRMƏ
+
+Aşağıdakı ballar audit zamanı müşahidə olunan vəziyyətə əsaslanan ekspert qiymətləndirməsidir. Bunlar rəsmi sertifikasiya nəticələri deyil.
+
+| № | Audit istiqaməti | Qiymət |
+|---|---|---:|
+| 1 | Layihə arxitekturası | 9.0/10 |
+| 2 | CSS modul sistemi | 9.0/10 |
+| 3 | Design Token sistemi | 9.0/10 |
+| 4 | Responsive Design | 8.5/10 |
+| 5 | RTL dəstəyi | 8.0/10 |
+| 6 | Browser Compatibility | 7.8/10 |
+| 7 | UI Components | 8.5/10 |
+| 8 | Animation Engine | 8.8/10 |
+| 9 | Accessibility | 6.5/10 |
+| 10 | Performance | 9.2/10 |
+| 11 | Build System | 8.7/10 |
+| 12 | Security | 5.5/10 |
+| 13 | NPM Packaging | 6.5/10 |
+| 14 | Development Server | 5.0/10 |
+| 15 | Unit və Integration Tests | 9.0/10 |
+| 16 | Browser E2E Tests | 4.0/10 |
+| 17 | Visual Regression | 2.0/10 |
+| 18 | Documentation | 8.5/10 |
+| 19 | Maintainability | 8.5/10 |
+| 20 | CI/CD | 8.0/10 |
+
+**Ümumi mühəndislik qiymətləndirməsi: 7.6/10**
+
+Bu qiymət sadə arifmetik orta deyil, layihənin arxitekturası, təhlükəsizlik riskləri, testlərin real əhatəsi və Production hazırlığı nəzərə alınmaqla verilmiş ümumi ekspert qiymətidir.
+
+---
+
+# 20. AŞKARLANMIŞ PROBLEMLƏRİN PRIORITET SİYAHISI
+
+Düzəlişlərin düzgün ardıcıllığı vacibdir.
+
+| ID | Problem | Prioritet | Status |
+|---|---|---|---|
+| SEC-001 | Path Traversal | P1 | Təsdiqlənib |
+| SEC-002 | Symlink traversal | P2 | Əlavə test tələb edir |
+| SEC-003 | Serverin bütün interfeyslərdə dinləməsi | P2 | Təsdiqlənib |
+| PKG-001 | Təmiz NPM paketində dist yoxdur | P1/P2 | Təsdiqlənib |
+| DEV-001 | İlkin build avtomatik deyil | P2 | Təsdiqlənib |
+| TEST-001 | Real browser E2E yoxdur | P2 | Təsdiqlənib |
+| TEST-002 | Visual regression faktiki deyil | P2 | Təsdiqlənib |
+| A11Y-001 | axe-core inteqrasiyası yoxdur | P2 | Təsdiqlənib |
+| A11Y-002 | Real kontrast ölçümü yoxdur | P2 | Təsdiqlənib |
+| CSS-001 | Tam CSS parser validation yoxdur | P2 | Təsdiqlənib |
+| META-001 | Metadata təkrarlanır | P3 | Təsdiqlənib |
+| PERF-001 | Real cihaz benchmark-ları yoxdur | P3 | Əlavə test tələb edir |
+
+P0 səviyyəli problem müəyyən edilməyib. P1 səviyyəli Path Traversal boşluğu isə Production buraxılışından əvvəl mütləq aradan qaldırılmalıdır.
+
+---
+
+# 21. TÖVSİYƏ EDİLƏN DÜZƏLİŞ PLANI
+
+Mən layihənin bütün problemlərini eyni anda dəyişdirməyi tövsiyə etmirəm. Daha düzgün yanaşma mərhələli və yoxlanılan düzəlişdir.
+
+### MƏRHƏLƏ 1 — SECURITY HARDENING
+
+Prioritet: Kritik.
+
+1. Path Traversal boşluğunu bağlamaq.
+2. Symlink traversal qoruması əlavə etmək.
+3. Serverin default host-unu localhost etmək.
+4. HTTP metodlarını məhdudlaşdırmaq.
+5. Təhlükəsizlik testləri yaratmaq.
+
+Qəbul şərti: Layihə kökündən kənar heç bir fayl HTTP vasitəsilə əldə edilə bilməməlidir.
+
+### MƏRHƏLƏ 2 — BUILD & PACKAGE
+
+Prioritet: Yüksək.
+
+1. `prepack` əlavə etmək.
+2. Təmiz checkout-dan paketləməni təmin etmək.
+3. Export yollarını yoxlamaq.
+4. NPM paketinin real quraşdırılmasını test etmək.
+5. Development server üçün ilkin build mexanizmi yaratmaq.
+
+Qəbul şərti: Təmiz mənbədən yaradılan NPM paketi bütün elan edilmiş CSS export-larını daşımalıdır.
+
+### MƏRHƏLƏ 3 — TEST INFRASTRUCTURE
+
+Prioritet: Yüksək.
+
+1. Playwright browser E2E.
+2. Real axe-core testləri.
+3. Kontrast hesablamaları.
+4. Screenshot regression.
+5. RTL browser testləri.
+6. Responsive browser testləri.
+
+Qəbul şərti: Testlər yalnız kod daxilində selektor axtarmamalı, real brauzerdə davranışı yoxlamalıdır.
+
+### MƏRHƏLƏ 4 — CSS QUALITY ENGINE
+
+Prioritet: Orta.
+
+1. CSS AST validation.
+2. Duplicate selector detection.
+3. Duplicate declarations.
+4. Dead CSS detection.
+5. Unused token detection.
+6. Specificity report.
+7. Browser compatibility report.
+
+Qəbul şərti: CSS keyfiyyət problemləri build prosesində avtomatik aşkarlanmalıdır.
+
+### MƏRHƏLƏ 5 — PRODUCTION OPTIMIZATION
+
+Prioritet: Orta.
+
+1. Real browser performance testləri.
+2. Mobil cihaz benchmark-ları.
+3. Animasiya performansı.
+4. Böyük DOM sınaqları.
+5. Bundle loading strategiyası.
+6. Release metadata avtomatlaşdırılması.
+
+Qəbul şərti: Layihənin performansı yalnız fayl ölçüləri ilə deyil, real render nəticələri ilə də təsdiqlənməlidir.
+
+---
+
+# 22. SON HÖKM — FINAL VERDICT
+
+## INJECSIA CSS hazırda hansı səviyyədədir?
+
+Mənim audit nəticəmə görə, layihə:
+
+- Sadə CSS kitabxanası səviyyəsini keçib.
+- Modul əsaslı CSS framework arxitekturasına malikdir.
+- Design System infrastrukturu formalaşdırılıb.
+- Generator əsaslı genişlənmə mexanizminə malikdir.
+- Kiçik bundle ölçülərinə nail olub.
+- Sıfır runtime dependency yanaşmasını qoruyur.
+- Müxtəlif UI komponentlərini və animasiya sistemini birləşdirir.
+- AI agentləri və developer-lər üçün sənədləşmə infrastrukturu yaradır.
+
+Lakin:
+
+- Development server təhlükəsizliyi qənaətbəxş deyil.
+- NPM paketləmə prosesi təmiz mənbə ssenarisində natamamdır.
+- Browser E2E testləri faktiki brauzer testləri deyil.
+- Visual regression sistemi real screenshot müqayisəsi aparmır.
+- Accessibility uyğunluğu tam təsdiqlənməyib.
+- Real cihaz performans benchmark-ları yoxdur.
+
+## Mənim yekun qərarım
+
+| Meyar | Qərar |
+|---|---|
+| Arxitektura | Qənaətbəxş və güclü |
+| CSS sistemi | Güclü |
+| Generator sistemi | Güclü |
+| Performans büdcəsi | Çox yaxşı |
+| Test infrastrukturu | Qismən qənaətbəxş |
+| Təhlükəsizlik | Düzəliş tələb edir |
+| NPM release | Düzəliş tələb edir |
+| Production hazırlığı | Şərti |
+
+**YEKUN STATUS: CONDITIONAL PRODUCTION-READY**
+
+Layihəni hazırkı vəziyyətində inkişaf etdirmək mümkündür. Lakin təhlükəsizlik boşluğu bağlanmadan və paketləmə prosesi düzəldilmədən Production buraxılışına keçməyi tövsiyə etmirəm.
+
+---
+
+## 23. AUDİTİN ƏHATƏSİ VƏ MƏHDUDİYYƏTLƏRİ
+
+Bu hesabatda:
+
+- ZIP arxivi yenidən açılıb.
+- Mənbə faylları yoxlanılıb.
+- Node.js 22.16.0 ilə build icra edilib.
+- 53 audit yoxlaması icra edilib.
+- 16 unit/integration testi icra edilib.
+- 4 accessibility testi icra edilib.
+- 3 E2E adlı test icra edilib.
+- Package check icra edilib.
+- Təmiz mənbədən NPM paketləmə sınağı aparılıb.
+- Path Traversal üçün real HTTP sınağı aparılıb.
+
+**Əhəmiyyətli:** Chromium əsaslı tam brauzer sınağı, bütün brauzerlərdə uyğunluq testi, real cihaz benchmark-ı, tam WCAG sertifikasiyası və geniş penetrasiya testi bu auditə daxil deyil.
+
+Orijinal layihənin mənbə fayllarına heç bir dəyişiklik edilməyib.
+
+---
+
+# AUDİTİN YEKUN QEYDİ
+
+INJECSIA CSS-in ən güclü tərəfi onun arxitekturasıdır. Ən zəif tərəfi isə həmin arxitekturanın real Production ssenarilərində təhlükəsizlik, brauzer davranışı və avtomatlaşdırılmış testlərlə hələ tam təsdiqlənməməsidir.
+
+Mənim tövsiyəm yeni funksiyalar əlavə etməyə tələsmədən əvvəl **Mərhələ 1 — SECURITY HARDENING** və **Mərhələ 2 — BUILD & PACKAGE** işlərini tamamlamaqdır.
+
+Bundan sonra test infrastrukturunu gücləndirmək lazımdır. Bu ardıcıllıqla INJECSIA CSS daha etibarlı, idarəolunan və professional CSS framework səviyyəsinə yüksələ bilər.
