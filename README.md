@@ -460,13 +460,15 @@ generasiya edir. `npm install` lazım deyil.
 
 | Fayl | Raw | Gzip | Büdcə |
 |------|-----|------|-------|
-| `injecsia.core.css` | 55.3 KB | **8.1 KB** | ≤ 15 KB |
-| `injecsia.utilities.css` | 142.7 KB | **17.9 KB** | — |
-| `injecsia.animations.css` | 59.5 KB | **6.2 KB** | — |
-| `injecsia.tokens.css` | 10.3 KB | **2.3 KB** | — |
-| `injecsia.css` (tam) | 260.6 KB | **29.3 KB** | — |
-| `injecsia.min.css` (tam) | 217.9 KB | **29.3 KB** | ≤ 50 KB |
-| core + utilities | — | **25.5 KB** | ≤ 30 KB |
+| `injecsia.core.css` | 60.6 KB | **8.2 KB** | ≤ 15 KB |
+| `injecsia.utilities.css` | 146.2 KB | **17.9 KB** | — |
+| `injecsia.animations.css` | 61.1 KB | **6.3 KB** | — |
+| `injecsia.components.css` | 33.2 KB | **4.7 KB** | — |
+| `injecsia.tokens.css` | 12.1 KB | **2.3 KB** | — |
+| `injecsia.reset.css` | 2.9 KB | **0.8 KB** | — |
+| `injecsia.css` (tam) | 269.9 KB | **29.5 KB** | — |
+| `injecsia.min.css` (tam) | 220.3 KB | **29.5 KB** | ≤ 50 KB |
+| core + utilities | — | **25.6 KB** | ≤ 30 KB |
 
 - **107** keyframe
 - **2 989** utility/komponent class

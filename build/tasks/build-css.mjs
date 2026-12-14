@@ -30,7 +30,6 @@ export async function buildCssBundles(generated) {
     });
   }
 
-  // Layer-only alias bundle
   const fullCss = await readFile(path.join(DIST, 'injecsia.css'), 'utf8');
   await writeFile(path.join(DIST, 'injecsia.layers.css'), fullCss);
 

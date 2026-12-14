@@ -29,4 +29,12 @@
 5. `src/utilities/`, `src/accessibility/`, `src/print/`, and `src/responsive/` provide static utilities, accessibility protections, print rules, and container/orientation media helpers.
 6. `src/themes/` remaps semantic tokens for `light`, `dark`, `auto`, `hc`, and `sepia`.
 7. `generators/` emits spacing, gap, display/flex/grid, sizing, order, responsive breakpoint variants (`sm`–`2xl`), and `.inj-anim-*` classes.
-8. `build/` assembles, minifies, compresses, audits budgets, and outputs `dist/`.
+8. `build/` assembles (`build/config/entries.config.mjs`), minifies, compresses, audits budgets (`build/config/build.config.mjs`), and outputs `dist/`.
+
+## Related Governance Documents
+
+- [`AGENTS.md`](AGENTS.md) — Agent workflow and mandatory checks
+- [`PROJECT_RULES.md`](PROJECT_RULES.md) — Invariants and size budgets
+- [`DECISIONS.md`](DECISIONS.md) — Design rationale behind this architecture
+- [`TASKS.md`](TASKS.md) — Backlog and next milestones
+- [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md) — Known constraints and fallbacks

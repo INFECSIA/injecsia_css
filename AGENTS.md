@@ -3,6 +3,7 @@
 ## Project Identity
 
 - **Name:** !NJECS!A (`injecsia`)
+- **Repository:** https://github.com/INFECSIA/injecsia_css
 - **Version:** `1.3.7` ("Delta", build `3117`)
 - **Author:** INFECSIA (`!NFECS!A`)
 - **Runtime Dependencies:** Zero (`0`)
@@ -32,3 +33,11 @@ npm run package:check
 3. Keep all `--inj-*` tokens and `inj-*` class names backward-compatible.
 4. Keep leaf CSS modules free of `@import` (barrel `index.css` files handle `@import` for native CSS consumers, while `build/config/entries.config.mjs` concatenates leaf files).
 5. Never re-introduce legacy prefixes (`--u-`, `.u-`, or old project names).
+
+## Related Governance Documents
+
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) — Cascade layer ordering and module pipeline
+- [`PROJECT_RULES.md`](PROJECT_RULES.md) — Engineering constraints and bundle budgets
+- [`DECISIONS.md`](DECISIONS.md) — Architecture Decision Records (ADRs)
+- [`TASKS.md`](TASKS.md) — Completed work and roadmap backlog
+- [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md) — Current browser/tooling limitations

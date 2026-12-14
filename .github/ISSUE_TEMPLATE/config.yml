@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Support & Usage Questions
-    url: https://github.com/injecsia/injecsia/discussions
+    url: https://github.com/INFECSIA/injecsia_css/discussions
     about: Ask questions and discuss design ideas in GitHub Discussions.
   - name: Security Advisories
-    url: https://github.com/injecsia/injecsia/security/advisories/new
+    url: https://github.com/INFECSIA/injecsia_css/security/advisories/new
     about: Report security concerns privately.
