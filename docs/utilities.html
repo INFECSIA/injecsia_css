@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="az" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Utility-lər — !NJECS!A</title>
+    <meta name="author" content="!NFECS!A" />
+    <meta
+      name="description"
+      content="!NJECS!A utility sistemi: spacing, display, flex, grid, ölçü, tipografiya, rəng, kölgə, responsive və accessibility helper-ləri."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../dist/injecsia.css" />
+    <link rel="stylesheet" href="assets/demo.css" />
+    <script src="assets/demo.js" defer></script>
+  </head>
+  <body>
+    <a class="inj-skip-link" href="#main">Məzmuna keç</a>
+
+    <header class="demo-header">
+      <div class="inj-container demo-header-inner">
+        <a class="demo-brand" href="index.html">
+          <span class="demo-logo" aria-hidden="true">!</span>
+          <span>NJECS!A</span>
+        </a>
+        <nav aria-label="Əsas naviqasiya">
+          <div class="inj-nav">
+            <ul>
+              <li><a href="index.html">Sənəd</a></li>
+              <li><a href="elements.html">Elementlər</a></li>
+              <li><a href="attributes.html">Atributlar</a></li>
+              <li><a href="animations.html">Animasiyalar</a></li>
+              <li><a href="utilities.html">Utility</a></li>
+              <li><a href="themes.html">Temalar</a></li>
+            </ul>
+          </div>
+        </nav>
+        <div class="demo-theme">
+          <label for="theme-select">Tema</label>
+          <select id="theme-select" data-theme-select>
+            <option value="auto">Avtomatik</option>
+            <option value="light">İşıqlı</option>
+            <option value="dark">Qaranlıq</option>
+            <option value="hc">Yüksək kontrast</option>
+            <option value="sepia">Sepiya</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="demo-hero" style="padding-block: clamp(2.5rem, 6vw, 4rem)">
+        <div class="inj-container">
+          <span class="inj-badge" data-variant="primary">2 900+ class</span>
+          <h1 style="font-size: clamp(2.25rem, 5vw, 3.5rem)">Utility-lər</h1>
+          <p class="demo-lead">
+            Semantik default-lar çox işi görür. Qalan 5%-lik incə düzəlişlər
+            üçün kiçik, proqnozlaşdırıla bilən utility dəsti.
+          </p>
+          <p class="demo-note" style="max-width: 46rem">
+            <strong>Qayda:</strong> əvvəl element, sonra atribut, yalnız sonra
+            utility. Utility-lər ən güclü layer-dədir, ona görə komponent
+            stillərini asanlıqla üstələyir.
+          </p>
+        </div>
+      </section>
+
+      <!-- Spacing -->
+      <section class="demo-section" id="spacing">
+        <div class="inj-container">
+          <p class="demo-eyebrow">01</p>
+          <h2>Spacing</h2>
+          <p class="demo-section-intro">
+            8px şkalası, <code>--inj-space-*</code> token-ləri üzərində.
+            <code>m</code>, <code>p</code> və məntiqi <code>mx/my/ms/me</code>
+            istiqamətləri var.
+          </p>
+
+          <div class="demo-grid-2">
+            <div class="demo-element">
+              <span class="demo-element-label">padding</span>
+              <div class="demo-row">
+                <div class="demo-box inj-p-2">p-2</div>
+                <div class="demo-box inj-p-4">p-4</div>
+                <div class="demo-box inj-p-6">p-6</div>
+                <div class="demo-box inj-p-8">p-8</div>
+              </div>
+            </div>
+
+            <div class="demo-element">
+              <span class="demo-element-label">margin / gap</span>
+              <div class="demo-box inj-mb-4">mb-4</div>
+              <div class="demo-box inj-mb-6">mb-6</div>
+              <div class="inj-cluster inj-gap-2">
+                <span class="inj-badge">gap-2</span>
+                <span class="inj-badge">gap-2</span>
+                <span class="inj-badge">gap-2</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-table-wrap" style="margin-block-start: 1.5rem">
+            <table class="inj-table-compact">
+              <thead>
+                <tr>
+                  <th scope="col">Pattern</th>
+                  <th scope="col">Nümunə</th>
+                  <th scope="col">Dəyər</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>.inj-m-{0…96}</code></td><td><code>.inj-m-4</code></td><td>margin: 1rem</td></tr>
+                <tr><td><code>.inj-mx-{0…96}</code></td><td><code>.inj-mx-auto</code></td><td>margin-inline: auto</td></tr>
+                <tr><td><code>.inj-p-{0…96}</code></td><td><code>.inj-p-6</code></td><td>padding: 1.5rem</td></tr>
+                <tr><td><code>.inj-ms-* / .inj-me-*</code></td><td><code>.inj-ms-2</code></td><td>margin-inline-start</td></tr>
+                <tr><td><code>.inj-gap-* / gap-x / gap-y</code></td><td><code>.inj-gap-3</code></td><td>gap: 0.75rem</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Display & flex -->
+      <section class="demo-section" id="display">
+        <div class="inj-container">
+          <p class="demo-eyebrow">02</p>
+          <h2>Display, flex, grid</h2>
+
+          <div class="demo-grid-2">
+            <div class="demo-element">
+              <span class="demo-element-label">flex</span>
+              <div class="inj-flex inj-items-center inj-justify-between inj-gap-3 inj-p-3 inj-bg-subtle">
+                <span>Sol</span>
+                <span class="inj-badge" data-variant="primary">Orta</span>
+                <span>Sağ</span>
+              </div>
+            </div>
+
+            <div class="demo-element">
+              <span class="demo-element-label">grid</span>
+              <div class="inj-grid inj-grid-cols-3 inj-gap-2">
+                <div class="demo-box" style="min-height: 3rem">1</div>
+                <div class="demo-box" style="min-height: 3rem">2</div>
+                <div class="demo-box" style="min-height: 3rem">3</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-table-wrap" style="margin-block-start: 1.5rem">
+            <table class="inj-table-compact">
+              <thead>
+                <tr>
+                  <th scope="col">Qrup</th>
+                  <th scope="col">Class-lar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Display</td><td><code>block</code>, <code>inline-flex</code>, <code>grid</code>, <code>hidden</code>, <code>contents</code></td></tr>
+                <tr><td>Flex</td><td><code>inj-flex-row/col</code>, <code>inj-items-*</code>, <code>inj-justify-*</code>, <code>inj-flex-1</code></td></tr>
+                <tr><td>Grid</td><td><code>inj-grid-cols-1…12</code>, <code>inj-col-span-*</code>, <code>inj-grid-auto</code></td></tr>
+                <tr><td>Ölçü</td><td><code>inj-w-*</code>, <code>inj-min-w-*</code>, <code>inj-max-w-*</code>, <code>inj-h-*</code>, <code>inj-min-h-*</code>, <code>inj-max-h-*</code>, <code>inj-size-*</code></td></tr>
+                <tr><td>Sıra</td><td><code>inj-order-first/last/1…12</code></td></tr>
+                <tr><td>Responsive</td><td><code>inj-sm-*</code>, <code>inj-md-*</code>, <code>inj-lg-*</code>, <code>inj-xl-*</code>, <code>inj-2xl-*</code></td></tr>
+                <tr><td>Layout primitives</td><td><code>inj-stack</code>, <code>inj-cluster</code>, <code>inj-sidebar</code>, <code>inj-switcher</code>, <code>inj-cover</code>, <code>inj-row</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Typography & colour -->
+      <section class="demo-section" id="tipografiya">
+        <div class="inj-container">
+          <p class="demo-eyebrow">03</p>
+          <h2>Tipografiya və rəng</h2>
+
+          <div class="demo-grid-2">
+            <div class="demo-element">
+              <span class="demo-element-label">text size / weight</span>
+              <p class="inj-text-xs inj-font-medium">inj-text-xs</p>
+              <p class="inj-text-sm">inj-text-sm</p>
+              <p class="inj-text-base">inj-text-base</p>
+              <p class="inj-text-lg">inj-text-lg</p>
+              <p class="inj-text-xl inj-font-semibold">inj-text-xl inj-font-semibold</p>
+              <p class="inj-text-2xl inj-font-bold">inj-text-2xl</p>
+              <p class="inj-text-3xl inj-font-black inj-tracking-tight">inj-text-3xl</p>
+            </div>
+
+            <div class="demo-element">
+              <span class="demo-element-label">text colours</span>
+              <div class="inj-stack" style="gap: 0.25rem">
+                <p class="inj-text-primary" style="margin: 0">inj-text-primary</p>
+                <p class="inj-text-success" style="margin: 0">inj-text-success</p>
+                <p class="inj-text-warning" style="margin: 0">inj-text-warning</p>
+                <p class="inj-text-danger" style="margin: 0">inj-text-danger</p>
+                <p class="inj-text-info" style="margin: 0">inj-text-info</p>
+                <p class="inj-text-muted" style="margin: 0">inj-text-muted</p>
+                <p class="inj-text-subtle" style="margin: 0">inj-text-subtle</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-element" style="margin-block-start: 1.5rem">
+            <span class="demo-element-label">alignment / helpers</span>
+            <p class="inj-text-center inj-bg-subtle inj-p-2">inj-text-center</p>
+            <p class="inj-text-end inj-bg-subtle inj-p-2">inj-text-end</p>
+            <p class="inj-truncate" style="max-width: 18rem">
+              Bu çox uzun mətn bir sətirdə kəsilir və sonunda ellipsis görünür.
+            </p>
+            <p class="inj-line-clamp-2" style="max-width: 24rem">
+              İki sətirlik clamp nümunəsi. Bu mətn iki sətirdən sonra kəsilir.
+              Davamı görünmür, çünki <code>line-clamp</code> tətbiq olunub.
+              Əlavə mətn burada davam edir.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Responsive -->
+      <section class="demo-section" id="responsive">
+        <div class="inj-container">
+          <p class="demo-eyebrow">04</p>
+          <h2>Responsive</h2>
+          <p class="demo-section-intro">
+            Mobile-first: <code>inj-md-*</code> yalnız 768px-dən yuxarı işləyir.
+            Pəncərəni kiçiltdikdə sütunlar azalır.
+          </p>
+
+          <div class="inj-grid inj-grid-cols-1 inj-md-grid-cols-2 inj-lg-grid-cols-4 inj-gap-3">
+            <div class="demo-box">1 sütun → 2 → 4</div>
+            <div class="demo-box">1 sütun → 2 → 4</div>
+            <div class="demo-box">1 sütun → 2 → 4</div>
+            <div class="demo-box">1 sütun → 2 → 4</div>
+          </div>
+
+          <p class="demo-note" style="margin-block-start: 1rem">
+            <strong>Responsive spacing:</strong> yalnız
+            <code>0, 1, 2, 3, 4, 6, 8, 12, 16</code> dəyərləri üçün generasiya
+            olunur. Tam şkala bütün ölçülərdə mövcuddur.
+          </p>
+
+          <div class="demo-table-wrap" style="margin-block-start: 1.5rem">
+            <table class="inj-table-compact">
+              <thead>
+                <tr>
+                  <th scope="col">Breakpoint</th>
+                  <th scope="col">Prefix</th>
+                  <th scope="col">Min-width</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>sm</td><td><code>inj-sm-*</code></td><td>640px</td></tr>
+                <tr><td>md</td><td><code>inj-md-*</code></td><td>768px</td></tr>
+                <tr><td>lg</td><td><code>inj-lg-*</code></td><td>1024px</td></tr>
+                <tr><td>xl</td><td><code>inj-xl-*</code></td><td>1280px</td></tr>
+                <tr><td>2xl</td><td><code>inj-2xl-*</code></td><td>1536px</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="demo-note" style="margin-block-start: 1.5rem">
+            <strong>Container queries:</strong> <code>.inj-cq</code> elementi
+            <code>container-type: inline-size</code> edir; uşaq komponentlər
+            <code>@container</code> ilə valideynin eninə uyğunlaşır.
+          </p>
+
+          <div class="inj-cq-xs demo-element" style="margin-block-start: 1rem">
+            <div class="inj-flex inj-flex-col inj-cq-row inj-items-center inj-gap-3 inj-p-3 inj-bg-subtle inj-rounded-md">
+              <span class="inj-badge" data-variant="primary">A</span>
+              <span class="inj-text-sm">Konteyner 20rem-dən geniş olduqda sətirlər yana keçir.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- A11y -->
+      <section class="demo-section" id="a11y">
+        <div class="inj-container">
+          <p class="demo-eyebrow">05</p>
+          <h2>Accessibility helper-ləri</h2>
+
+          <div class="demo-grid-2">
+            <div class="demo-element">
+              <span class="demo-element-label">inj-sr-only</span>
+              <p>
+                Ekranda görünməyən, ekran oxuyucusu üçün nəzərdə tutulmuş mətn:
+                <span class="inj-sr-only">Bu mətni yalnız ekran oxuyucusu görür.</span>
+                <span aria-hidden="true">(vizual olaraq burada heç nə yoxdur)</span>
+              </p>
+              <div class="demo-code">
+                <button type="button" class="inj-btn" data-variant="secondary" data-size="sm" data-copy>
+                  Kopyala
+                </button>
+                <pre><code>&lt;span class="inj-sr-only"&gt;Yalnız ekran oxuyucusu üçün&lt;/span&gt;</code></pre>
+              </div>
+            </div>
+
+            <div class="demo-element">
+              <span class="demo-element-label">focus ring</span>
+              <p class="inj-text-sm inj-text-muted">
+                <kbd>Tab</kbd> düyməsi ilə aşağıdaki düyməyə keçin — fokus
+                halqası həmişə görünür.
+              </p>
+              <button type="button">Fokuslanan düymə</button>
+              <p class="inj-text-sm inj-text-muted" style="margin-block-start: 0.75rem">
+                Minimum hədəf ölçüsü: <strong>44×44px</strong>.
+              </p>
+            </div>
+          </div>
+
+          <ul class="inj-cluster inj-list-none" style="margin-block-start: 1.5rem">
+            <li class="inj-badge" data-variant="success">WCAG 2.2 AA hədəfi</li>
+            <li class="inj-badge" data-variant="success">prefers-reduced-motion</li>
+            <li class="inj-badge" data-variant="success">prefers-contrast</li>
+            <li class="inj-badge" data-variant="success">forced-colors</li>
+            <li class="inj-badge" data-variant="success">klaviatura naviqasiyası</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="demo-footer">
+      <div class="inj-container">
+        <div class="demo-footer-bottom" style="margin-block-start: 0; border-block-start: 0; padding-block-start: 0">
+          <span>© 2026 !NFECS!A · MIT · v1.3.7 Delta build 3117</span>
+          <span><a href="themes.html">Temalar →</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

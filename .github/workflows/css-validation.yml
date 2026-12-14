@@ -1,0 +1,20 @@
+name: CSS Validation
+
+on:
+  push:
+    paths: ["src/**", "generators/**", "build/**"]
+  pull_request:
+    paths: ["src/**", "generators/**", "build/**"]
+
+jobs:
+  validate-css:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate CSS sources and @imports
+        run: npm run validate
+      - name: Build bundles
+        run: npm run build

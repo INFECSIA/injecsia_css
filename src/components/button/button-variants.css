@@ -1,0 +1,73 @@
+/* ==========================================================================
+   INJECSIA · COMPONENTS · BUTTON VARIANTS
+   ========================================================================== */
+@layer injecsia.components {
+  :where(button, .inj-btn, [role="button"])[data-variant="secondary"] {
+    --inj-btn-bg: var(--inj-color-bg);
+    --inj-btn-bg-hover: var(--inj-color-bg-subtle);
+    --inj-btn-bg-active: var(--inj-color-bg-muted);
+    --inj-btn-fg: var(--inj-color-fg);
+    --inj-btn-border: var(--inj-color-border-strong);
+  }
+
+  :where(button, .inj-btn, [role="button"])[data-variant="outline"] {
+    --inj-btn-bg: transparent;
+    --inj-btn-bg-hover: var(--inj-color-primary-soft);
+    --inj-btn-bg-active: var(--inj-color-primary-soft);
+    --inj-btn-fg: var(--inj-color-primary);
+    --inj-btn-border: var(--inj-color-primary);
+  }
+
+  :where(button, .inj-btn, [role="button"])[data-variant="ghost"] {
+    --inj-btn-bg: transparent;
+    --inj-btn-bg-hover: var(--inj-color-bg-muted);
+    --inj-btn-bg-active: var(--inj-color-bg-subtle);
+    --inj-btn-fg: var(--inj-color-fg);
+    --inj-btn-border: transparent;
+    box-shadow: none;
+  }
+
+  :where(button, .inj-btn, [role="button"])[data-variant="ghost"]:hover,
+  :where(button, .inj-btn, [role="button"])[data-variant="link"]:hover {
+    box-shadow: none;
+  }
+
+  :where(button, .inj-btn, [role="button"])[data-variant="success"] {
+    --inj-btn-bg: var(--inj-color-success);
+    --inj-btn-bg-hover: var(--inj-color-success-hover);
+    --inj-btn-bg-active: var(--inj-color-success-active);
+    --inj-btn-fg: var(--inj-color-on-success);
+  }
+
+  :where(button, .inj-btn, [role="button"])[data-variant="warning"] {
+    --inj-btn-bg: var(--inj-color-warning);
+    --inj-btn-bg-hover: var(--inj-color-warning-hover);
+    --inj-btn-bg-active: var(--inj-color-warning-active);
+    --inj-btn-fg: var(--inj-color-on-warning);
+  }
+
+  :where(button, .inj-btn, [role="button"])[data-variant="danger"] {
+    --inj-btn-bg: var(--inj-color-danger);
+    --inj-btn-bg-hover: var(--inj-color-danger-hover);
+    --inj-btn-bg-active: var(--inj-color-danger-active);
+    --inj-btn-fg: var(--inj-color-on-danger);
+  }
+
+  :where(button, .inj-btn, [role="button"])[data-variant="info"] {
+    --inj-btn-bg: var(--inj-color-info);
+    --inj-btn-bg-hover: var(--inj-color-info-hover);
+    --inj-btn-bg-active: var(--inj-color-info-active);
+    --inj-btn-fg: var(--inj-color-on-info);
+  }
+
+  :where(button, .inj-btn, [role="button"])[data-variant="link"] {
+    --inj-btn-bg: transparent;
+    --inj-btn-bg-hover: transparent;
+    --inj-btn-bg-active: transparent;
+    --inj-btn-fg: var(--inj-color-link);
+    --inj-btn-border: transparent;
+    box-shadow: none;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}

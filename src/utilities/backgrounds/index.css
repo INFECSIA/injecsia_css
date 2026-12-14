@@ -1,0 +1,27 @@
+/* ==========================================================================
+   INJECSIA · UTILITIES · BACKGROUNDS
+   ========================================================================== */
+@layer injecsia.utilities {
+  .inj-bg-base { background-color: var(--inj-color-bg); }
+  .inj-bg-subtle { background-color: var(--inj-color-bg-subtle); }
+  .inj-bg-muted { background-color: var(--inj-color-bg-muted); }
+  .inj-bg-primary { background-color: var(--inj-color-primary); }
+  .inj-bg-primary-soft { background-color: var(--inj-color-primary-soft); }
+  .inj-bg-secondary { background-color: var(--inj-color-secondary); }
+  .inj-bg-success { background-color: var(--inj-color-success); }
+  .inj-bg-success-soft { background-color: var(--inj-color-success-soft); }
+  .inj-bg-warning { background-color: var(--inj-color-warning); }
+  .inj-bg-warning-soft { background-color: var(--inj-color-warning-soft); }
+  .inj-bg-danger { background-color: var(--inj-color-danger); }
+  .inj-bg-danger-soft { background-color: var(--inj-color-danger-soft); }
+  .inj-bg-info { background-color: var(--inj-color-info); }
+  .inj-bg-info-soft { background-color: var(--inj-color-info-soft); }
+  .inj-bg-overlay { background-color: var(--inj-color-overlay); }
+  .inj-bg-white { background-color: #ffffff; }
+  .inj-bg-black { background-color: #000000; }
+  .inj-bg-transparent { background-color: transparent; }
+
+  .inj-bg-gradient-primary {
+    background-image: linear-gradient(135deg, var(--inj-color-primary), var(--inj-color-info));
+  }
+}

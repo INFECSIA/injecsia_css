@@ -1,0 +1,97 @@
+/* ==========================================================================
+   INJECSIA · ATTRIBUTES · ARIA & NATIVE STATES
+   Presence, inertness, disabled/readonly, validation, busy, selection, roles,
+   and sortable table indicators.
+   ========================================================================== */
+@layer injecsia.attributes {
+  [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+
+  [inert] {
+    pointer-events: none;
+    user-select: none;
+  }
+
+  :where([disabled], [aria-disabled="true"]) {
+    cursor: not-allowed;
+  }
+
+  [aria-disabled="true"] {
+    opacity: 0.6;
+  }
+
+  [aria-disabled="true"]:focus-visible {
+    outline-style: dashed;
+  }
+
+  :where(input, textarea, select)[readonly],
+  [aria-readonly="true"] {
+    background-color: var(--inj-color-bg-subtle);
+  }
+
+  [aria-invalid="true"] {
+    border-color: var(--inj-color-danger);
+  }
+
+  [aria-invalid="true"]:focus-visible {
+    outline-color: var(--inj-color-danger);
+  }
+
+  [aria-errormessage] {
+    color: var(--inj-color-danger);
+  }
+
+  label:has([aria-required="true"])::after {
+    content: " *";
+    color: var(--inj-color-danger);
+    font-weight: var(--inj-fw-bold);
+  }
+
+  [aria-busy="true"] {
+    cursor: progress;
+  }
+
+  a[aria-current] {
+    color: var(--inj-color-primary);
+    font-weight: var(--inj-fw-semibold);
+    text-decoration-thickness: 0.125em;
+  }
+
+  [aria-selected="true"] {
+    color: var(--inj-color-primary);
+    font-weight: var(--inj-fw-semibold);
+  }
+
+  [aria-pressed="true"] {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+
+  [role="link"] {
+    color: var(--inj-color-link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  th[aria-sort="ascending"]::after {
+    content: " \25B2";
+    font-size: 0.7em;
+    color: var(--inj-color-primary);
+  }
+
+  th[aria-sort="descending"]::after {
+    content: " \25BC";
+    font-size: 0.7em;
+    color: var(--inj-color-primary);
+  }
+
+  [inert] :focus-visible {
+    outline: none;
+  }
+}

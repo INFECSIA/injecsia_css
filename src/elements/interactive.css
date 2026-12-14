@@ -1,0 +1,114 @@
+/* ==========================================================================
+   INJECSIA · ELEMENTS · DETAILS & DIALOG
+   Native disclosure and modal dialog styling.
+   ========================================================================== */
+@layer injecsia.elements {
+  details {
+    border: 1px solid var(--inj-color-border);
+    border-radius: var(--inj-radius-md);
+    background-color: var(--inj-color-bg);
+    margin-block: 0 var(--inj-space-3);
+  }
+
+  details > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--inj-space-2);
+    min-height: var(--inj-target-size);
+    padding: var(--inj-space-3) var(--inj-space-4);
+    border-radius: var(--inj-radius-md);
+    font-weight: var(--inj-fw-semibold);
+    color: var(--inj-color-fg);
+    list-style: none;
+    user-select: none;
+    transition: background-color var(--inj-dur-fast) var(--inj-ease-out);
+  }
+
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details > summary::marker {
+    content: "";
+  }
+
+  details > summary::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    flex: none;
+    border-inline-end: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform var(--inj-dur-fast) var(--inj-ease-out);
+  }
+
+  details[open] > summary::before {
+    transform: rotate(45deg);
+  }
+
+  [dir="rtl"] details:not([open]) > summary::before {
+    transform: rotate(135deg);
+  }
+
+  @media (hover: hover) {
+    details > summary:hover {
+      background-color: var(--inj-color-bg-subtle);
+    }
+  }
+
+  details[open] > summary {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    border-block-end: 1px solid var(--inj-color-border);
+  }
+
+  details > :not(summary) {
+    margin-inline: var(--inj-space-4);
+  }
+
+  details > :not(summary):last-child {
+    margin-block-end: var(--inj-space-4);
+  }
+
+  details > :not(summary):first-of-type {
+    margin-block-start: var(--inj-space-3);
+  }
+
+  details[open] > summary + * {
+    animation: inj-fade-in-down var(--inj-dur-fast) var(--inj-ease-out);
+  }
+
+  details details {
+    margin-block: var(--inj-space-2);
+  }
+
+  /* --- Dialog ------------------------------------------------------------- */
+  dialog {
+    margin: auto;
+    width: min(32rem, calc(100% - 2rem));
+    max-width: calc(100% - 2rem);
+    max-height: calc(100% - 2rem);
+    overflow: auto;
+    padding: var(--inj-space-6);
+    border: 1px solid var(--inj-color-border);
+    border-radius: var(--inj-radius-lg);
+    background-color: var(--inj-color-bg);
+    color: var(--inj-color-fg);
+    box-shadow: var(--inj-shadow-2xl);
+  }
+
+  dialog::backdrop {
+    background-color: var(--inj-color-overlay);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+
+  dialog[open] {
+    animation: inj-fade-in-scale var(--inj-dur-base) var(--inj-ease-out);
+  }
+
+  dialog > :last-child {
+    margin-block-end: 0;
+  }
+}

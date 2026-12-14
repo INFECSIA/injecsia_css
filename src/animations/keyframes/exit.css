@@ -1,0 +1,136 @@
+/* ==========================================================================
+   INJECSIA · ANIMATIONS · KEYFRAMES · EXIT (26)
+   ========================================================================== */
+@layer injecsia.animations {
+  @keyframes inj-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  @keyframes inj-fade-out-up {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translate3d(0, -1rem, 0); }
+  }
+
+  @keyframes inj-fade-out-down {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translate3d(0, 1rem, 0); }
+  }
+
+  @keyframes inj-fade-out-left {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translate3d(-1.5rem, 0, 0); }
+  }
+
+  @keyframes inj-fade-out-right {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translate3d(1.5rem, 0, 0); }
+  }
+
+  @keyframes inj-fade-out-scale {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: scale(0.9); }
+  }
+
+  @keyframes inj-fade-out-blur {
+    from { opacity: 1; filter: blur(0); }
+    to { opacity: 0; filter: blur(8px); }
+  }
+
+  @keyframes inj-slide-out-up {
+    from { transform: none; }
+    to { transform: translate3d(0, -100%, 0); }
+  }
+
+  @keyframes inj-slide-out-down {
+    from { transform: none; }
+    to { transform: translate3d(0, 100%, 0); }
+  }
+
+  @keyframes inj-slide-out-left {
+    from { transform: none; }
+    to { transform: translate3d(-100%, 0, 0); }
+  }
+
+  @keyframes inj-slide-out-right {
+    from { transform: none; }
+    to { transform: translate3d(100%, 0, 0); }
+  }
+
+  @keyframes inj-zoom-out {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: scale(0.5); }
+  }
+
+  @keyframes inj-zoom-out-up {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translate3d(0, -2rem, 0) scale(0.6); }
+  }
+
+  @keyframes inj-zoom-out-down {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translate3d(0, 2rem, 0) scale(0.6); }
+  }
+
+  @keyframes inj-flip-out-x {
+    from { opacity: 1; transform: perspective(1000px) rotateX(0); }
+    to { opacity: 0; transform: perspective(1000px) rotateX(90deg); }
+  }
+
+  @keyframes inj-flip-out-y {
+    from { opacity: 1; transform: perspective(1000px) rotateY(0); }
+    to { opacity: 0; transform: perspective(1000px) rotateY(90deg); }
+  }
+
+  @keyframes inj-rotate-out {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: rotate(180deg) scale(0.5); }
+  }
+
+  @keyframes inj-roll-out {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translate3d(100%, 0, 0) rotate(120deg); }
+  }
+
+  @keyframes inj-bounce-out {
+    0% { opacity: 1; transform: scale(1); }
+    20% { transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.1); }
+    100% { opacity: 0; transform: scale(0.3); }
+  }
+
+  @keyframes inj-back-out-up {
+    0% { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: translate3d(0, -2rem, 0) scale(0.9); }
+  }
+
+  @keyframes inj-back-out-down {
+    0% { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: translate3d(0, 2rem, 0) scale(0.9); }
+  }
+
+  @keyframes inj-collapse-x {
+    from { opacity: 1; transform: scaleX(1); }
+    to { opacity: 0; transform: scaleX(0); }
+  }
+
+  @keyframes inj-collapse-y {
+    from { opacity: 1; transform: scaleY(1); }
+    to { opacity: 0; transform: scaleY(0); }
+  }
+
+  @keyframes inj-skew-out {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translate3d(2rem, 0, 0) skewX(-12deg); }
+  }
+
+  @keyframes inj-lift-out {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translate3d(0, -3rem, 0) scale(0.95); }
+  }
+
+  @keyframes inj-spiral-out {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: rotate(180deg) scale(0.2); }
+  }
+}

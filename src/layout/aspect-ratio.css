@@ -1,0 +1,32 @@
+/* ==========================================================================
+   INJECSIA · LAYOUT · MEDIA FRAMES & REELS
+   ========================================================================== */
+@layer injecsia.layout {
+  .inj-frame {
+    aspect-ratio: var(--inj-ratio);
+    overflow: hidden;
+    border-radius: var(--inj-radius-md);
+  }
+
+  .inj-frame > :where(img, video, iframe, object, embed) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+  }
+
+  .inj-reel {
+    display: flex;
+    gap: var(--inj-reel-gap, var(--inj-space-4));
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    padding-block-end: var(--inj-space-2);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .inj-reel > * {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+}

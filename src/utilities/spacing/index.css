@@ -1,0 +1,15 @@
+/* ==========================================================================
+   INJECSIA · UTILITIES · SPACING, FLOATS & AUTO MARGINS
+   ========================================================================== */
+@layer injecsia.utilities {
+  .inj-float-start { float: left; }
+  .inj-float-end { float: right; }
+  .inj-float-none { float: none; }
+
+  [dir="rtl"] .inj-float-start { float: right; }
+  [dir="rtl"] .inj-float-end { float: left; }
+
+  .inj-mx-auto { margin-inline: auto; }
+  .inj-my-auto { margin-block: auto; }
+  .inj-m-auto { margin: auto; }
+}

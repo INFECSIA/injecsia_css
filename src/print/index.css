@@ -1,0 +1,126 @@
+/* ==========================================================================
+   INJECSIA · PRINT
+   Print media defaults, page breaks, and visibility helpers.
+   ========================================================================== */
+@layer injecsia.utilities {
+  @media print {
+    @page {
+      margin: 2cm;
+    }
+
+    *,
+    *::before,
+    *::after {
+      background: transparent !important;
+      color: #000000 !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+
+    [data-tooltip]::before,
+    [data-tooltip]::after {
+      display: none !important;
+    }
+
+    html,
+    body {
+      background: #ffffff !important;
+      font-size: 12pt;
+      line-height: 1.5;
+    }
+
+    body {
+      padding: 0;
+      --inj-body-padding: 0px;
+    }
+
+    nav,
+    aside,
+    video,
+    audio,
+    iframe,
+    [popover],
+    dialog:not([open]),
+    .inj-no-print,
+    .inj-skip-link {
+      display: none !important;
+    }
+
+    .inj-print-only {
+      display: revert !important;
+    }
+
+    a[href^="http"]::after {
+      content: " (" attr(href) ")";
+      font-size: 0.85em;
+      font-weight: var(--inj-fw-normal);
+      word-break: break-all;
+    }
+
+    a[href^="#"]::after,
+    a[href^="javascript:"]::after {
+      content: "";
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      break-after: avoid-page;
+      page-break-after: avoid;
+    }
+
+    table,
+    figure,
+    pre,
+    blockquote,
+    img {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    thead {
+      display: table-header-group;
+    }
+
+    tfoot {
+      display: table-footer-group;
+    }
+
+    img,
+    svg {
+      max-width: 100% !important;
+    }
+
+    details:not([open]) > :not(summary) {
+      display: block;
+    }
+
+    details > summary::before {
+      display: none;
+    }
+
+    .inj-print-break-before {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    .inj-print-break-after {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .inj-print-avoid-break {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+
+  .inj-print-only {
+    display: none !important;
+  }
+}

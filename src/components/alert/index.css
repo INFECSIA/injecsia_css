@@ -1,0 +1,52 @@
+/* ==========================================================================
+   INJECSIA · COMPONENTS · ALERT
+   ========================================================================== */
+@layer injecsia.components {
+  .inj-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--inj-space-3);
+    padding: var(--inj-space-3) var(--inj-space-4);
+    border: 1px solid var(--inj-color-border);
+    border-inline-start: 4px solid var(--inj-color-primary);
+    border-radius: var(--inj-radius-md);
+    background-color: var(--inj-color-primary-soft);
+    color: var(--inj-color-fg);
+  }
+
+  .inj-alert-title {
+    margin: 0;
+    font-weight: var(--inj-fw-semibold);
+    line-height: var(--inj-lh-snug);
+  }
+
+  .inj-alert-text {
+    margin: 0;
+    color: var(--inj-color-fg-muted);
+    font-size: var(--inj-fs-sm);
+  }
+
+  .inj-alert > * {
+    min-width: 0;
+  }
+
+  :where(.inj-alert)[data-variant="success"] {
+    background-color: var(--inj-color-success-soft);
+    border-inline-start-color: var(--inj-color-success);
+  }
+
+  :where(.inj-alert)[data-variant="warning"] {
+    background-color: var(--inj-color-warning-soft);
+    border-inline-start-color: var(--inj-color-warning);
+  }
+
+  :where(.inj-alert)[data-variant="danger"] {
+    background-color: var(--inj-color-danger-soft);
+    border-inline-start-color: var(--inj-color-danger);
+  }
+
+  :where(.inj-alert)[data-variant="info"] {
+    background-color: var(--inj-color-info-soft);
+    border-inline-start-color: var(--inj-color-info);
+  }
+}

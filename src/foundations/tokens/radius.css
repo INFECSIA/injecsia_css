@@ -1,0 +1,23 @@
+/* ==========================================================================
+   INJECSIA · FOUNDATIONS · TOKENS · RADIUS & BORDERS
+   Border radius scale and border thickness tokens.
+   ========================================================================== */
+@layer injecsia.tokens {
+  :root,
+  [data-theme="light"] {
+    --inj-radius-none: 0px;
+    --inj-radius-xs: 0.125rem;
+    --inj-radius-sm: 0.25rem;
+    --inj-radius-md: 0.5rem;
+    --inj-radius-lg: 0.75rem;
+    --inj-radius-xl: 1rem;
+    --inj-radius-2xl: 1.5rem;
+    --inj-radius-full: 9999px;
+
+    --inj-border-width: 1px;
+    --inj-border-1: 1px;
+    --inj-border-2: 2px;
+    --inj-border-4: 4px;
+    --inj-border-8: 8px;
+  }
+}

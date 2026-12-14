@@ -1,0 +1,21 @@
+{
+  "rules": {
+    "at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": ["layer"]
+      }
+    ],
+    "custom-property-pattern": "^inj-[a-z0-9-_]+$",
+    "selector-class-pattern": "^(inj|demo)-[a-z0-9-]+$",
+    "no-duplicate-selectors": null,
+    "no-descending-specificity": null,
+    "declaration-block-no-duplicate-properties": [
+      true,
+      {
+        "ignore": ["consecutive-duplicates-with-different-values"]
+      }
+    ],
+    "keyframes-name-pattern": "^inj-[a-z0-9-]+$"
+  }
+}

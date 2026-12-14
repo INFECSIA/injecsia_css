@@ -1,0 +1,26 @@
+/* ==========================================================================
+   INJECSIA · UTILITIES · INTERACTION
+   ========================================================================== */
+@layer injecsia.utilities {
+  .inj-cursor-pointer { cursor: pointer; }
+  .inj-cursor-default { cursor: default; }
+  .inj-cursor-text { cursor: text; }
+  .inj-cursor-move { cursor: move; }
+  .inj-cursor-grab { cursor: grab; }
+  .inj-cursor-grabbing { cursor: grabbing; }
+  .inj-cursor-not-allowed { cursor: not-allowed; }
+  .inj-cursor-wait { cursor: wait; }
+  .inj-cursor-help { cursor: help; }
+  .inj-cursor-zoom-in { cursor: zoom-in; }
+
+  .inj-select-none { user-select: none; }
+  .inj-select-text { user-select: text; }
+  .inj-select-all { user-select: all; }
+  .inj-select-auto { user-select: auto; }
+
+  .inj-pointer-events-none { pointer-events: none; }
+  .inj-pointer-events-auto { pointer-events: auto; }
+  .inj-resize-none { resize: none; }
+  .inj-resize-y { resize: vertical; }
+  .inj-resize-both { resize: both; }
+}

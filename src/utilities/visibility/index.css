@@ -1,0 +1,8 @@
+/* ==========================================================================
+   INJECSIA · UTILITIES · VISIBILITY
+   ========================================================================== */
+@layer injecsia.utilities {
+  .inj-visible { visibility: visible; }
+  .inj-invisible { visibility: hidden; }
+  .inj-collapse { visibility: collapse; }
+}

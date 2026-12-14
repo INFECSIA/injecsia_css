@@ -1,0 +1,53 @@
+/* ==========================================================================
+   INJECSIA · FOUNDATIONS · TOKENS · TYPOGRAPHY
+   Font families, fluid clamp() type scale, weights, line heights & measure.
+   ========================================================================== */
+@layer injecsia.tokens {
+  :root,
+  [data-theme="light"] {
+    --inj-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+      Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji",
+      "Segoe UI Emoji";
+    --inj-font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    --inj-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+      "Liberation Mono", "Courier New", monospace;
+    --inj-font-display: var(--inj-font-sans);
+
+    --inj-fs-xs: clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);
+    --inj-fs-sm: clamp(0.875rem, 0.85rem + 0.15vw, 0.9375rem);
+    --inj-fs-base: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+    --inj-fs-lg: clamp(1.125rem, 1.07rem + 0.3vw, 1.25rem);
+    --inj-fs-xl: clamp(1.25rem, 1.16rem + 0.45vw, 1.5rem);
+    --inj-fs-2xl: clamp(1.5rem, 1.35rem + 0.75vw, 1.875rem);
+    --inj-fs-3xl: clamp(1.875rem, 1.65rem + 1.1vw, 2.25rem);
+    --inj-fs-4xl: clamp(2.25rem, 1.9rem + 1.7vw, 3rem);
+    --inj-fs-5xl: clamp(3rem, 2.4rem + 2.8vw, 4rem);
+    --inj-fs-6xl: clamp(3.75rem, 2.8rem + 4.5vw, 5rem);
+
+    --inj-fw-thin: 100;
+    --inj-fw-extralight: 200;
+    --inj-fw-light: 300;
+    --inj-fw-normal: 400;
+    --inj-fw-medium: 500;
+    --inj-fw-semibold: 600;
+    --inj-fw-bold: 700;
+    --inj-fw-extrabold: 800;
+    --inj-fw-black: 900;
+
+    --inj-lh-none: 1;
+    --inj-lh-tight: 1.15;
+    --inj-lh-snug: 1.3;
+    --inj-lh-base: 1.6;
+    --inj-lh-relaxed: 1.75;
+    --inj-lh-loose: 2;
+
+    --inj-ls-tighter: -0.05em;
+    --inj-ls-tight: -0.025em;
+    --inj-ls-normal: 0em;
+    --inj-ls-wide: 0.025em;
+    --inj-ls-wider: 0.05em;
+    --inj-ls-widest: 0.1em;
+
+    --inj-measure: 65ch;
+  }
+}

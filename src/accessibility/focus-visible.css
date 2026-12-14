@@ -1,0 +1,2 @@
+/* Re-exports canonical keyboard focus rules from states/focus.css. */
+@import url("../states/focus.css");

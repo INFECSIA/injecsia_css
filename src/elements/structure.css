@@ -1,0 +1,42 @@
+/* ==========================================================================
+   INJECSIA · ELEMENTS · STRUCTURE
+   HTML5 sectioning elements and normalised legacy tags.
+   ========================================================================== */
+@layer injecsia.elements {
+  main,
+  article,
+  section,
+  aside,
+  header,
+  footer,
+  nav,
+  figure,
+  figcaption,
+  details,
+  summary,
+  hgroup,
+  search,
+  address {
+    display: block;
+  }
+
+  search {
+    display: block;
+  }
+
+  /* --- Deprecated elements (normalised, not encouraged) ------------------ */
+  marquee {
+    display: block;
+    overflow: hidden;
+  }
+
+  center {
+    display: block;
+    text-align: center;
+  }
+
+  font {
+    font: inherit;
+    color: inherit;
+  }
+}

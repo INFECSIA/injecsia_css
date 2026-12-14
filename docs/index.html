@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="az" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>!NJECS!A — yazma, sadəcə import et</title>
+    <meta name="author" content="!NFECS!A" />
+    <meta
+      name="description"
+      content="!NJECS!A — semantik HTML, atribut-driven state, 107 animasiya və design token-lər üzərində qurulmuş universal, classless-first CSS framework."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../dist/injecsia.css" />
+    <link rel="stylesheet" href="assets/demo.css" />
+    <script src="assets/demo.js" defer></script>
+  </head>
+  <body>
+    <a class="inj-skip-link" href="#main">Məzmuna keç</a>
+    <div class="demo-progress inj-scroll-progress" aria-hidden="true"></div>
+
+    <header class="demo-header">
+      <div class="inj-container demo-header-inner">
+        <a class="demo-brand" href="index.html">
+          <span class="demo-logo" aria-hidden="true">!</span>
+          <span>NJECS!A</span>
+        </a>
+
+        <nav aria-label="Əsas naviqasiya">
+          <div class="inj-nav">
+            <ul>
+              <li><a href="index.html">Sənəd</a></li>
+              <li><a href="elements.html">Elementlər</a></li>
+              <li><a href="attributes.html">Atributlar</a></li>
+              <li><a href="animations.html">Animasiyalar</a></li>
+              <li><a href="utilities.html">Utility</a></li>
+              <li><a href="themes.html">Temalar</a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="demo-theme">
+          <label for="theme-select">Tema</label>
+          <select id="theme-select" data-theme-select>
+            <option value="auto">Avtomatik</option>
+            <option value="light">İşıqlı</option>
+            <option value="dark">Qaranlıq</option>
+            <option value="hc">Yüksək kontrast</option>
+            <option value="sepia">Sepiya</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ================================================================= -->
+      <section class="demo-hero">
+        <div class="inj-container">
+          <span class="inj-badge" data-variant="primary">v1.3.7 Delta · build 3117 · MIT</span>
+          <h1>Yazma. <span class="demo-gradient">Sadəcə import et.</span></h1>
+          <p class="demo-lead">
+            !NJECS!A HTML-i tam dizayn sisteminə çevirir. Semantik elementlər, HTML
+            atributları və design token-lər kifayətdir — nə class siyahısı, nə
+            konfiqurasiya faylı, nə də JavaScript.
+          </p>
+
+          <div class="demo-actions">
+            <a class="inj-btn" href="#basla" data-size="lg">Sürətli başlanğıc</a>
+            <a class="inj-btn" data-variant="secondary" data-size="lg" href="elements.html">
+              Element bələdçisi
+            </a>
+            <span class="demo-kbd-hint">
+              <kbd>Ctrl</kbd> + <kbd>U</kbd> ilə mənbəyə bax
+            </span>
+          </div>
+
+          <ul class="demo-stats">
+            <li class="demo-stat"><strong>107</strong><span>animasiya</span></li>
+            <li class="demo-stat"><strong>2 900+</strong><span>utility</span></li>
+            <li class="demo-stat"><strong>11</strong><span>layer</span></li>
+            <li class="demo-stat"><strong>≈29 KB</strong><span>gzip · tam</span></li>
+            <li class="demo-stat"><strong>0</strong><span>asılılıq</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <section class="demo-section" id="basla">
+        <div class="inj-container">
+          <p class="demo-eyebrow">Başlanğıc</p>
+          <h2>Üç addım. Hamısı budur.</h2>
+          <p class="demo-section-intro">
+            Heç bir build, konfiqurasiya və ya class adı lazım deyil. Framework
+            gələcəkdə dəyişsə belə, HTML-iniz olduğu kimi qalır.
+          </p>
+
+          <div class="demo-grid-3">
+            <div class="demo-feature">
+              <span class="demo-feature-icon" aria-hidden="true">1</span>
+              <h3>Import et</h3>
+              <p>Bir <code>&lt;link&gt;</code> və ya npm importu. Başqa heç nə.</p>
+            </div>
+            <div class="demo-feature">
+              <span class="demo-feature-icon" aria-hidden="true">2</span>
+              <h3>HTML yaz</h3>
+              <p>Başlıq, cədvəl, forma — hamısı avtomatik gözəl görünür.</p>
+            </div>
+            <div class="demo-feature">
+              <span class="demo-feature-icon" aria-hidden="true">3</span>
+              <h3>İncə düzəliş et</h3>
+              <p>Yalnız lazım olduqda utility və ya token override istifadə et.</p>
+            </div>
+          </div>
+
+          <div class="demo-grid-2" style="margin-block-start: 2rem">
+            <div>
+              <h3>CDN və ya npm</h3>
+              <div class="demo-code">
+                <button type="button" class="inj-btn" data-variant="secondary" data-size="sm" data-copy>
+                  Kopyala
+                </button>
+                <pre><code>&lt;link rel="stylesheet" href="/dist/injecsia.min.css"&gt;
+
+# və ya
+npm install injecsia
+import "injecsia";</code></pre>
+              </div>
+              <p class="demo-note">
+                <strong>Qeyd:</strong> CDN linki paket nəşr olunduqdan sonra
+                <code>cdn.jsdelivr.net/npm/injecsia/dist/injecsia.min.css</code>
+                formasını alacaq.
+              </p>
+            </div>
+
+            <div>
+              <h3>İlk səhifə</h3>
+              <div class="demo-code">
+                <button type="button" class="inj-btn" data-variant="secondary" data-size="sm" data-copy>
+                  Kopyala
+                </button>
+                <pre><code>&lt;main class="inj-container inj-prose"&gt;
+  &lt;h1&gt;Salam, dünya&lt;/h1&gt;
+  &lt;p&gt;Bu səhifədə bir dənə də class yoxdur.&lt;/p&gt;
+  &lt;button&gt;Yadda saxla&lt;/button&gt;
+&lt;/main&gt;</code></pre>
+              </div>
+              <p class="demo-note">
+                <strong>Nəticə:</strong> başlıq tipografiyası, paraqraf ritmi,
+                düymənin ölçüsü, fokus halqası və dark mode — hamısı hazır.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <section class="demo-section" id="prinsipler">
+        <div class="inj-container">
+          <p class="demo-eyebrow">Fəlsəfə</p>
+          <h2>HTML atributları API-dir</h2>
+          <p class="demo-section-intro">
+            Framework-ün ən vacib qərarı: state-i class ilə deyil, brauzerin
+            artıq tanıdığı atributlarla idarə etmək. JavaScript yalnız atributu
+            dəyişir — görünüş avtomatik dəyişir.
+          </p>
+
+          <div class="demo-grid-3">
+            <div class="demo-feature">
+              <h3><code>[disabled]</code></h3>
+              <p>Düymə və input-lar avtomatik solğunlaşır, cursor dəyişir.</p>
+              <p style="margin-block-start: 1rem">
+                <button type="button" disabled>Disabled</button>
+              </p>
+            </div>
+            <div class="demo-feature">
+              <h3><code>[aria-invalid]</code></h3>
+              <p>Xəta halı yalnız rəng deyil — kontur və mətnlə də göstərilir.</p>
+              <p style="margin-block-start: 1rem">
+                <input type="email" value="yanlish@" aria-invalid="true" aria-label="E-poçt" aria-describedby="email-error" />
+                <span id="email-error" class="inj-text-danger inj-text-sm">Düzgün e-poçt daxil edin.</span>
+              </p>
+            </div>
+            <div class="demo-feature">
+              <h3><code>[popover]</code></h3>
+              <p>Yeni Popover API-si üçün yalnız atribut kifayətdir.</p>
+              <p style="margin-block-start: 1rem">
+                <button type="button" popovertarget="quick-popover" data-variant="secondary">
+                  Popover aç
+                </button>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <section class="demo-section" id="tipografiya">
+        <div class="inj-container">
+          <p class="demo-eyebrow">Tipografiya</p>
+          <h2>Başlıqlar, mətn, kod</h2>
+          <p class="demo-section-intro">
+            Ölçülər <code>clamp()</code> ilə fluid-dir: mobil və masaüstü arasında
+            heç bir breakpoint yazmadan tarazlaşır.
+          </p>
+
+          <div class="demo-grid-2">
+            <div class="demo-type-stack">
+              <h1 style="margin: 0">Başlıq 1</h1>
+              <h2 style="margin: 0">Başlıq 2</h2>
+              <h3 style="margin: 0">Başlıq 3</h3>
+              <h4 style="margin: 0">Başlıq 4</h4>
+              <h5 style="margin: 0">Başlıq 5</h5>
+              <h6 style="margin: 0">Başlıq 6</h6>
+            </div>
+
+            <div>
+              <p>
+                Bu adi bir paraqrafdır. <strong>Güclü vurğu</strong>,
+                <em>maili vurğu</em>, <a href="#tipografiya">link</a>,
+                <mark>işarələnmiş mətn</mark>, <code>inline kod</code>,
+                <kbd>Ctrl</kbd> + <kbd>K</kbd>, <abbr title="Cascading Style Sheets">CSS</abbr>,
+                <small>xırda mətn</small> və <del>silinmiş</del> / <ins>əlavə edilmiş</ins>
+                mətn bir yerdə.
+              </p>
+              <p>
+                Kimi <q>sitatlar</q> avtomatik dırnaq işarələri alır,<sup>1</sup>
+                alt<sub>2</sub> indekslər düzgün yerləşir.
+              </p>
+              <blockquote>
+                Ən yaxşı CSS, heç CSS yazmadığın CSS-dir.
+                <cite>— !NFECS!A fəlsəfəsi</cite>
+              </blockquote>
+
+              <ul>
+                <li>İşarəsiz siyahı default olaraq nizamlıdır.</li>
+                <li>
+                  İç-içə siyahılar:
+                  <ul>
+                    <li>avtomatik boşluq</li>
+                    <li>marker rəngi token-dən</li>
+                  </ul>
+                </li>
+              </ul>
+
+              <ol>
+                <li>Birinci</li>
+                <li>İkinci</li>
+              </ol>
+
+              <dl>
+                <dt>Semantik</dt>
+                <dd>Elementin mənası görünüşündən əvvəl gəlir.</dd>
+                <dt>Atribut-driven</dt>
+                <dd>State markup-da yaşayır.</dd>
+              </dl>
+            </div>
+          </div>
+
+          <div class="demo-code" style="margin-block-start: 2rem">
+            <button type="button" class="inj-btn" data-variant="secondary" data-size="sm" data-copy>
+              Kopyala
+            </button>
+            <pre><code>/* Bir dənə də class yoxdur */
+&lt;h2&gt;Başlıq&lt;/h2&gt;
+&lt;p&gt;Mətn &lt;mark&gt;işarələnmiş&lt;/mark&gt; hissə ilə.&lt;/p&gt;
+&lt;blockquote&gt;Sitat&lt;cite&gt;— Müəllif&lt;/cite&gt;&lt;/blockquote&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <section class="demo-section" id="formalar">
+        <div class="inj-container">
+          <p class="demo-eyebrow">Formalar</p>
+          <h2>Bütün input tipləri, bir sistem</h2>
+          <p class="demo-section-intro">
+            Label, ipucu, xəta və validasiya — hamısı semantik markup ilə.
+            Minimum hədəf ölçüsü 44×44px, fokus halqası həmişə görünür.
+          </p>
+
+          <div class="demo-grid-2">
+            <form class="inj-stack" aria-label="Nümunə forma">
+              <div class="inj-field">
+                <label for="demo-name">Ad, soyad</label>
+                <input id="demo-name" name="name" type="text" placeholder="Aysel Məmmədova" autocomplete="name" />
+                <span class="inj-field-hint">Pasportda olduğu kimi yazın.</span>
+              </div>
+
+              <div class="inj-field">
+                <label for="demo-email">E-poçt</label>
+                <input
+                  id="demo-email"
+                  name="email"
+                  type="email"
+                  value="aysel@example"
+                  aria-invalid="true"
+                  aria-describedby="demo-email-error"
+                  required
+                />
+                <span class="inj-field-hint">İş e-poçtunuz.</span>
+                <span class="inj-field-error" id="demo-email-error" aria-live="polite">Düzgün e-poçt ünvanı daxil edin.</span>
+              </div>
+
+              <div class="inj-field">
+                <label for="demo-role">Vəzifə</label>
+                <select id="demo-role" name="role">
+                  <option value="">Seçin…</option>
+                  <option>Frontend developer</option>
+                  <option>Dizayner</option>
+                  <option>Məhsul meneceri</option>
+                </select>
+              </div>
+
+              <div class="inj-field">
+                <label for="demo-message">Mesaj</label>
+                <textarea id="demo-message" name="message" rows="4" placeholder="Layihəniz haqqında…"></textarea>
+              </div>
+
+              <fieldset>
+                <legend>Əlaqə üsulu</legend>
+                <label><input type="radio" name="contact" value="email" checked /> E-poçt</label>
+                <label><input type="radio" name="contact" value="phone" /> Telefon</label>
+              </fieldset>
+
+              <label>
+                <input type="checkbox" name="newsletter" checked />
+                Yeniliklərdən xəbərdar ol
+              </label>
+
+              <div class="inj-field">
+                <label for="demo-range">Büdcə (min AZN)</label>
+                <input id="demo-range" type="range" min="0" max="10000" step="500" value="2500" />
+              </div>
+
+              <div class="inj-row">
+                <button type="button">Göndər</button>
+                <button type="button" data-variant="secondary">Qaralama</button>
+                <button type="button" data-variant="ghost" disabled>Disabled</button>
+              </div>
+            </form>
+
+            <div class="inj-stack">
+              <div class="inj-field">
+                <label for="demo-file">Fayl</label>
+                <input id="demo-file" type="file" />
+              </div>
+
+              <div class="inj-field">
+                <label for="demo-color">Rəng</label>
+                <input id="demo-color" type="color" value="#4f46e5" />
+              </div>
+
+              <div class="inj-field">
+                <label for="demo-date">Tarix</label>
+                <input id="demo-date" type="date" value="2026-10-18" />
+              </div>
+
+              <div>
+                <p class="inj-text-sm inj-text-muted" style="margin-block-end: 0.25rem">Progress</p>
+                <progress value="72" max="100">72%</progress>
+              </div>
+
+              <div>
+                <p class="inj-text-sm inj-text-muted" style="margin-block-end: 0.25rem">Meter</p>
+                <meter value="0.72" min="0" max="1" low="0.4" high="0.8" optimum="0.9">72%</meter>
+              </div>
+
+              <div class="demo-note">
+                <strong>Validasiya:</strong> yuxarıdaki e-poçt sahəsi
+                <code>aria-invalid="true"</code> olduğu üçün qırmızı kontur və
+                izah mətni göstərir. Rəng təkbaşına siqnal deyil.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <section class="demo-section" id="komponentler">
+        <div class="inj-container">
+          <p class="demo-eyebrow">Komponentlər</p>
+          <h2>Kiçik, CSS-only bloklar</h2>
+          <p class="demo-section-intro">
+            Bunlar opsionaldır: <code>dist/injecsia.core.css</code> yükləsəniz belə
+            semantik default-lar işləyir. Komponentlər yalnız <code>inj-</code>
+            prefiksi ilə gəlir.
+          </p>
+
+          <h3>Düymələr</h3>
+          <div class="demo-row" style="margin-block-end: 0.75rem">
+            <button type="button">Primary</button>
+            <button type="button" data-variant="secondary">Secondary</button>
+            <button type="button" data-variant="outline">Outline</button>
+            <button type="button" data-variant="ghost">Ghost</button>
+            <button type="button" data-variant="danger">Danger</button>
+            <button type="button" data-variant="success">Success</button>
+            <button type="button" data-variant="link">Link</button>
+          </div>
+          <div class="demo-row" style="margin-block-end: 2rem">
+            <button type="button" data-size="sm">Kiçik</button>
+            <button type="button">Normal</button>
+            <button type="button" data-size="lg">Böyük</button>
+            <button type="button" data-size="icon" aria-label="Yadda saxla">★</button>
+            <button type="button" aria-busy="true">Yüklənir…</button>
+            <a class="inj-btn" href="#komponentler" data-variant="outline">Link düymə</a>
+          </div>
+
+          <div class="demo-grid-2">
+            <div>
+              <h3>Bildirişlər</h3>
+              <div class="inj-stack">
+                <div class="inj-alert">
+                  <div>
+                    <p class="inj-alert-title">Məlumat</p>
+                    <p class="inj-alert-text">Bu, standart bir informativ mesajdır.</p>
+                  </div>
+                </div>
+                <div class="inj-alert" data-variant="success">
+                  <div>
+                    <p class="inj-alert-title">Uğurlu</p>
+                    <p class="inj-alert-text">Dəyişikliklər yadda saxlanıldı.</p>
+                  </div>
+                </div>
+                <div class="inj-alert" data-variant="warning">
+                  <div>
+                    <p class="inj-alert-title">Diqqət</p>
+                    <p class="inj-alert-text">Bu əməliyyat geri qaytarıla bilməz.</p>
+                  </div>
+                </div>
+                <div class="inj-alert" data-variant="danger">
+                  <div>
+                    <p class="inj-alert-title">Xəta</p>
+                    <p class="inj-alert-text">Server cavab vermədi. Yenidən cəhd edin.</p>
+                  </div>
+                </div>
+              </div>
+
+              <h3 style="margin-block-start: 2rem">Nişanlar</h3>
+              <div class="demo-row">
+                <span class="inj-badge">Default</span>
+                <span class="inj-badge" data-variant="primary">Primary</span>
+                <span class="inj-badge" data-variant="success">Success</span>
+                <span class="inj-badge" data-variant="warning">Warning</span>
+                <span class="inj-badge" data-variant="danger">Danger</span>
+                <span class="inj-badge" data-variant="solid">Solid</span>
+              </div>
+
+              <h3 style="margin-block-start: 2rem">Avatarlar</h3>
+              <div class="inj-avatar-group">
+                <span class="inj-avatar" aria-label="Aysel Məmmədova">AM</span>
+                <span class="inj-avatar">RK</span>
+                <span class="inj-avatar">TQ</span>
+                <span class="inj-avatar">+7</span>
+              </div>
+            </div>
+
+            <div>
+              <h3>Kart</h3>
+              <article class="inj-card">
+                <div class="inj-card-header">
+                  <h4 class="inj-card-title">Token əsaslı tema</h4>
+                  <span class="inj-badge" data-variant="primary">Yeni</span>
+                </div>
+                <div class="inj-card-body">
+                  <p class="inj-card-text">
+                    Bütün rənglər, boşluqlar və kölgələr CSS dəyişənləridir.
+                    Brendinizə uyğunlaşdırmaq üçün bir neçə sətir kifayətdir.
+                  </p>
+                  <p class="inj-card-text" style="margin-block-start: 0.75rem">
+                    <code>--inj-color-primary: #ff006e;</code>
+                  </p>
+                </div>
+                <div class="inj-card-footer">
+                  <span class="inj-text-sm inj-text-muted">2 dəqiqəlik oxu</span>
+                  <a class="inj-btn" data-size="sm" href="themes.html">Temalara bax</a>
+                </div>
+              </article>
+
+              <h3 style="margin-block-start: 2rem">Tablar</h3>
+              <div class="inj-tabs">
+                <div role="tablist" aria-label="Kod nümunələri">
+                  <button type="button" role="tab" id="tab-html" aria-controls="panel-html" aria-selected="true" tabindex="0">
+                    HTML
+                  </button>
+                  <button type="button" role="tab" id="tab-css" aria-controls="panel-css" aria-selected="false" tabindex="-1">
+                    CSS
+                  </button>
+                  <button type="button" role="tab" id="tab-js" aria-controls="panel-js" aria-selected="false" tabindex="-1">
+                    JS
+                  </button>
+                </div>
+                <div role="tabpanel" id="panel-html" aria-labelledby="tab-html" tabindex="0">
+                  <p style="margin: 0">
+                    <code>&lt;button popovertarget="menu"&gt;Menyu&lt;/button&gt;</code>
+                  </p>
+                </div>
+                <div role="tabpanel" id="panel-css" aria-labelledby="tab-css" tabindex="0" hidden>
+                  <p style="margin: 0">
+                    <code>:root { --inj-color-primary: #ff006e; }</code>
+                  </p>
+                </div>
+                <div role="tabpanel" id="panel-js" aria-labelledby="tab-js" tabindex="0" hidden>
+                  <p style="margin: 0">
+                    <code>el.setAttribute('aria-expanded', 'true');</code>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="demo-divider" />
+
+          <div class="demo-grid-2">
+            <div>
+              <h3>Accordion</h3>
+              <div class="inj-accordion">
+                <details open>
+                  <summary>Class yazmaq lazımdır?</summary>
+                  <p>Xeyr. Semantik elementlər default olaraq stillidir.</p>
+                </details>
+                <details>
+                  <summary>React ilə işləyir?</summary>
+                  <p>Bəli. Framework CSS-dir, runtime-dan asılı deyil.</p>
+                </details>
+                <details>
+                  <summary>Öz CSS-im ziddiyyət yaradır?</summary>
+                  <p>
+                    Xeyr. Bütün qaydalar <code>@layer</code> içindədir; layer
+                    olmayan CSS-iniz həmişə üstün olacaq.
+                  </p>
+                </details>
+              </div>
+            </div>
+
+            <div>
+              <h3>Dialog, popover, tooltip</h3>
+              <div class="demo-row" style="margin-block-end: 1rem">
+                <button type="button" data-dialog-open="demo-dialog">Dialog aç</button>
+                <button type="button" data-variant="secondary" popovertarget="demo-popover">
+                  Popover aç
+                </button>
+                <button type="button" data-variant="outline" data-tooltip="Bu, CSS-only tooltip-dir">
+                  Tooltip
+                </button>
+              </div>
+
+              <div class="demo-note">
+                <strong>Klaviatura:</strong> dialogda <kbd>Esc</kbd> bağlayır,
+                tablar arasında <kbd>←</kbd> / <kbd>→</kbd> keçid var, tooltip
+                fokusda da görünür.
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin-block-start: 2rem">Naviqasiya</h3>
+          <div class="demo-grid-2">
+            <div>
+              <nav class="inj-breadcrumb" aria-label="Naviqasiya yolu">
+                <ol>
+                  <li><a href="index.html">Ana səhifə</a></li>
+                  <li><a href="elements.html">Sənəd</a></li>
+                  <li><span aria-current="page">Komponentlər</span></li>
+                </ol>
+              </nav>
+            </div>
+            <div>
+              <nav class="inj-pagination" aria-label="Səhifələmə">
+                <ul>
+                  <li><span aria-disabled="true">Əvvəlki</span></li>
+                  <li><a href="#komponentler">1</a></li>
+                  <li><a href="#komponentler" aria-current="page">2</a></li>
+                  <li><a href="#komponentler">3</a></li>
+                  <li><a href="#komponentler">Sonrakı</a></li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <section class="demo-section" id="cedveller">
+        <div class="inj-container">
+          <p class="demo-eyebrow">Cədvəllər</p>
+          <h2>Məlumat üçün nəzərdə tutulmuş</h2>
+          <p class="demo-section-intro">
+            Başlıqlar, sətir hover-i, sıralama göstəriciləri və mobil üçün
+            üfüqi sürüşdürmə.
+          </p>
+
+          <div class="demo-table-wrap">
+            <table class="inj-table-striped">
+              <caption>Framework build nəticələri (v1.3.7 · build 3117)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Fayl</th>
+                  <th scope="col">Təyinat</th>
+                  <th scope="col">Ölçü (gzip)</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>injecsia.core.css</code></td>
+                  <td>Reset + tokens + elementlər</td>
+                  <td>8.1 KB</td>
+                  <td><span class="inj-badge" data-variant="success">Hazır</span></td>
+                </tr>
+                <tr>
+                  <td><code>injecsia.utilities.css</code></td>
+                  <td>Utility + responsive</td>
+                  <td>17.9 KB</td>
+                  <td><span class="inj-badge" data-variant="success">Hazır</span></td>
+                </tr>
+                <tr>
+                  <td><code>injecsia.animations.css</code></td>
+                  <td>107 keyframe + kontrol</td>
+                  <td>6.2 KB</td>
+                  <td><span class="inj-badge" data-variant="success">Hazır</span></td>
+                </tr>
+                <tr>
+                  <td><code>injecsia.min.css</code></td>
+                  <td>Tam build</td>
+                  <td>29.3 KB</td>
+                  <td><span class="inj-badge" data-variant="primary">≤ 50 KB</span></td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="2">Cəmi (tam build)</td>
+                  <td>29.3 KB</td>
+                  <td>Büdcə daxilində</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <section class="demo-section" id="layout">
+        <div class="inj-container">
+          <p class="demo-eyebrow">Layout & utility</p>
+          <h2>Yalnız lazım olanda</h2>
+          <p class="demo-section-intro">
+            Semantik default-lar çox işi görür. Qalanı üçün 12 sütunlu grid,
+            flex, stack, cluster və spacing utility-ləri var.
+          </p>
+
+          <h3>12 sütunlu grid</h3>
+          <div class="inj-grid inj-grid-cols-2 inj-md-grid-cols-4" style="margin-block-end: 2rem">
+            <div class="demo-box">1</div>
+            <div class="demo-box">2</div>
+            <div class="demo-box">3</div>
+            <div class="demo-box">4</div>
+            <div class="demo-box inj-col-span-2">span 2</div>
+            <div class="demo-box">6</div>
+            <div class="demo-box">7</div>
+          </div>
+
+          <div class="demo-grid-2">
+            <div>
+              <h3>Cluster</h3>
+              <div class="inj-cluster" style="margin-block-end: 1rem">
+                <span class="inj-badge">Vue</span>
+                <span class="inj-badge">React</span>
+                <span class="inj-badge">Svelte</span>
+                <span class="inj-badge">Solid</span>
+                <span class="inj-badge">Vanilla</span>
+              </div>
+              <p class="inj-text-sm inj-text-muted">
+                <code>.inj-cluster</code> — avtomatik sarma və bərabər boşluq.
+              </p>
+            </div>
+
+            <div>
+              <h3>Spacing utility</h3>
+              <div class="demo-box inj-p-4 inj-mb-4">p-4 · mb-4</div>
+              <div class="demo-box inj-p-6 inj-bg-primary-soft">p-6 · bg-primary-soft</div>
+            </div>
+          </div>
+
+          <h3 style="margin-block-start: 2rem">Rəng utility-ləri</h3>
+          <ul class="demo-swatches">
+            <li class="demo-swatch">
+              <div class="demo-swatch-color inj-bg-primary"></div>
+              <span class="demo-swatch-label">inj-bg-primary</span>
+            </li>
+            <li class="demo-swatch">
+              <div class="demo-swatch-color inj-bg-success"></div>
+              <span class="demo-swatch-label">inj-bg-success</span>
+            </li>
+            <li class="demo-swatch">
+              <div class="demo-swatch-color inj-bg-warning"></div>
+              <span class="demo-swatch-label">inj-bg-warning</span>
+            </li>
+            <li class="demo-swatch">
+              <div class="demo-swatch-color inj-bg-danger"></div>
+              <span class="demo-swatch-label">inj-bg-danger</span>
+            </li>
+            <li class="demo-swatch">
+              <div class="demo-swatch-color inj-bg-info"></div>
+              <span class="demo-swatch-label">inj-bg-info</span>
+            </li>
+            <li class="demo-swatch">
+              <div class="demo-swatch-color inj-bg-subtle"></div>
+              <span class="demo-swatch-label">inj-bg-subtle</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <section class="demo-section" id="animasiyalar">
+        <div class="inj-container">
+          <p class="demo-eyebrow">Hərəkət</p>
+          <h2>107 hazır animasiya</h2>
+          <p class="demo-section-intro">
+            Entrance, exit, attention, loading, emphasis və scroll-driven.
+            Hamısı yalnız <code>transform</code>, <code>opacity</code> və
+            <code>filter</code> ilə işləyir.
+          </p>
+
+          <div class="demo-grid-4">
+            <div class="demo-box inj-anim-fade-in-up inj-dur-slow">fade-in-up</div>
+            <div class="demo-box inj-anim-zoom-in inj-dur-slow inj-delay-100">zoom-in</div>
+            <div class="demo-box inj-anim-bounce-in inj-dur-slow inj-delay-200">bounce-in</div>
+            <div class="demo-box inj-anim-slide-in-right inj-dur-slow inj-delay-300">slide-in-right</div>
+            <div class="demo-box inj-anim-pulse inj-anim-infinite">pulse</div>
+            <div class="demo-box inj-anim-float inj-anim-infinite">float</div>
+            <div class="demo-box inj-anim-shake-x inj-anim-infinite">shake-x</div>
+            <div class="demo-box inj-anim-spin inj-anim-infinite">spin</div>
+          </div>
+
+          <p style="margin-block-start: 1.5rem">
+            <a class="inj-btn" href="animations.html">Bütün animasiyalara bax</a>
+          </p>
+
+          <div class="demo-note" style="margin-block-start: 1.5rem">
+            <strong>Motion-safe:</strong> əməliyyat sistemi "hərəkəti azalt"
+            seçimini aktiv etsə, bütün animasiyalar avtomatik söndürülür.
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <section class="demo-section" id="tema">
+        <div class="inj-container">
+          <p class="demo-eyebrow">Temalar</p>
+          <h2>Bir atribut, beş tema</h2>
+          <p class="demo-section-intro">
+            <code>data-theme="dark"</code>, <code>"hc"</code>, <code>"sepia"</code>
+            və ya heç bir atribut — OS temasına avtomatik uyğunlaşma.
+          </p>
+
+          <div class="demo-grid-2">
+            <div>
+              <ul class="demo-swatches">
+                <li class="demo-swatch">
+                  <div class="demo-swatch-color inj-bg-primary"></div>
+                  <span class="demo-swatch-label">--inj-color-primary</span>
+                </li>
+                <li class="demo-swatch">
+                  <div class="demo-swatch-color" style="background: var(--inj-color-bg)"></div>
+                  <span class="demo-swatch-label">--inj-color-bg</span>
+                </li>
+                <li class="demo-swatch">
+                  <div class="demo-swatch-color" style="background: var(--inj-color-fg)"></div>
+                  <span class="demo-swatch-label">--inj-color-fg</span>
+                </li>
+                <li class="demo-swatch">
+                  <div class="demo-swatch-color" style="background: var(--inj-color-border)"></div>
+                  <span class="demo-swatch-label">--inj-color-border</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="demo-code">
+              <button type="button" class="inj-btn" data-variant="secondary" data-size="sm" data-copy>
+                Kopyala
+              </button>
+              <pre><code>/* Brendinizə uyğunlaşdırın */
+:root {
+  --inj-color-primary: #ff006e;
+  --inj-color-bg: #fffaf5;
+  --inj-radius-md: 12px;
+  --inj-font-sans: "Inter", system-ui, sans-serif;
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="demo-row" style="margin-block-start: 1.5rem">
+            <button type="button" data-variant="secondary" data-theme-set="auto">Avtomatik</button>
+            <button type="button" data-variant="secondary" data-theme-set="light">İşıqlı</button>
+            <button type="button" data-variant="secondary" data-theme-set="dark">Qaranlıq</button>
+            <button type="button" data-variant="secondary" data-theme-set="hc">Yüksək kontrast</button>
+            <button type="button" data-variant="secondary" data-theme-set="sepia">Sepiya</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="demo-footer">
+      <div class="inj-container">
+        <div class="demo-footer-grid">
+          <div>
+            <a class="demo-brand" href="index.html" style="font-size: 1rem">
+              <span class="demo-logo" aria-hidden="true">!</span>
+              <span>NJECS!A</span>
+            </a>
+            <p style="margin-block: 0.75rem 0; max-width: 24rem">
+              Universal, classless-first CSS framework. Semantik HTML-i dizayn
+              sisteminə çevirir.
+            </p>
+          </div>
+          <div>
+            <h2>Sənəd</h2>
+            <ul>
+              <li><a href="elements.html">Elementlər</a></li>
+              <li><a href="attributes.html">Atributlar</a></li>
+              <li><a href="animations.html">Animasiyalar</a></li>
+              <li><a href="utilities.html">Utility</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Resurslar</h2>
+            <ul>
+              <li><a href="../README.md">README</a></li>
+              <li><a href="../CHANGELOG.md">CHANGELOG</a></li>
+              <li><a href="../CONTRIBUTING.md">Töhfə vermək</a></li>
+              <li><a href="../LICENSE">Lisenziya (MIT)</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Layihə</h2>
+            <ul>
+              <li><a href="themes.html">Temalar və tokenlər</a></li>
+              <li><a href="../dist/injecsia.css">Tam CSS</a></li>
+              <li><a href="../dist/stats.json">Build statistikası</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="demo-footer-bottom">
+          <span>© 2026 !NFECS!A · MIT lisenziyası · v1.3.7 Delta build 3117</span>
+          <span>HTML yaz → gözəl görünsün.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Dialogs & popovers live outside the flow -->
+    <dialog id="demo-dialog" class="inj-modal" aria-labelledby="demo-dialog-title">
+      <div class="inj-modal-header">
+        <h2 id="demo-dialog-title">Layihəni yadda saxlayaq?</h2>
+        <button class="inj-modal-close" type="button" data-dialog-close aria-label="Bağla">✕</button>
+      </div>
+      <div class="inj-modal-body">
+        <p>
+          Bu, native <code>&lt;dialog&gt;</code> elementidir. Fokus tələsi,
+          <kbd>Esc</kbd> davranışı və <code>::backdrop</code> brauzerdən gəlir.
+        </p>
+        <div class="inj-field">
+          <label for="dialog-note">Qeyd</label>
+          <input id="dialog-note" type="text" placeholder="Qısa qeyd…" />
+        </div>
+      </div>
+      <div class="inj-modal-footer">
+        <button type="button" data-variant="secondary" data-dialog-close>Ləğv et</button>
+        <button type="button" data-dialog-close>Təsdiqlə</button>
+      </div>
+    </dialog>
+
+    <div id="demo-popover" popover>
+      <p style="margin-block-end: 0.5rem"><strong>Popover API</strong></p>
+      <p style="margin: 0" class="inj-text-sm">
+        Yalnız <code>popover</code> və <code>popovertarget</code> atributları.
+        JavaScript yoxdur.
+      </p>
+    </div>
+
+    <div id="quick-popover" popover>
+      <p style="margin: 0" class="inj-text-sm">
+        Bu popover <code>popovertarget</code> ilə açılır və <kbd>Esc</kbd> ilə bağlanır.
+      </p>
+    </div>
+  </body>
+</html>

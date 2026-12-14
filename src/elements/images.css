@@ -1,0 +1,36 @@
+/* ==========================================================================
+   INJECSIA · ELEMENTS · MEDIA
+   Embedded frames, video, audio, svg, canvas, object & embed elements.
+   ========================================================================== */
+@layer injecsia.elements {
+  iframe {
+    width: 100%;
+    border: 0;
+    border-radius: var(--inj-radius-md);
+  }
+
+  video {
+    width: 100%;
+    border-radius: var(--inj-radius-md);
+  }
+
+  audio {
+    width: 100%;
+    min-height: var(--inj-target-size);
+  }
+
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  canvas {
+    max-width: 100%;
+    height: auto;
+  }
+
+  object,
+  embed {
+    max-width: 100%;
+  }
+}

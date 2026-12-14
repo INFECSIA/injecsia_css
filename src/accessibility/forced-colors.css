@@ -1,0 +1,57 @@
+/* ==========================================================================
+   INJECSIA · ACCESSIBILITY · CONTRAST, FORCED COLORS & TRANSPARENCY
+   System preference adaptations for contrast, Windows High Contrast, and
+   reduced transparency.
+   ========================================================================== */
+@layer injecsia.themes {
+  @media (prefers-contrast: more) {
+    :root {
+      --inj-color-fg-muted: var(--inj-color-fg);
+      --inj-color-fg-subtle: var(--inj-color-fg);
+      --inj-color-border: var(--inj-color-border-strong);
+      --inj-color-focus: var(--inj-color-fg);
+    }
+
+    :where(button, input, select, textarea, .inj-btn) {
+      border-width: 2px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :root {
+      --inj-color-focus: Highlight;
+      --inj-color-border: CanvasText;
+      --inj-color-border-strong: CanvasText;
+    }
+
+    :focus-visible {
+      outline: 3px solid Highlight;
+      outline-offset: 2px;
+    }
+
+    :where(button, input, select, textarea, .inj-btn) {
+      border: 1px solid ButtonText;
+    }
+
+    select,
+    progress,
+    meter {
+      -webkit-appearance: auto;
+      appearance: auto;
+      background-image: none;
+    }
+
+    .inj-skeleton {
+      border: 1px solid CanvasText;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    dialog::backdrop,
+    [popover]::backdrop {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background-color: var(--inj-color-overlay);
+    }
+  }
+}

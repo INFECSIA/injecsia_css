@@ -1,0 +1,18 @@
+/* ==========================================================================
+   INJECSIA · COMPONENTS · CARD HEADER & FOOTER
+   ========================================================================== */
+@layer injecsia.components {
+  .inj-card-header,
+  .inj-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--inj-space-3);
+    flex-wrap: wrap;
+  }
+
+  .inj-card-header {
+    padding: var(--inj-space-4) var(--inj-space-5);
+    border-block-end: 1px solid var(--inj-color-border);
+  }
+}

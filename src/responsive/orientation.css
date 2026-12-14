@@ -1,0 +1,40 @@
+/* ==========================================================================
+   INJECSIA · RESPONSIVE · ORIENTATION, INPUT CAPABILITY & TRANSPARENCY
+   Device orientation, hover/pointer media helpers, and reduced transparency.
+   ========================================================================== */
+@layer injecsia.utilities {
+  /* --- Orientation -------------------------------------------------------- */
+  @media (orientation: portrait) {
+    .inj-landscape-only {
+      display: none !important;
+    }
+  }
+
+  @media (orientation: landscape) {
+    .inj-portrait-only {
+      display: none !important;
+    }
+  }
+
+  /* --- Input capability --------------------------------------------------- */
+  @media (hover: hover) and (pointer: fine) {
+    .inj-touch-only {
+      display: none !important;
+    }
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .inj-mouse-only {
+      display: none !important;
+    }
+  }
+
+  /* --- Data-saving & transparency ---------------------------------------- */
+  @media (prefers-reduced-transparency: reduce) {
+    .inj-backdrop-blur {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background-color: var(--inj-color-bg);
+    }
+  }
+}

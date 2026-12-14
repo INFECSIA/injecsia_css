@@ -1,0 +1,48 @@
+/* ==========================================================================
+   INJECSIA · COMPONENTS · PAGINATION
+   ========================================================================== */
+@layer injecsia.components {
+  :where(.inj-pagination) ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--inj-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :where(.inj-pagination) a,
+  :where(.inj-pagination) button,
+  :where(.inj-pagination) span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--inj-target-size);
+    min-height: var(--inj-target-size);
+    padding: var(--inj-space-1) var(--inj-space-2);
+    border: 1px solid transparent;
+    border-radius: var(--inj-radius-md);
+    background-color: transparent;
+    color: var(--inj-color-fg);
+    font-size: var(--inj-fs-sm);
+    box-shadow: none;
+    text-decoration: none;
+  }
+
+  :where(.inj-pagination) a:hover,
+  :where(.inj-pagination) button:hover {
+    background-color: var(--inj-color-bg-muted);
+    border-color: var(--inj-color-border);
+  }
+
+  .inj-pagination [aria-current="page"] {
+    background-color: var(--inj-color-primary);
+    color: var(--inj-color-on-primary);
+    font-weight: var(--inj-fw-semibold);
+  }
+
+  .inj-pagination [aria-disabled="true"] {
+    opacity: 0.5;
+  }
+}

@@ -1,0 +1,21 @@
+/* ==========================================================================
+   INJECSIA · ATTRIBUTES · DIRECTION & LANGUAGE
+   RTL/LTR directionality and script-safe heading letter-spacing.
+   ========================================================================== */
+@layer injecsia.attributes {
+  [dir="rtl"] {
+    direction: rtl;
+    text-align: start;
+  }
+
+  [dir="ltr"] {
+    direction: ltr;
+    text-align: start;
+  }
+
+  /* Letter-spacing can break Arabic/Persian/Urdu joining; reset it there. */
+  :where([dir="rtl"], [lang="ar"], [lang="fa"], [lang="ur"], [lang="he"])
+    :where(h1, h2, h3, h4, h5, h6) {
+    letter-spacing: normal;
+  }
+}

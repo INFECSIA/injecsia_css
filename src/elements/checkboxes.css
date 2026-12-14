@@ -1,0 +1,39 @@
+/* ==========================================================================
+   INJECSIA · ELEMENTS · CHECKBOXES
+   ========================================================================== */
+@layer injecsia.elements {
+  label:has(input[type="checkbox"], input[type="radio"]) {
+    display: flex;
+    align-items: center;
+    gap: var(--inj-space-2);
+    min-height: var(--inj-target-size);
+    margin-block-end: 0;
+    font-weight: var(--inj-fw-normal);
+    cursor: pointer;
+  }
+
+  :where(input[type="checkbox"]) + label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--inj-space-2);
+    min-height: var(--inj-target-size);
+    margin-block-end: 0;
+    font-weight: var(--inj-fw-normal);
+    cursor: pointer;
+  }
+
+  :where(input[type="checkbox"]) {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+    margin: 0;
+    vertical-align: -0.15em;
+    accent-color: var(--inj-color-primary);
+    cursor: pointer;
+  }
+
+  input[type="checkbox"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}

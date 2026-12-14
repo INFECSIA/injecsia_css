@@ -1,0 +1,39 @@
+/* ==========================================================================
+   INJECSIA · FOUNDATIONS · TOKENS · TRANSITIONS & FOCUS
+   Duration, easing, delay, focus ring, and base transition tokens.
+   ========================================================================== */
+@layer injecsia.tokens {
+  :root,
+  [data-theme="light"] {
+    --inj-dur-instant: 50ms;
+    --inj-dur-fast: 150ms;
+    --inj-dur-base: 250ms;
+    --inj-dur-slow: 400ms;
+    --inj-dur-slower: 700ms;
+
+    --inj-ease-linear: linear;
+    --inj-ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --inj-ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --inj-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --inj-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --inj-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --inj-ease-elastic: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+
+    --inj-delay-75: 75ms;
+    --inj-delay-100: 100ms;
+    --inj-delay-150: 150ms;
+    --inj-delay-200: 200ms;
+    --inj-delay-300: 300ms;
+    --inj-delay-500: 500ms;
+    --inj-delay-700: 700ms;
+    --inj-delay-1000: 1000ms;
+
+    --inj-focus-ring-width: 2px;
+    --inj-focus-ring-offset: 2px;
+    --inj-transition-base: color var(--inj-dur-fast) var(--inj-ease-out),
+      background-color var(--inj-dur-fast) var(--inj-ease-out),
+      border-color var(--inj-dur-fast) var(--inj-ease-out),
+      box-shadow var(--inj-dur-fast) var(--inj-ease-out),
+      transform var(--inj-dur-fast) var(--inj-ease-out);
+  }
+}

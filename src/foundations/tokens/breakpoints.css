@@ -1,0 +1,14 @@
+/* ==========================================================================
+   INJECSIA · FOUNDATIONS · TOKENS · BREAKPOINTS
+   Reference breakpoints (build-time values for media queries).
+   ========================================================================== */
+@layer injecsia.tokens {
+  :root,
+  [data-theme="light"] {
+    --inj-bp-sm: 640px;
+    --inj-bp-md: 768px;
+    --inj-bp-lg: 1024px;
+    --inj-bp-xl: 1280px;
+    --inj-bp-2xl: 1536px;
+  }
+}

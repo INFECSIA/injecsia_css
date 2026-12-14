@@ -1,0 +1,19 @@
+/* ==========================================================================
+   INJECSIA · STATES · FOCUS
+   Keyboard focus visibility without mouse focus noise.
+   ========================================================================== */
+@layer injecsia.states {
+  :focus-visible {
+    outline: var(--inj-focus-ring-width) solid var(--inj-color-focus);
+    outline-offset: var(--inj-focus-ring-offset);
+  }
+
+  a:focus-visible,
+  summary:focus-visible {
+    border-radius: var(--inj-radius-xs);
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+}

@@ -1,0 +1,34 @@
+/* ==========================================================================
+   INJECSIA · ANIMATIONS · MOTION SAFETY & RTL MIRRORS
+   ========================================================================== */
+@layer injecsia.utilities {
+  [dir="rtl"] .inj-anim-fade-in-left { animation-name: inj-fade-in-right; }
+  [dir="rtl"] .inj-anim-fade-in-right { animation-name: inj-fade-in-left; }
+  [dir="rtl"] .inj-anim-fade-out-left { animation-name: inj-fade-out-right; }
+  [dir="rtl"] .inj-anim-fade-out-right { animation-name: inj-fade-out-left; }
+  [dir="rtl"] .inj-anim-slide-in-left { animation-name: inj-slide-in-right; }
+  [dir="rtl"] .inj-anim-slide-in-right { animation-name: inj-slide-in-left; }
+  [dir="rtl"] .inj-anim-slide-out-left { animation-name: inj-slide-out-right; }
+  [dir="rtl"] .inj-anim-slide-out-right { animation-name: inj-slide-out-left; }
+
+  @media (prefers-reduced-motion: reduce) {
+    [class*="inj-anim-"],
+    [class*="inj-scroll-"] {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .inj-skeleton {
+      animation: none !important;
+    }
+
+    .inj-transition,
+    .inj-transition-all,
+    .inj-transition-colors,
+    .inj-transition-opacity,
+    .inj-transition-shadow,
+    .inj-transition-transform {
+      transition: none !important;
+    }
+  }
+}

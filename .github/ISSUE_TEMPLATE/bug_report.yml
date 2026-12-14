@@ -1,0 +1,38 @@
+name: Bug Report
+description: Report a CSS, layout, theme, or build issue in !NJECS!A
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear summary of what happened vs. expected behavior.
+    validations:
+      required: true
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Affected Layer or Bundle
+      options:
+        - injecsia.css (full)
+        - injecsia.core.css
+        - foundations (tokens / reset / base)
+        - elements / attributes / states
+        - components
+        - animations
+        - utilities / layout
+        - themes / accessibility / print
+        - build / scripts
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal HTML Reproduction
+      render: html
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser / OS / Theme
+      placeholder: Chrome 124, macOS, data-theme="dark", dir="ltr"

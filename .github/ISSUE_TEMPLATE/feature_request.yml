@@ -1,0 +1,26 @@
+name: Feature Request
+description: Propose a new token, semantic element rule, utility, or component
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: Why does semantic HTML + existing tokens/utilities not cover this?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed CSS / Token / Attribute API
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Design Alignment
+      options:
+        - label: Zero runtime JavaScript required
+        - label: Uses logical CSS properties (RTL-safe)
+        - label: Fits within published gzip budgets

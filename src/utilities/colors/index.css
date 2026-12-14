@@ -1,0 +1,20 @@
+/* ==========================================================================
+   INJECSIA · UTILITIES · TEXT COLORS
+   ========================================================================== */
+@layer injecsia.utilities {
+  .inj-text-primary { color: var(--inj-color-primary); }
+  .inj-text-secondary { color: var(--inj-color-secondary); }
+  .inj-text-success { color: var(--inj-color-success); }
+  .inj-text-warning { color: var(--inj-color-warning); }
+  .inj-text-danger { color: var(--inj-color-danger); }
+  .inj-text-info { color: var(--inj-color-info); }
+  .inj-text-link { color: var(--inj-color-link); }
+  .inj-text-fg { color: var(--inj-color-fg); }
+  .inj-text-muted { color: var(--inj-color-fg-muted); }
+  .inj-text-subtle { color: var(--inj-color-fg-subtle); }
+  .inj-text-white { color: #ffffff; }
+  .inj-text-black { color: #000000; }
+  .inj-text-transparent { color: transparent; }
+  .inj-text-current { color: currentColor; }
+  .inj-text-inherit { color: inherit; }
+}

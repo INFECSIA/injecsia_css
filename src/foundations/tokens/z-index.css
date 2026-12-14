@@ -1,0 +1,19 @@
+/* ==========================================================================
+   INJECSIA · FOUNDATIONS · TOKENS · Z-INDEX
+   Stacking order tokens.
+   ========================================================================== */
+@layer injecsia.tokens {
+  :root,
+  [data-theme="light"] {
+    --inj-z-base: 0;
+    --inj-z-raised: 1;
+    --inj-z-dropdown: 1000;
+    --inj-z-sticky: 1020;
+    --inj-z-banner: 1030;
+    --inj-z-overlay: 1040;
+    --inj-z-modal: 1050;
+    --inj-z-popover: 1060;
+    --inj-z-tooltip: 1070;
+    --inj-z-toast: 1080;
+  }
+}

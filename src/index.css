@@ -1,0 +1,35 @@
+/*!
+ * !NJECS!A v1.3.7 "Delta" build 3117 — universal, classless-first CSS framework
+ * Author: !NFECS!A
+ * MIT License
+ *
+ * This is the native-CSS entry point. Import it directly in a browser or
+ * build distribution bundles with `npm run build` (dist/ holds every bundle).
+ */
+@layer injecsia.reset,
+       injecsia.tokens,
+       injecsia.base,
+       injecsia.elements,
+       injecsia.attributes,
+       injecsia.states,
+       injecsia.layout,
+       injecsia.components,
+       injecsia.animations,
+       injecsia.utilities,
+       injecsia.themes;
+
+@import url("./foundations/reset/index.css");
+@import url("./foundations/tokens/index.css");
+@import url("./foundations/base/index.css");
+@import url("./elements/index.css");
+@import url("./attributes/index.css");
+@import url("./states/index.css");
+@import url("./layout/index.css");
+@import url("./components/index.css");
+@import url("./animations/index.css");
+@import url("./accessibility/screen-reader.css");
+@import url("./utilities/index.css");
+@import url("./themes/index.css");
+@import url("./accessibility/forced-colors.css");
+@import url("./print/index.css");
+@import url("./responsive/index.css");

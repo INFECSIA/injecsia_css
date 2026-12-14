@@ -1,0 +1,65 @@
+/* ==========================================================================
+   INJECSIA · THEMES · SEPIA
+   Warm reading palette for [data-theme="sepia"].
+   ========================================================================== */
+@layer injecsia.themes {
+  [data-theme="sepia"] {
+    color-scheme: light;
+
+    --inj-color-bg: #fbf6ec;
+    --inj-color-bg-subtle: #f5edde;
+    --inj-color-bg-muted: #ede3d0;
+    --inj-color-fg: #3b2f2f;
+    --inj-color-fg-muted: #5b4b3e;
+    --inj-color-fg-subtle: #756252;
+
+    --inj-color-border: #e0d3bf;
+    --inj-color-border-strong: #c9b79c;
+
+    --inj-color-secondary: #5b4b3e;
+    --inj-color-secondary-hover: #4a3c31;
+    --inj-color-on-secondary: #ffffff;
+
+    --inj-color-primary: #9a3412;
+    --inj-color-primary-hover: #7c2d12;
+    --inj-color-primary-active: #6b2410;
+    --inj-color-on-primary: #ffffff;
+
+    --inj-color-link: #9a3412;
+    --inj-color-link-hover: #7c2d12;
+    --inj-color-visited: #7e22ce;
+    --inj-color-focus: #9a3412;
+
+    --inj-color-success: #166534;
+    --inj-color-success-hover: #14532d;
+    --inj-color-success-active: #052e16;
+    --inj-color-warning: #92400e;
+    --inj-color-warning-hover: #78350f;
+    --inj-color-warning-active: #652c0a;
+    --inj-color-danger: #b91c1c;
+    --inj-color-danger-hover: #991b1b;
+    --inj-color-danger-active: #7f1d1d;
+    --inj-color-info: #075985;
+    --inj-color-info-hover: #0c4a6e;
+    --inj-color-info-active: #082f49;
+
+    --inj-color-primary-soft: #f6e6d8;
+    --inj-color-success-soft: #e7f0e0;
+    --inj-color-warning-soft: #f7ecd0;
+    --inj-color-danger-soft: #f6ddd6;
+    --inj-color-info-soft: #e2ecef;
+
+    --inj-color-selection-bg: #e8c9a8;
+    --inj-color-selection-fg: #3b2f2f;
+
+    --inj-color-overlay: rgb(59 47 47 / 0.55);
+
+    --inj-shadow-xs: 0 1px 2px rgb(59 47 47 / 0.08);
+    --inj-shadow-sm: 0 1px 3px rgb(59 47 47 / 0.12), 0 1px 2px rgb(59 47 47 / 0.08);
+    --inj-shadow-md: 0 4px 6px -1px rgb(59 47 47 / 0.12), 0 2px 4px -2px rgb(59 47 47 / 0.1);
+    --inj-shadow-lg: 0 10px 15px -3px rgb(59 47 47 / 0.12), 0 4px 6px -4px rgb(59 47 47 / 0.1);
+    --inj-shadow-xl: 0 20px 25px -5px rgb(59 47 47 / 0.14), 0 8px 10px -6px rgb(59 47 47 / 0.1);
+    --inj-shadow-2xl: 0 25px 50px -12px rgb(59 47 47 / 0.3);
+    --inj-shadow-inner: inset 0 2px 4px rgb(59 47 47 / 0.08);
+  }
+}

@@ -1,0 +1,93 @@
+/* ==========================================================================
+   INJECSIA · FOUNDATIONS · TOKENS · COLORS
+   Colours ship as HEX (universal) and are upgraded to OKLCH where supported.
+   ========================================================================== */
+@layer injecsia.tokens {
+  :root,
+  [data-theme="light"] {
+    /* --- Brand & semantic colours ---------------------------------------- */
+    --inj-color-primary: #4f46e5;
+    --inj-color-primary-hover: #4338ca;
+    --inj-color-primary-active: #3730a3;
+    --inj-color-on-primary: #ffffff;
+
+    --inj-color-secondary: #475569;
+    --inj-color-secondary-hover: #334155;
+    --inj-color-on-secondary: #ffffff;
+
+    --inj-color-success: #047857;
+    --inj-color-success-hover: #065f46;
+    --inj-color-success-active: #064e3b;
+    --inj-color-on-success: #ffffff;
+    --inj-color-warning: #b45309;
+    --inj-color-warning-hover: #92400e;
+    --inj-color-warning-active: #78350f;
+    --inj-color-on-warning: #ffffff;
+    --inj-color-danger: #b91c1c;
+    --inj-color-danger-hover: #991b1b;
+    --inj-color-danger-active: #7f1d1d;
+    --inj-color-on-danger: #ffffff;
+    --inj-color-info: #0369a1;
+    --inj-color-info-hover: #075985;
+    --inj-color-info-active: #0c4a6e;
+    --inj-color-on-info: #ffffff;
+
+    --inj-color-link: #4338ca;
+    --inj-color-link-hover: #3730a3;
+    --inj-color-visited: #7e22ce;
+    --inj-color-focus: var(--inj-color-primary);
+
+    /* --- Surfaces & text -------------------------------------------------- */
+    --inj-color-bg: #ffffff;
+    --inj-color-bg-subtle: #f8fafc;
+    --inj-color-bg-muted: #f1f5f9;
+    --inj-color-fg: #0f172a;
+    --inj-color-fg-muted: #475569;
+    --inj-color-fg-subtle: #64748b;
+    --inj-color-border: #e2e8f0;
+    --inj-color-border-strong: #cbd5e1;
+
+    --inj-color-primary-soft: #eef2ff;
+    --inj-color-success-soft: #ecfdf5;
+    --inj-color-warning-soft: #fffbeb;
+    --inj-color-danger-soft: #fef2f2;
+    --inj-color-info-soft: #f0f9ff;
+
+    --inj-color-overlay: rgb(2 6 23 / 0.55);
+    --inj-color-selection-bg: #c7d2fe;
+    --inj-color-selection-fg: #1e1b4b;
+  }
+
+  /* Modern colour space upgrade: same palette, perceptually even lightness. */
+  @supports (color: oklch(0 0 0)) {
+    :root,
+    [data-theme="light"] {
+      --inj-color-primary: oklch(51.1% 0.23 277);
+      --inj-color-primary-hover: oklch(45.7% 0.215 277);
+      --inj-color-primary-active: oklch(39.8% 0.177 277.4);
+      --inj-color-secondary: oklch(44.6% 0.037 257.3);
+      --inj-color-success: oklch(50.8% 0.105 165.6);
+      --inj-color-warning: oklch(55.5% 0.146 49);
+      --inj-color-danger: oklch(50.5% 0.19 27.5);
+      --inj-color-info: oklch(50% 0.119 242.7);
+      --inj-color-link: oklch(45.7% 0.215 277);
+      --inj-color-link-hover: oklch(39.8% 0.177 277.4);
+      --inj-color-visited: oklch(49.6% 0.237 301.9);
+      --inj-color-fg: oklch(20.8% 0.04 265.8);
+      --inj-color-fg-muted: oklch(44.6% 0.037 257.3);
+      --inj-color-fg-subtle: oklch(55.4% 0.041 257.4);
+      --inj-color-bg: oklch(100% 0 0);
+      --inj-color-bg-subtle: oklch(98.4% 0.003 247.9);
+      --inj-color-bg-muted: oklch(96.8% 0.007 247.9);
+      --inj-color-border: oklch(92.9% 0.013 255.5);
+      --inj-color-border-strong: oklch(86.9% 0.02 252.9);
+      --inj-color-primary-soft: oklch(96.2% 0.018 272.3);
+      --inj-color-success-soft: oklch(97.9% 0.021 166.1);
+      --inj-color-warning-soft: oklch(98.7% 0.021 95.3);
+      --inj-color-danger-soft: oklch(97.1% 0.013 17.4);
+      --inj-color-info-soft: oklch(97.7% 0.012 236.6);
+      --inj-color-selection-bg: oklch(87% 0.065 274.7);
+      --inj-color-selection-fg: oklch(25.7% 0.086 281.3);
+    }
+  }
+}

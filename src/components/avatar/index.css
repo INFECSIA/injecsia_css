@@ -1,0 +1,51 @@
+/* ==========================================================================
+   INJECSIA · COMPONENTS · AVATAR
+   ========================================================================== */
+@layer injecsia.components {
+  .inj-avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: none;
+    overflow: hidden;
+    border-radius: var(--inj-radius-full);
+    background-color: var(--inj-color-bg-muted);
+    color: var(--inj-color-fg-muted);
+    font-size: var(--inj-fs-sm);
+    font-weight: var(--inj-fw-semibold);
+    object-fit: cover;
+    vertical-align: middle;
+  }
+
+  :where(.inj-avatar)[data-size="sm"] {
+    width: 2rem;
+    height: 2rem;
+    font-size: var(--inj-fs-xs);
+  }
+
+  :where(.inj-avatar)[data-size="lg"] {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: var(--inj-fs-base);
+  }
+
+  :where(.inj-avatar)[data-size="xl"] {
+    width: 5rem;
+    height: 5rem;
+    font-size: var(--inj-fs-lg);
+  }
+
+  .inj-avatar-group {
+    display: flex;
+    align-items: center;
+  }
+
+  .inj-avatar-group > * + * {
+    margin-inline-start: -0.75rem;
+  }
+
+  :where(.inj-avatar-group) > .inj-avatar {
+    border: 2px solid var(--inj-color-bg);
+  }
+}

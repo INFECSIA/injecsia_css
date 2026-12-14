@@ -1,0 +1,133 @@
+/* ==========================================================================
+   INJECSIA · ANIMATIONS · KEYFRAMES · ATTENTION (19)
+   ========================================================================== */
+@layer injecsia.animations {
+  @keyframes inj-shake-x {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    10%, 30%, 50%, 70%, 90% { transform: translate3d(-0.5rem, 0, 0); }
+    20%, 40%, 60%, 80% { transform: translate3d(0.5rem, 0, 0); }
+  }
+
+  @keyframes inj-shake-y {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    10%, 30%, 50%, 70%, 90% { transform: translate3d(0, -0.5rem, 0); }
+    20%, 40%, 60%, 80% { transform: translate3d(0, 0.5rem, 0); }
+  }
+
+  @keyframes inj-wobble {
+    0%, 100% { transform: none; }
+    15% { transform: translate3d(-1.25rem, 0, 0) rotate(-5deg); }
+    30% { transform: translate3d(1rem, 0, 0) rotate(3deg); }
+    45% { transform: translate3d(-0.75rem, 0, 0) rotate(-3deg); }
+    60% { transform: translate3d(0.5rem, 0, 0) rotate(2deg); }
+    75% { transform: translate3d(-0.25rem, 0, 0) rotate(-1deg); }
+  }
+
+  @keyframes inj-jello {
+    0%, 11.1%, 100% { transform: none; }
+    22.2% { transform: skewX(-12.5deg) skewY(-12.5deg); }
+    33.3% { transform: skewX(6.25deg) skewY(6.25deg); }
+    44.4% { transform: skewX(-3.125deg) skewY(-3.125deg); }
+    55.5% { transform: skewX(1.5625deg) skewY(1.5625deg); }
+    66.6% { transform: skewX(-0.78125deg) skewY(-0.78125deg); }
+    77.7% { transform: skewX(0.390625deg) skewY(0.390625deg); }
+    88.8% { transform: skewX(-0.1953125deg) skewY(-0.1953125deg); }
+  }
+
+  @keyframes inj-heartbeat {
+    0%, 28%, 70%, 100% { transform: scale(1); }
+    14%, 42% { transform: scale(1.15); }
+  }
+
+  @keyframes inj-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  @keyframes inj-pulse-ring {
+    0% { opacity: 0.7; transform: scale(0.8); }
+    100% { opacity: 0; transform: scale(2.2); }
+  }
+
+  @keyframes inj-bounce {
+    0%, 20%, 53%, 80%, 100% { transform: translate3d(0, 0, 0); }
+    40%, 43% { transform: translate3d(0, -1.5rem, 0); }
+    70% { transform: translate3d(0, -0.75rem, 0); }
+    90% { transform: translate3d(0, -0.25rem, 0); }
+  }
+
+  @keyframes inj-tada {
+    0% { transform: scale(1); }
+    10%, 20% { transform: scale(0.9) rotate(-3deg); }
+    30%, 50%, 70%, 90% { transform: scale(1.1) rotate(3deg); }
+    40%, 60%, 80% { transform: scale(1.1) rotate(-3deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+
+  @keyframes inj-swing {
+    0% { transform: rotate(0); }
+    20% { transform: rotate(15deg); }
+    40% { transform: rotate(-10deg); }
+    60% { transform: rotate(5deg); }
+    80% { transform: rotate(-5deg); }
+    100% { transform: rotate(0); }
+  }
+
+  @keyframes inj-rubber-band {
+    0% { transform: scale3d(1, 1, 1); }
+    30% { transform: scale3d(1.25, 0.75, 1); }
+    40% { transform: scale3d(0.75, 1.25, 1); }
+    50% { transform: scale3d(1.15, 0.85, 1); }
+    65% { transform: scale3d(0.95, 1.05, 1); }
+    75% { transform: scale3d(1.05, 0.95, 1); }
+    100% { transform: scale3d(1, 1, 1); }
+  }
+
+  @keyframes inj-head-shake {
+    0% { transform: rotate(0); }
+    6.5% { transform: rotate(-6deg) translate3d(-0.375rem, 0, 0); }
+    18.5% { transform: rotate(5deg) translate3d(0.3125rem, 0, 0); }
+    31.5% { transform: rotate(-3deg) translate3d(-0.1875rem, 0, 0); }
+    43.5% { transform: rotate(2deg) translate3d(0.125rem, 0, 0); }
+    50% { transform: rotate(0); }
+  }
+
+  @keyframes inj-flash {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+  }
+
+  @keyframes inj-blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+
+  @keyframes inj-glow {
+    0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+    50% { filter: drop-shadow(0 0 0.75rem currentColor); }
+  }
+
+  @keyframes inj-vibrate {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    10%, 30%, 50%, 70%, 90% { transform: translate3d(1px, -1px, 0); }
+    20%, 40%, 60%, 80% { transform: translate3d(-1px, 1px, 0); }
+  }
+
+  @keyframes inj-wiggle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-3deg); }
+    75% { transform: rotate(3deg); }
+  }
+
+  @keyframes inj-nod {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, 0.35rem, 0); }
+  }
+
+  @keyframes inj-pop {
+    0% { opacity: 0; transform: scale(0.8); }
+    40% { opacity: 1; transform: scale(1.1); }
+    70% { transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+}

@@ -1,0 +1,10 @@
+title: "[Idea]: "
+labels: ["idea"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Idea Summary
+      description: Describe your idea for !NJECS!A and how it fits classless-first CSS.
+    validations:
+      required: true

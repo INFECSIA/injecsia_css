@@ -1,0 +1,74 @@
+/* ==========================================================================
+   INJECSIA · ANIMATIONS · EFFECTS & SCROLL-DRIVEN HELPERS
+   ========================================================================== */
+@layer injecsia.utilities {
+  .inj-anim-underline-grow {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 2px;
+  }
+
+  .inj-anim-text-gradient-move {
+    background-image: linear-gradient(
+      90deg,
+      var(--inj-color-primary),
+      var(--inj-color-success),
+      var(--inj-color-warning),
+      var(--inj-color-primary)
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  @media (forced-colors: active) {
+    .inj-anim-text-gradient-move {
+      background-image: none;
+      color: CanvasText;
+      -webkit-text-fill-color: CanvasText;
+    }
+  }
+
+  .inj-skeleton {
+    background-image: linear-gradient(
+      90deg,
+      var(--inj-color-bg-muted) 25%,
+      var(--inj-color-bg-subtle) 37%,
+      var(--inj-color-bg-muted) 63%
+    );
+    background-size: 400% 100%;
+    border-radius: var(--inj-radius-md);
+    color: transparent !important;
+    animation: inj-shimmer 1.4s var(--inj-ease-linear) infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    .inj-scroll-fade {
+      animation: inj-scroll-fade linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    .inj-scroll-parallax {
+      animation: inj-scroll-parallax linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+
+    .inj-scroll-progress {
+      animation: inj-scroll-progress linear both;
+      animation-timeline: scroll(root block);
+      transform-origin: 0 50%;
+    }
+  }
+
+  @supports not (animation-timeline: view()) {
+    .inj-scroll-fade,
+    .inj-scroll-parallax,
+    .inj-scroll-progress {
+      animation: none;
+    }
+  }
+}

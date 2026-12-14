@@ -1,0 +1,52 @@
+/* ==========================================================================
+   INJECSIA · ACCESSIBILITY · SCREEN READER & SKIP LINK
+   Visually hidden helpers and skip-to-content navigation link.
+   ========================================================================== */
+@layer injecsia.utilities {
+  .inj-sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  .inj-not-sr-only {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    clip: auto !important;
+    clip-path: none !important;
+    white-space: normal !important;
+  }
+
+  .inj-skip-link {
+    position: fixed;
+    inset-block-start: -100%;
+    inset-inline-start: var(--inj-space-4);
+    z-index: var(--inj-z-toast);
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--inj-target-size);
+    padding: var(--inj-space-2) var(--inj-space-4);
+    border-radius: var(--inj-radius-md);
+    background-color: var(--inj-color-primary);
+    color: var(--inj-color-on-primary);
+    font-weight: var(--inj-fw-semibold);
+    text-decoration: none;
+    box-shadow: var(--inj-shadow-lg);
+  }
+
+  .inj-skip-link:focus,
+  .inj-skip-link:focus-visible {
+    inset-block-start: var(--inj-space-4);
+  }
+}

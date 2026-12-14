@@ -1,0 +1,15 @@
+/* ==========================================================================
+   INJECSIA · FOUNDATIONS · RESET · BOX-SIZING
+   Predictable box model and margin reset.
+   ========================================================================== */
+@layer injecsia.reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+  }
+}

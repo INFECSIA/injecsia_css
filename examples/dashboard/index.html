@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>!NJECS!A — Dashboard</title>
+    <link rel="stylesheet" href="../../dist/injecsia.css" />
+  </head>
+  <body>
+    <a class="inj-skip-link" href="#main">Məzmuna keç</a>
+    <div class="inj-container inj-sidebar inj-gap-6 inj-py-6">
+      <aside class="inj-card inj-p-4">
+        <nav class="inj-nav" aria-label="Dashboard naviqasiyası">
+          <ul>
+            <li><a href="#" aria-current="page">İcmal</a></li>
+            <li><a href="#metrics">Metrikalar</a></li>
+            <li><a href="#activity">Fəaliyyət</a></li>
+            <li><a href="../../docs/index.html">Sənədlər</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main id="main" class="inj-stack">
+        <header class="inj-flex inj-items-center inj-justify-between">
+          <h1>Sistem İcmalı</h1>
+          <span class="inj-badge" data-variant="success">Aktiv</span>
+        </header>
+
+        <section id="metrics" class="inj-grid inj-grid-cols-1 inj-md-grid-cols-3 inj-gap-4">
+          <article class="inj-card">
+            <div class="inj-card-body">
+              <p class="inj-text-sm inj-text-muted">Bundle (gzip)</p>
+              <h2>29.3 KB</h2>
+            </div>
+          </article>
+          <article class="inj-card">
+            <div class="inj-card-body">
+              <p class="inj-text-sm inj-text-muted">Keyframe-lər</p>
+              <h2>107</h2>
+            </div>
+          </article>
+          <article class="inj-card">
+            <div class="inj-card-body">
+              <p class="inj-text-sm inj-text-muted">Cascade Layer</p>
+              <h2>11</h2>
+            </div>
+          </article>
+        </section>
+
+        <section id="activity" class="inj-card">
+          <div class="inj-card-body">
+            <h2>Son Paketlər</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Paket</th>
+                  <th>Gzip</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>injecsia.core.css</code></td>
+                  <td>8.1 KB</td>
+                  <td><span class="inj-badge" data-variant="success">Keçdi</span></td>
+                </tr>
+                <tr>
+                  <td><code>injecsia.css</code></td>
+                  <td>29.3 KB</td>
+                  <td><span class="inj-badge" data-variant="success">Keçdi</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

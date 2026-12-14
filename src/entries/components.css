@@ -1,0 +1,5 @@
+@layer injecsia.tokens,
+       injecsia.components;
+
+@import url("../foundations/tokens/index.css");
+@import url("../components/index.css");

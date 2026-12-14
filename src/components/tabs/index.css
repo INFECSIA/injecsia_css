@@ -1,0 +1,51 @@
+/* ==========================================================================
+   INJECSIA · COMPONENTS · TABS
+   ========================================================================== */
+@layer injecsia.components {
+  :where(.inj-tabs) [role="tablist"] {
+    display: flex;
+    gap: var(--inj-space-1);
+    border-block-end: 1px solid var(--inj-color-border);
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  :where(.inj-tabs) [role="tab"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--inj-target-size);
+    padding: var(--inj-space-2) var(--inj-space-4);
+    border: 0;
+    border-block-end: 2px solid transparent;
+    border-radius: var(--inj-radius-sm) var(--inj-radius-sm) 0 0;
+    background-color: transparent;
+    color: var(--inj-color-fg-muted);
+    font-weight: var(--inj-fw-medium);
+    box-shadow: none;
+    white-space: nowrap;
+  }
+
+  :where(.inj-tabs) [role="tab"]:hover {
+    background-color: var(--inj-color-bg-subtle);
+    color: var(--inj-color-fg);
+    box-shadow: none;
+  }
+
+  .inj-tabs [role="tab"][aria-selected="true"] {
+    color: var(--inj-color-primary);
+    border-block-end-color: var(--inj-color-primary);
+  }
+
+  :where(.inj-tabs) [role="tab"]:focus-visible {
+    outline-offset: -3px;
+  }
+
+  :where(.inj-tabs) [role="tabpanel"] {
+    padding-block: var(--inj-space-4);
+  }
+
+  :where(.inj-tabs) [role="tabpanel"]:focus-visible {
+    outline: var(--inj-focus-ring-width) solid var(--inj-color-focus);
+  }
+}

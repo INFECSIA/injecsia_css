@@ -1,0 +1,10 @@
+/* ==========================================================================
+   INJECSIA · COMPONENTS · CARD FOOTER
+   ========================================================================== */
+@layer injecsia.components {
+  .inj-card-footer {
+    padding: var(--inj-space-3) var(--inj-space-5);
+    border-block-start: 1px solid var(--inj-color-border);
+    background-color: var(--inj-color-bg-subtle);
+  }
+}

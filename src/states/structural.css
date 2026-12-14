@@ -1,0 +1,13 @@
+/* ==========================================================================
+   INJECSIA · STATES · STRUCTURAL & MODAL
+   ========================================================================== */
+@layer injecsia.states {
+  :where(ul, ol) > li:last-child > :last-child,
+  :where(article, section, aside, div) > :last-child {
+    margin-block-end: 0;
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+}

@@ -1,0 +1,51 @@
+/* ==========================================================================
+   INJECSIA · FOUNDATIONS · BASE · LISTS
+   Ordered, unordered, menu, and definition lists.
+   ========================================================================== */
+@layer injecsia.base {
+  ul,
+  ol,
+  menu {
+    padding-inline-start: 1.5em;
+    margin-block: 0 var(--inj-space-4);
+  }
+
+  ul,
+  ol {
+    list-style-position: outside;
+  }
+
+  menu {
+    list-style: none;
+  }
+
+  :where(ul, ol) :where(ul, ol) {
+    margin-block: var(--inj-space-1) 0;
+  }
+
+  li + li {
+    margin-block-start: var(--inj-space-1);
+  }
+
+  li::marker {
+    color: var(--inj-color-fg-subtle);
+  }
+
+  dt {
+    font-weight: var(--inj-fw-semibold);
+    color: var(--inj-color-fg);
+  }
+
+  dt + dt {
+    margin-block-start: var(--inj-space-2);
+  }
+
+  dd {
+    margin-inline-start: 1.5em;
+    color: var(--inj-color-fg-muted);
+  }
+
+  dd + dt {
+    margin-block-start: var(--inj-space-3);
+  }
+}

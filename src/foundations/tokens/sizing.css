@@ -1,0 +1,34 @@
+/* ==========================================================================
+   INJECSIA · FOUNDATIONS · TOKENS · SIZING
+   Container widths, layout metrics, aspect ratios, and touch target sizing.
+   ========================================================================== */
+@layer injecsia.tokens {
+  :root,
+  [data-theme="light"] {
+    --inj-container-sm: 40rem;
+    --inj-container-md: 48rem;
+    --inj-container-lg: 64rem;
+    --inj-container-xl: 80rem;
+    --inj-container-2xl: 96rem;
+    --inj-container-pad: clamp(1rem, 4vw, 2rem);
+    --inj-container-width: var(--inj-container-xl);
+    --inj-body-padding: clamp(1rem, 4vw, 2rem);
+
+    --inj-grid-min: 16rem;
+    --inj-sidebar-width: 20rem;
+    --inj-switcher-threshold: 30rem;
+    --inj-cover-min: 100vh;
+    --inj-ratio: 16 / 9;
+
+    --inj-target-size: 2.75rem;
+    --inj-icon-size: 1.25em;
+  }
+
+  /* Dynamic viewport units are an upgrade; 100vh is the safe fallback. */
+  @supports (height: 100svh) {
+    :root,
+    [data-theme="light"] {
+      --inj-cover-min: 100svh;
+    }
+  }
+}

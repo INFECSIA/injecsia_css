@@ -1,0 +1,226 @@
+/* ==========================================================================
+   INJECSIA · ELEMENTS · INPUTS
+   Text-like fields, range, file, color, output, progress, and meter.
+   ========================================================================== */
+@layer injecsia.elements {
+  :where(
+      input:not([type]),
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      input[type="search"],
+      input[type="url"],
+      input[type="tel"],
+      input[type="number"],
+      input[type="date"],
+      input[type="time"],
+      input[type="datetime-local"],
+      input[type="month"],
+      input[type="week"],
+      textarea,
+      select
+    ) {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--inj-target-size);
+    padding-block: var(--inj-space-2);
+    padding-inline: var(--inj-space-3);
+    border: 1px solid var(--inj-color-border);
+    border-radius: var(--inj-radius-md);
+    background-color: var(--inj-color-bg);
+    color: var(--inj-color-fg);
+    font-family: inherit;
+    font-size: var(--inj-fs-base);
+    line-height: 1.5;
+    box-shadow: var(--inj-shadow-xs);
+    transition: border-color var(--inj-dur-fast) var(--inj-ease-out),
+      box-shadow var(--inj-dur-fast) var(--inj-ease-out),
+      background-color var(--inj-dur-fast) var(--inj-ease-out);
+  }
+
+  :where(
+      input:not([type]),
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      input[type="search"],
+      input[type="url"],
+      input[type="tel"],
+      input[type="number"],
+      input[type="date"],
+      input[type="time"],
+      input[type="datetime-local"],
+      input[type="month"],
+      input[type="week"],
+      textarea,
+      select
+    ):hover {
+    border-color: var(--inj-color-border-strong);
+  }
+
+  input[type="number"] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="search"] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+
+  input[type="search"]::-webkit-search-cancel-button {
+    cursor: pointer;
+  }
+
+  :where(input:disabled, textarea:disabled, select:disabled) {
+    background-color: var(--inj-color-bg-muted);
+    color: var(--inj-color-fg-subtle);
+    cursor: not-allowed;
+    opacity: 0.8;
+  }
+
+  :where(input[readonly], textarea[readonly]) {
+    background-color: var(--inj-color-bg-subtle);
+    color: var(--inj-color-fg-muted);
+  }
+
+  /* --- Range -------------------------------------------------------------- */
+  :where(input[type="range"]) {
+    width: 100%;
+    min-height: var(--inj-target-size);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    accent-color: var(--inj-color-primary);
+    cursor: pointer;
+  }
+
+  input[type="range"]:focus-visible {
+    outline: var(--inj-focus-ring-width) solid var(--inj-color-focus);
+    outline-offset: var(--inj-focus-ring-offset);
+  }
+
+  /* --- File --------------------------------------------------------------- */
+  :where(input[type="file"]) {
+    width: 100%;
+    min-height: var(--inj-target-size);
+    padding: var(--inj-space-1_5) var(--inj-space-2);
+    border: 1px solid var(--inj-color-border);
+    border-radius: var(--inj-radius-md);
+    background-color: var(--inj-color-bg);
+    color: var(--inj-color-fg-muted);
+    font-size: var(--inj-fs-base);
+    cursor: pointer;
+  }
+
+  input[type="file"]::file-selector-button {
+    margin-inline-end: var(--inj-space-2);
+    padding: var(--inj-space-1_5) var(--inj-space-3);
+    border: 1px solid var(--inj-color-border-strong);
+    border-radius: var(--inj-radius-sm);
+    background-color: var(--inj-color-bg-subtle);
+    color: var(--inj-color-fg);
+    font: inherit;
+    font-size: var(--inj-fs-sm);
+    font-weight: var(--inj-fw-medium);
+    cursor: pointer;
+    transition: background-color var(--inj-dur-fast) var(--inj-ease-out);
+  }
+
+  @media (hover: hover) {
+    input[type="file"]::file-selector-button:hover {
+      background-color: var(--inj-color-bg-muted);
+    }
+  }
+
+  /* --- Color -------------------------------------------------------------- */
+  :where(input[type="color"]) {
+    width: 3.5rem;
+    height: var(--inj-target-size);
+    padding: var(--inj-space-1);
+    border: 1px solid var(--inj-color-border);
+    border-radius: var(--inj-radius-md);
+    background-color: var(--inj-color-bg);
+    cursor: pointer;
+  }
+
+  input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+
+  input[type="color"]::-webkit-color-swatch {
+    border: 0;
+    border-radius: var(--inj-radius-sm);
+  }
+
+  input[type="color"]::-moz-color-swatch {
+    border: 0;
+    border-radius: var(--inj-radius-sm);
+  }
+
+  /* --- Output, progress & meter ------------------------------------------ */
+  output {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+  }
+
+  progress,
+  meter {
+    display: block;
+    width: 100%;
+    height: 0.75rem;
+    border: 0;
+    border-radius: var(--inj-radius-full);
+    background-color: var(--inj-color-bg-muted);
+    overflow: hidden;
+    accent-color: var(--inj-color-primary);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  progress::-webkit-progress-bar {
+    background-color: var(--inj-color-bg-muted);
+    border-radius: var(--inj-radius-full);
+  }
+
+  progress::-webkit-progress-value {
+    background-color: var(--inj-color-primary);
+    border-radius: var(--inj-radius-full);
+    transition: width var(--inj-dur-base) var(--inj-ease-out);
+  }
+
+  progress::-moz-progress-bar {
+    background-color: var(--inj-color-primary);
+    border-radius: var(--inj-radius-full);
+  }
+
+  meter::-webkit-meter-bar {
+    background-color: var(--inj-color-bg-muted);
+    border: 0;
+    border-radius: var(--inj-radius-full);
+  }
+
+  meter::-webkit-meter-optimum-value {
+    background-color: var(--inj-color-success);
+    border-radius: var(--inj-radius-full);
+  }
+
+  meter::-webkit-meter-suboptimum-value {
+    background-color: var(--inj-color-warning);
+    border-radius: var(--inj-radius-full);
+  }
+
+  meter::-webkit-meter-even-less-good-value {
+    background-color: var(--inj-color-danger);
+    border-radius: var(--inj-radius-full);
+  }
+
+  meter::-moz-meter-bar {
+    background-color: var(--inj-color-success);
+    border-radius: var(--inj-radius-full);
+  }
+}

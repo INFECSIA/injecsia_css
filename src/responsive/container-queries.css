@@ -1,0 +1,16 @@
+/* ==========================================================================
+   INJECSIA · RESPONSIVE · CONTAINER QUERIES
+   Intrinsic container query helpers.
+   ========================================================================== */
+@layer injecsia.utilities {
+  .inj-cq-xs {
+    container-type: inline-size;
+    container-name: inj-xs;
+  }
+
+  @container inj-xs (min-width: 20rem) {
+    .inj-cq-row {
+      flex-direction: row;
+    }
+  }
+}

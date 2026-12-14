@@ -1,0 +1,70 @@
+/* ==========================================================================
+   INJECSIA · ATTRIBUTES · INTERACTIVE
+   Contenteditable, draggable, and native Popover API styling.
+   ========================================================================== */
+@layer injecsia.attributes {
+  [contenteditable="true"],
+  [contenteditable=""] {
+    min-height: var(--inj-target-size);
+    padding: var(--inj-space-2) var(--inj-space-3);
+    border: 1px dashed var(--inj-color-border-strong);
+    border-radius: var(--inj-radius-md);
+    background-color: var(--inj-color-bg-subtle);
+  }
+
+  [contenteditable="true"]:focus-visible,
+  [contenteditable=""]:focus-visible {
+    border-style: solid;
+    border-color: var(--inj-color-focus);
+    outline: var(--inj-focus-ring-width) solid var(--inj-color-focus);
+    outline-offset: var(--inj-focus-ring-offset);
+  }
+
+  [contenteditable="true"]:empty::before,
+  [contenteditable=""]:empty::before {
+    content: attr(data-placeholder);
+    color: var(--inj-color-fg-subtle);
+    pointer-events: none;
+  }
+
+  [draggable="true"] {
+    cursor: grab;
+  }
+
+  [draggable="true"]:active {
+    cursor: grabbing;
+  }
+
+  [popover] {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: fit-content;
+    max-width: min(32rem, calc(100% - 2rem));
+    height: fit-content;
+    max-height: calc(100% - 2rem);
+    padding: var(--inj-space-4) var(--inj-space-5);
+    border: 1px solid var(--inj-color-border);
+    border-radius: var(--inj-radius-lg);
+    background-color: var(--inj-color-bg);
+    color: var(--inj-color-fg);
+    box-shadow: var(--inj-shadow-2xl);
+    overflow: auto;
+  }
+
+  [popover]::backdrop {
+    background-color: var(--inj-color-overlay);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+
+  [popover]:popover-open {
+    animation: inj-fade-in-scale var(--inj-dur-base) var(--inj-ease-out);
+  }
+
+  @supports not selector(:popover-open) {
+    [popover] {
+      display: none;
+    }
+  }
+}

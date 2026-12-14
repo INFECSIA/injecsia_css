@@ -1,0 +1,5 @@
+/* Example brand token override fixture for testing cascade layer priority. */
+:root {
+  --inj-color-primary: #4f46e5;
+  --inj-radius-md: 0.5rem;
+}

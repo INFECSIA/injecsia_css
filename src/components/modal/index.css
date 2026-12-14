@@ -1,0 +1,60 @@
+/* ==========================================================================
+   INJECSIA · COMPONENTS · MODAL
+   ========================================================================== */
+@layer injecsia.components {
+  .inj-modal {
+    width: min(36rem, calc(100% - 2rem));
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .inj-modal-header,
+  .inj-modal-footer {
+    display: flex;
+    align-items: center;
+    gap: var(--inj-space-3);
+    padding: var(--inj-space-4) var(--inj-space-5);
+  }
+
+  .inj-modal-header {
+    justify-content: space-between;
+    border-block-end: 1px solid var(--inj-color-border);
+  }
+
+  .inj-modal-header > :where(h2, h3) {
+    min-width: 0;
+    margin: 0;
+    font-size: var(--inj-fs-lg);
+    overflow-wrap: anywhere;
+  }
+
+  .inj-modal-body {
+    padding: var(--inj-space-5);
+    overflow: auto;
+    max-height: min(60vh, 32rem);
+  }
+
+  .inj-modal-footer {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    border-block-start: 1px solid var(--inj-color-border);
+    background-color: var(--inj-color-bg-subtle);
+  }
+
+  .inj-modal-close {
+    display: inline-grid;
+    place-items: center;
+    width: var(--inj-target-size);
+    height: var(--inj-target-size);
+    flex: none;
+    border-radius: var(--inj-radius-md);
+    background: transparent;
+    color: var(--inj-color-fg-muted);
+    box-shadow: none;
+  }
+
+  .inj-modal-close:hover {
+    background-color: var(--inj-color-bg-muted);
+    color: var(--inj-color-fg);
+  }
+}

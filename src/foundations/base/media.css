@@ -1,0 +1,25 @@
+/* ==========================================================================
+   INJECSIA · FOUNDATIONS · BASE · MEDIA
+   Figure, figcaption, image & video radius defaults.
+   ========================================================================== */
+@layer injecsia.base {
+  figure {
+    margin-block: 0 var(--inj-space-6);
+  }
+
+  figure img,
+  figure video {
+    border-radius: var(--inj-radius-md);
+  }
+
+  figcaption {
+    margin-block-start: var(--inj-space-2);
+    color: var(--inj-color-fg-muted);
+    font-size: var(--inj-fs-sm);
+  }
+
+  img,
+  video {
+    border-radius: var(--inj-radius-sm);
+  }
+}

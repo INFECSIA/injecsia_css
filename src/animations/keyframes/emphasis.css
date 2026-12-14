@@ -1,0 +1,98 @@
+/* ==========================================================================
+   INJECSIA · ANIMATIONS · KEYFRAMES · EMPHASIS & SCROLL (18)
+   ========================================================================== */
+@layer injecsia.animations {
+  @keyframes inj-highlight {
+    0% { background-color: var(--inj-color-warning-soft); }
+    100% { background-color: transparent; }
+  }
+
+  @keyframes inj-underline-grow {
+    from { background-size: 0 2px; }
+    to { background-size: 100% 2px; }
+  }
+
+  @keyframes inj-text-shake {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    25% { transform: translate3d(-2px, 0, 0); }
+    75% { transform: translate3d(2px, 0, 0); }
+  }
+
+  @keyframes inj-text-gradient-move {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  @keyframes inj-border-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 var(--inj-color-primary-soft); }
+    50% { box-shadow: 0 0 0 0.5rem var(--inj-color-primary-soft); }
+  }
+
+  @keyframes inj-ring-pulse {
+    0% { box-shadow: 0 0 0 0 var(--inj-color-primary); }
+    100% { box-shadow: 0 0 0 0.75rem transparent; }
+  }
+
+  @keyframes inj-scale-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  @keyframes inj-tilt {
+    0%, 100% { transform: rotate(0); }
+    50% { transform: rotate(2deg) translate3d(0, -2px, 0); }
+  }
+
+  @keyframes inj-float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -0.6rem, 0); }
+  }
+
+  @keyframes inj-levitate {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -0.75rem, 0); }
+  }
+
+  @keyframes inj-text-glow {
+    0%, 100% { text-shadow: 0 0 0 transparent; }
+    50% { text-shadow: 0 0 0.75rem currentColor; }
+  }
+
+  @keyframes inj-gradient-border {
+    from { filter: hue-rotate(0deg); }
+    to { filter: hue-rotate(360deg); }
+  }
+
+  @keyframes inj-bounce-in-place {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    40% { transform: translate3d(0, -1rem, 0); }
+    60% { transform: translate3d(0, -0.5rem, 0); }
+    80% { transform: translate3d(0, -0.2rem, 0); }
+  }
+
+  @keyframes inj-wave-text {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -0.35rem, 0); }
+  }
+
+  @keyframes inj-flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+    20%, 24%, 55% { opacity: 0.4; }
+  }
+
+  /* --- Scroll-driven (used with animation-timeline in utilities) ---------- */
+  @keyframes inj-scroll-fade {
+    from { opacity: 0; transform: translate3d(0, 2rem, 0); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes inj-scroll-parallax {
+    from { transform: translate3d(0, 4rem, 0); }
+    to { transform: translate3d(0, -4rem, 0); }
+  }
+
+  @keyframes inj-scroll-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}

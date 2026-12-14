@@ -1,0 +1,44 @@
+/* ==========================================================================
+   INJECSIA · UTILITIES · SHADOWS, OPACITY & FILTERS
+   ========================================================================== */
+@layer injecsia.utilities {
+  .inj-shadow-xs { box-shadow: var(--inj-shadow-xs); }
+  .inj-shadow-sm { box-shadow: var(--inj-shadow-sm); }
+  .inj-shadow-md { box-shadow: var(--inj-shadow-md); }
+  .inj-shadow-lg { box-shadow: var(--inj-shadow-lg); }
+  .inj-shadow-xl { box-shadow: var(--inj-shadow-xl); }
+  .inj-shadow-2xl { box-shadow: var(--inj-shadow-2xl); }
+  .inj-shadow-inner { box-shadow: var(--inj-shadow-inner); }
+  .inj-shadow-none { box-shadow: var(--inj-shadow-none); }
+
+  .inj-ring {
+    box-shadow: 0 0 0 var(--inj-ring-width, 3px) var(--inj-ring-color, var(--inj-color-primary));
+  }
+
+  .inj-ring-inset {
+    box-shadow: inset 0 0 0 var(--inj-ring-width, 3px) var(--inj-ring-color, var(--inj-color-primary));
+  }
+
+  .inj-ring-0 { box-shadow: none; }
+
+  .inj-opacity-0 { opacity: 0; }
+  .inj-opacity-5 { opacity: 0.05; }
+  .inj-opacity-10 { opacity: 0.1; }
+  .inj-opacity-20 { opacity: 0.2; }
+  .inj-opacity-25 { opacity: 0.25; }
+  .inj-opacity-30 { opacity: 0.3; }
+  .inj-opacity-40 { opacity: 0.4; }
+  .inj-opacity-50 { opacity: 0.5; }
+  .inj-opacity-60 { opacity: 0.6; }
+  .inj-opacity-70 { opacity: 0.7; }
+  .inj-opacity-75 { opacity: 0.75; }
+  .inj-opacity-80 { opacity: 0.8; }
+  .inj-opacity-90 { opacity: 0.9; }
+  .inj-opacity-95 { opacity: 0.95; }
+  .inj-opacity-100 { opacity: 1; }
+
+  .inj-backdrop-blur {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+}

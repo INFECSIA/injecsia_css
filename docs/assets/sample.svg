@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="injecsia-sample-title">
+  <title id="injecsia-sample-title">!NJECS!A nümunə şəkli</title>
+  <defs>
+    <linearGradient id="injecsia-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f46e5" />
+      <stop offset="0.55" stop-color="#0ea5e9" />
+      <stop offset="1" stop-color="#10b981" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#injecsia-gradient)" />
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.22">
+    <circle cx="660" cy="70" r="130" />
+    <circle cx="110" cy="410" r="170" />
+    <rect x="500" y="250" width="180" height="180" rx="32" transform="rotate(18 590 340)" />
+  </g>
+  <text x="60" y="245" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="92" font-weight="800" fill="#ffffff">!NJECS!A</text>
+  <text x="64" y="308" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" fill="#ffffff" fill-opacity="0.88">Semantic HTML. Zero classes.</text>
+</svg>

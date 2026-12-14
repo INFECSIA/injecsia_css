@@ -1,0 +1,57 @@
+/* ==========================================================================
+   INJECSIA · COMPONENTS · FIELD & TABLE HELPERS
+   ========================================================================== */
+@layer injecsia.components {
+  .inj-field {
+    display: grid;
+    gap: var(--inj-space-1_5);
+  }
+
+  :where(.inj-field) > label {
+    margin-block-end: 0;
+  }
+
+  .inj-field-hint {
+    color: var(--inj-color-fg-muted);
+    font-size: var(--inj-fs-sm);
+  }
+
+  .inj-field-error {
+    display: none;
+    color: var(--inj-color-danger);
+    font-size: var(--inj-fs-sm);
+    font-weight: var(--inj-fw-medium);
+  }
+
+  /* State must live after the component's display:none default because the
+     components layer wins over the earlier states layer. */
+  .inj-field:has(:user-invalid) .inj-field-error,
+  .inj-field:has([aria-invalid="true"]) .inj-field-error {
+    display: block;
+  }
+
+  .inj-field-error::before {
+    content: "\26A0  ";
+  }
+
+  /* --- Tables ------------------------------------------------------------- */
+  .inj-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  :where(.inj-table-striped tbody tr:nth-child(even)) {
+    background-color: var(--inj-color-bg-subtle);
+  }
+
+  :where(.inj-table-bordered) th,
+  :where(.inj-table-bordered) td {
+    border: 1px solid var(--inj-color-border);
+  }
+
+  :where(.inj-table-compact) th,
+  :where(.inj-table-compact) td {
+    padding: var(--inj-space-1) var(--inj-space-2);
+  }
+}

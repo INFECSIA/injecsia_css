@@ -1,0 +1,44 @@
+/* ==========================================================================
+   INJECSIA · COMPONENTS · BREADCRUMB
+   ========================================================================== */
+@layer injecsia.components {
+  :where(.inj-breadcrumb) ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--inj-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--inj-fs-sm);
+  }
+
+  :where(.inj-breadcrumb) li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--inj-space-2);
+  }
+
+  .inj-breadcrumb li + li::before {
+    content: "/";
+    color: var(--inj-color-fg-subtle);
+  }
+
+  :where(.inj-breadcrumb) a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--inj-target-size);
+    color: var(--inj-color-fg-muted);
+    text-decoration: none;
+  }
+
+  :where(.inj-breadcrumb) a:hover {
+    color: var(--inj-color-primary);
+    text-decoration: underline;
+  }
+
+  .inj-breadcrumb [aria-current="page"] {
+    color: var(--inj-color-fg);
+    font-weight: var(--inj-fw-medium);
+  }
+}

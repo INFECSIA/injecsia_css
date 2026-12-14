@@ -1,0 +1,55 @@
+/* ==========================================================================
+   INJECSIA · LAYOUT · CONTAINERS & PROSE
+   ========================================================================== */
+@layer injecsia.layout {
+  .inj-container {
+    width: 100%;
+    max-width: var(--inj-container-width);
+    margin-inline: auto;
+    padding-inline: var(--inj-container-pad);
+  }
+
+  .inj-container-sm {
+    --inj-container-width: var(--inj-container-sm);
+  }
+
+  .inj-container-md {
+    --inj-container-width: var(--inj-container-md);
+  }
+
+  .inj-container-lg {
+    --inj-container-width: var(--inj-container-lg);
+  }
+
+  .inj-container-xl {
+    --inj-container-width: var(--inj-container-xl);
+  }
+
+  .inj-container-2xl {
+    --inj-container-width: var(--inj-container-2xl);
+  }
+
+  .inj-container-full {
+    --inj-container-width: 100%;
+  }
+
+  .inj-prose {
+    max-width: var(--inj-measure);
+  }
+
+  .inj-prose > :first-child {
+    margin-block-start: 0;
+  }
+
+  .inj-prose > :last-child {
+    margin-block-end: 0;
+  }
+
+  .inj-prose :where(img, figure) {
+    max-width: 100%;
+  }
+
+  .inj-flow > * + * {
+    margin-block-start: var(--inj-flow-space, var(--inj-space-4));
+  }
+}

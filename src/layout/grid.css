@@ -1,0 +1,48 @@
+/* ==========================================================================
+   INJECSIA · LAYOUT · GRID & CENTERING
+   Cover, grid, center, and container query primitives.
+   ========================================================================== */
+@layer injecsia.layout {
+  .inj-cover {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: calc(var(--inj-cover-min) - var(--inj-body-padding, 0px) - var(--inj-body-padding, 0px));
+  }
+
+  .inj-cover > :only-child {
+    grid-row: 1 / -1;
+    place-self: center;
+  }
+
+  .inj-cover-center {
+    display: grid;
+    place-items: center;
+    align-content: center;
+  }
+
+  .inj-grid {
+    display: grid;
+    gap: var(--inj-grid-gap, var(--inj-space-4));
+  }
+
+  .inj-grid > *,
+  .inj-flex > *,
+  .inj-inline-flex > * {
+    min-width: 0;
+  }
+
+  .inj-center {
+    display: grid;
+    place-items: center;
+  }
+
+  .inj-center-fixed {
+    display: grid;
+    place-items: center;
+    min-height: calc(var(--inj-cover-min) - var(--inj-body-padding, 0px) - var(--inj-body-padding, 0px));
+  }
+
+  .inj-cq {
+    container-type: inline-size;
+  }
+}

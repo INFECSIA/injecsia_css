@@ -1,0 +1,29 @@
+/* ==========================================================================
+   INJECSIA · ELEMENTS · RADIOS
+   ========================================================================== */
+@layer injecsia.elements {
+  :where(input[type="radio"]) + label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--inj-space-2);
+    min-height: var(--inj-target-size);
+    margin-block-end: 0;
+    font-weight: var(--inj-fw-normal);
+    cursor: pointer;
+  }
+
+  :where(input[type="radio"]) {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+    margin: 0;
+    vertical-align: -0.15em;
+    accent-color: var(--inj-color-primary);
+    cursor: pointer;
+  }
+
+  input[type="radio"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}

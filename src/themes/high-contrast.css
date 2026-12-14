@@ -1,0 +1,71 @@
+/* ==========================================================================
+   INJECSIA · THEMES · HIGH CONTRAST
+   Token remapping and border emphasis for [data-theme="hc"].
+   ========================================================================== */
+@layer injecsia.themes {
+  [data-theme="hc"] {
+    color-scheme: dark;
+
+    --inj-color-bg: #000000;
+    --inj-color-bg-subtle: #111111;
+    --inj-color-bg-muted: #1f1f1f;
+    --inj-color-fg: #ffffff;
+    --inj-color-fg-muted: #f5f5f5;
+    --inj-color-fg-subtle: #d4d4d4;
+
+    --inj-color-border: #ffffff;
+    --inj-color-border-strong: #ffffff;
+
+    --inj-color-primary: #ffd60a;
+    --inj-color-primary-hover: #ffe14d;
+    --inj-color-primary-active: #ffc300;
+    --inj-color-on-primary: #000000;
+
+    --inj-color-secondary: #d4d4d4;
+    --inj-color-secondary-hover: #f5f5f5;
+    --inj-color-on-secondary: #000000;
+
+    --inj-color-success: #4ade80;
+    --inj-color-success-hover: #86efac;
+    --inj-color-success-active: #bbf7d0;
+    --inj-color-on-success: #000000;
+    --inj-color-warning: #fbbf24;
+    --inj-color-warning-hover: #fcd34d;
+    --inj-color-warning-active: #fde68a;
+    --inj-color-on-warning: #000000;
+    --inj-color-danger: #ff6b6b;
+    --inj-color-danger-hover: #ff9b9b;
+    --inj-color-danger-active: #ffc1c1;
+    --inj-color-on-danger: #000000;
+    --inj-color-info: #7dd3fc;
+    --inj-color-info-hover: #bae6fd;
+    --inj-color-info-active: #e0f2fe;
+    --inj-color-on-info: #000000;
+
+    --inj-color-link: #9ecbff;
+    --inj-color-link-hover: #cce4ff;
+    --inj-color-visited: #e0aaff;
+    --inj-color-focus: #ffd60a;
+
+    --inj-color-primary-soft: #1a1500;
+    --inj-color-success-soft: #001a0d;
+    --inj-color-warning-soft: #1a1200;
+    --inj-color-danger-soft: #1a0000;
+    --inj-color-info-soft: #001a24;
+
+    --inj-color-overlay: rgb(0 0 0 / 0.85);
+    --inj-color-selection-bg: #ffd60a;
+    --inj-color-selection-fg: #000000;
+
+    --inj-shadow-xs: 0 0 0 1px #ffffff;
+    --inj-shadow-sm: 0 0 0 1px #ffffff;
+    --inj-shadow-md: 0 0 0 1px #ffffff;
+    --inj-shadow-lg: 0 0 0 1px #ffffff;
+    --inj-shadow-xl: 0 0 0 1px #ffffff;
+    --inj-shadow-2xl: 0 0 0 1px #ffffff;
+  }
+
+  [data-theme="hc"] :where(input, textarea, select, button, .inj-btn) {
+    border-width: 2px;
+  }
+}

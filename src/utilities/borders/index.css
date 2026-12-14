@@ -1,0 +1,39 @@
+/* ==========================================================================
+   INJECSIA · UTILITIES · BORDERS & RADIUS
+   ========================================================================== */
+@layer injecsia.utilities {
+  .inj-border { border: var(--inj-border-1) solid var(--inj-color-border); }
+  .inj-border-0 { border: 0; }
+  .inj-border-2 { border: var(--inj-border-2) solid var(--inj-color-border); }
+  .inj-border-4 { border: var(--inj-border-4) solid var(--inj-color-border); }
+  .inj-border-8 { border: var(--inj-border-8) solid var(--inj-color-border); }
+  .inj-border-dashed { border-style: dashed; }
+  .inj-border-dotted { border-style: dotted; }
+  .inj-border-none { border-style: none; }
+
+  .inj-border-t { border-block-start: var(--inj-border-1) solid var(--inj-color-border); }
+  .inj-border-b { border-block-end: var(--inj-border-1) solid var(--inj-color-border); }
+  .inj-border-s { border-inline-start: var(--inj-border-1) solid var(--inj-color-border); }
+  .inj-border-e { border-inline-end: var(--inj-border-1) solid var(--inj-color-border); }
+  .inj-border-x { border-inline: var(--inj-border-1) solid var(--inj-color-border); }
+  .inj-border-y { border-block: var(--inj-border-1) solid var(--inj-color-border); }
+
+  .inj-border-primary { border-color: var(--inj-color-primary); }
+  .inj-border-secondary { border-color: var(--inj-color-secondary); }
+  .inj-border-success { border-color: var(--inj-color-success); }
+  .inj-border-warning { border-color: var(--inj-color-warning); }
+  .inj-border-danger { border-color: var(--inj-color-danger); }
+  .inj-border-info { border-color: var(--inj-color-info); }
+  .inj-border-strong { border-color: var(--inj-color-border-strong); }
+  .inj-border-transparent { border-color: transparent; }
+
+  .inj-rounded-none { border-radius: var(--inj-radius-none); }
+  .inj-rounded-xs { border-radius: var(--inj-radius-xs); }
+  .inj-rounded-sm { border-radius: var(--inj-radius-sm); }
+  .inj-rounded-md { border-radius: var(--inj-radius-md); }
+  .inj-rounded-lg { border-radius: var(--inj-radius-lg); }
+  .inj-rounded-xl { border-radius: var(--inj-radius-xl); }
+  .inj-rounded-2xl { border-radius: var(--inj-radius-2xl); }
+  .inj-rounded-full { border-radius: var(--inj-radius-full); }
+  .inj-rounded-pill { border-radius: var(--inj-radius-full); }
+}

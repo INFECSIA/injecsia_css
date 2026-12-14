@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>!NJECS!A — Forms</title>
+    <link rel="stylesheet" href="../../dist/injecsia.css" />
+  </head>
+  <body>
+    <a class="inj-skip-link" href="#main">Məzmuna keç</a>
+    <main id="main" class="inj-container inj-max-w-prose inj-py-8">
+      <h1>Forma Nümunəsi</h1>
+      <form class="inj-stack">
+        <div class="inj-field">
+          <label for="full-name">Ad və soyad</label>
+          <input id="full-name" type="text" required placeholder="Adınız" />
+          <span class="inj-field-hint">Məcburi sahə avtomatik işarələnir.</span>
+        </div>
+
+        <div class="inj-field">
+          <label for="email">E-poçt (xəta state)</label>
+          <input id="email" type="email" value="wrong-email" aria-invalid="true" aria-errormessage="email-err" />
+          <span id="email-err" class="inj-field-error">Düzgün e-poçt ünvanı daxil edin.</span>
+        </div>
+
+        <div class="inj-field">
+          <label for="role">Rol</label>
+          <select id="role">
+            <option>Developer</option>
+            <option>Designer</option>
+          </select>
+        </div>
+
+        <fieldset>
+          <legend>Bildirişlər</legend>
+          <label><input type="checkbox" checked /> E-poçt xəbərdarlığı</label>
+          <label><input type="radio" name="freq" checked /> Gündəlik</label>
+          <label><input type="radio" name="freq" /> Həftəlik</label>
+        </fieldset>
+
+        <div class="inj-cluster">
+          <button type="submit">Göndər</button>
+          <button type="reset" data-variant="secondary">Sıfırla</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

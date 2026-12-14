@@ -1,0 +1,102 @@
+/* ==========================================================================
+   INJECSIA · LAYOUT · FLEXBOX PRIMITIVES
+   Stack, cluster, row, sidebar, switcher, icon alignment, inline forms, page shell.
+   ========================================================================== */
+@layer injecsia.layout {
+  .inj-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--inj-stack-gap, var(--inj-space-4));
+  }
+
+  .inj-stack > * {
+    margin-block: 0;
+    min-width: 0;
+  }
+
+  .inj-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--inj-cluster-gap, var(--inj-space-3));
+  }
+
+  .inj-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--inj-space-2);
+  }
+
+  .inj-sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--inj-sidebar-gap, var(--inj-space-6));
+  }
+
+  .inj-sidebar > :first-child {
+    flex: 1 1 var(--inj-sidebar-width);
+    min-width: 0;
+  }
+
+  .inj-sidebar > :last-child {
+    flex: 999 1 0%;
+    min-width: 50%;
+  }
+
+  .inj-sidebar > *,
+  .inj-switcher > *,
+  .inj-cluster > *,
+  .inj-row > * {
+    min-width: 0;
+  }
+
+  .inj-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--inj-switcher-gap, var(--inj-space-4));
+  }
+
+  .inj-switcher > * {
+    flex-grow: 1;
+    flex-basis: calc((var(--inj-switcher-threshold) - 100%) * 999);
+  }
+
+  .inj-with-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+
+  .inj-with-icon > svg {
+    width: var(--inj-icon-size);
+    height: var(--inj-icon-size);
+    flex: none;
+  }
+
+  .inj-form-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--inj-space-4);
+  }
+
+  .inj-form-inline > * {
+    flex: 1 1 12rem;
+    min-width: 0;
+  }
+
+  .inj-form-inline > :where(button, .inj-btn) {
+    flex: 0 0 auto;
+  }
+
+  .inj-page {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(var(--inj-cover-min) - var(--inj-body-padding, 0px) - var(--inj-body-padding, 0px));
+  }
+
+  .inj-page > main {
+    flex: 1;
+  }
+}

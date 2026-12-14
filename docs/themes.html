@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="az" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Temalar və tokenlər — !NJECS!A</title>
+    <meta name="author" content="!NFECS!A" />
+    <meta
+      name="description"
+      content="!NJECS!A temaları: işıqlı, qaranlıq, yüksək kontrast, sepiya və avtomatik. Design token-lər, layer sıralaması və brend override nümunələri."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../dist/injecsia.css" />
+    <link rel="stylesheet" href="assets/demo.css" />
+    <script src="assets/demo.js" defer></script>
+  </head>
+  <body>
+    <a class="inj-skip-link" href="#main">Məzmuna keç</a>
+
+    <header class="demo-header">
+      <div class="inj-container demo-header-inner">
+        <a class="demo-brand" href="index.html">
+          <span class="demo-logo" aria-hidden="true">!</span>
+          <span>NJECS!A</span>
+        </a>
+        <nav aria-label="Əsas naviqasiya">
+          <div class="inj-nav">
+            <ul>
+              <li><a href="index.html">Sənəd</a></li>
+              <li><a href="elements.html">Elementlər</a></li>
+              <li><a href="attributes.html">Atributlar</a></li>
+              <li><a href="animations.html">Animasiyalar</a></li>
+              <li><a href="utilities.html">Utility</a></li>
+              <li><a href="themes.html">Temalar</a></li>
+            </ul>
+          </div>
+        </nav>
+        <div class="demo-theme">
+          <label for="theme-select">Tema</label>
+          <select id="theme-select" data-theme-select>
+            <option value="auto">Avtomatik</option>
+            <option value="light">İşıqlı</option>
+            <option value="dark">Qaranlıq</option>
+            <option value="hc">Yüksək kontrast</option>
+            <option value="sepia">Sepiya</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="demo-hero" style="padding-block: clamp(2.5rem, 6vw, 4rem)">
+        <div class="inj-container">
+          <span class="inj-badge" data-variant="primary">4 tema + avtomatik</span>
+          <h1 style="font-size: clamp(2.25rem, 5vw, 3.5rem)">Temalar və tokenlər</h1>
+          <p class="demo-lead">
+            Temalar komponentləri yenidən yazmır — yalnız semantik token-ləri
+            dəyişir. Brendiniz üçün bir neçə sətir kifayətdir.
+          </p>
+        </div>
+      </section>
+
+      <!-- Theme cards -->
+      <section class="demo-section" id="temalar">
+        <div class="inj-container">
+          <p class="demo-eyebrow">01</p>
+          <h2>Beş görünüş, bir markup</h2>
+          <p class="demo-section-intro">
+            Aşağıdaki önizləmələr real token-lərlə işləyir. Kartdaki düymə bütün
+            səhifənin temasını dəyişir.
+          </p>
+
+          <div class="demo-grid-3">
+            <article class="inj-card" data-theme="light">
+              <div class="inj-card-body">
+                <div class="inj-card-header" style="padding: 0; border: 0; margin-block-end: 0.75rem">
+                  <strong>Aa</strong>
+                  <span class="inj-badge" data-variant="primary">Light</span>
+                </div>
+                <p style="margin: 0; color: var(--inj-color-fg-muted); font-size: var(--inj-fs-sm)">
+                  Default işıqlı tema. <code>:root</code> dəyərləri.
+                </p>
+                <div class="demo-row" style="margin-block-start: 0.75rem">
+                  <span class="inj-badge" data-variant="success">OK</span>
+                  <button type="button" data-size="sm">Düymə</button>
+                </div>
+              </div>
+              <div class="inj-card-footer">
+                <button type="button" data-size="sm" data-theme-set="light">Tətbiq et</button>
+              </div>
+            </article>
+
+            <article class="inj-card" data-theme="dark">
+              <div class="inj-card-body">
+                <div class="inj-card-header" style="padding: 0; border: 0; margin-block-end: 0.75rem">
+                  <strong>Aa</strong>
+                  <span class="inj-badge" data-variant="primary">Dark</span>
+                </div>
+                <p style="margin: 0; color: var(--inj-color-fg-muted); font-size: var(--inj-fs-sm)">
+                  Qaranlıq tema. <code>data-theme="dark"</code>.
+                </p>
+                <div class="demo-row" style="margin-block-start: 0.75rem">
+                  <span class="inj-badge" data-variant="success">OK</span>
+                  <button type="button" data-size="sm">Düymə</button>
+                </div>
+              </div>
+              <div class="inj-card-footer">
+                <button type="button" data-size="sm" data-theme-set="dark">Tətbiq et</button>
+              </div>
+            </article>
+
+            <article class="inj-card" data-theme="hc">
+              <div class="inj-card-body">
+                <div class="inj-card-header" style="padding: 0; border: 0; margin-block-end: 0.75rem">
+                  <strong>Aa</strong>
+                  <span class="inj-badge" data-variant="primary">HC</span>
+                </div>
+                <p style="margin: 0; color: var(--inj-color-fg-muted); font-size: var(--inj-fs-sm)">
+                  Yüksək kontrast. <code>data-theme="hc"</code>.
+                </p>
+                <div class="demo-row" style="margin-block-start: 0.75rem">
+                  <span class="inj-badge" data-variant="success">OK</span>
+                  <button type="button" data-size="sm">Düymə</button>
+                </div>
+              </div>
+              <div class="inj-card-footer">
+                <button type="button" data-size="sm" data-theme-set="hc">Tətbiq et</button>
+              </div>
+            </article>
+
+            <article class="inj-card" data-theme="sepia">
+              <div class="inj-card-body">
+                <div class="inj-card-header" style="padding: 0; border: 0; margin-block-end: 0.75rem">
+                  <strong>Aa</strong>
+                  <span class="inj-badge" data-variant="primary">Sepia</span>
+                </div>
+                <p style="margin: 0; color: var(--inj-color-fg-muted); font-size: var(--inj-fs-sm)">
+                  Oxuma üçün isti fon. <code>data-theme="sepia"</code>.
+                </p>
+                <div class="demo-row" style="margin-block-start: 0.75rem">
+                  <span class="inj-badge" data-variant="success">OK</span>
+                  <button type="button" data-size="sm">Düymə</button>
+                </div>
+              </div>
+              <div class="inj-card-footer">
+                <button type="button" data-size="sm" data-theme-set="sepia">Tətbiq et</button>
+              </div>
+            </article>
+
+            <article class="inj-card">
+              <div class="inj-card-body">
+                <div class="inj-card-header" style="padding: 0; border: 0; margin-block-end: 0.75rem">
+                  <strong>Aa</strong>
+                  <span class="inj-badge">Auto</span>
+                </div>
+                <p style="margin: 0; color: var(--inj-color-fg-muted); font-size: var(--inj-fs-sm)">
+                  OS temasına uyğunlaşır. <code>data-theme</code> yoxdur.
+                </p>
+                <div class="demo-row" style="margin-block-start: 0.75rem">
+                  <span class="inj-badge" data-variant="success">OK</span>
+                  <button type="button" data-size="sm">Düymə</button>
+                </div>
+              </div>
+              <div class="inj-card-footer">
+                <button type="button" data-size="sm" data-theme-set="auto">Tətbiq et</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="demo-code" style="margin-block-start: 2rem">
+            <button type="button" class="inj-btn" data-variant="secondary" data-size="sm" data-copy>
+              Kopyala
+            </button>
+            <pre><code>&lt;html data-theme="dark"&gt; … &lt;/html&gt;
+
+/* və ya yalnız bir bölmə üçün */
+&lt;section data-theme="sepia"&gt; … &lt;/section&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tokens -->
+      <section class="demo-section" id="tokens">
+        <div class="inj-container">
+          <p class="demo-eyebrow">02</p>
+          <h2>Token kataloqu</h2>
+          <p class="demo-section-intro">
+            199 custom property. Hamısı <code>--inj-</code> prefiksi ilə.
+          </p>
+
+          <h3>Rəng</h3>
+          <ul class="demo-swatches">
+            <li class="demo-swatch">
+              <div class="demo-swatch-color inj-bg-primary"></div>
+              <span class="demo-swatch-label">--inj-color-primary</span>
+            </li>
+            <li class="demo-swatch">
+              <div class="demo-swatch-color inj-bg-success"></div>
+              <span class="demo-swatch-label">--inj-color-success</span>
+            </li>
+            <li class="demo-swatch">
+              <div class="demo-swatch-color inj-bg-warning"></div>
+              <span class="demo-swatch-label">--inj-color-warning</span>
+            </li>
+            <li class="demo-swatch">
+              <div class="demo-swatch-color inj-bg-danger"></div>
+              <span class="demo-swatch-label">--inj-color-danger</span>
+            </li>
+            <li class="demo-swatch">
+              <div class="demo-swatch-color inj-bg-info"></div>
+              <span class="demo-swatch-label">--inj-color-info</span>
+            </li>
+            <li class="demo-swatch">
+              <div class="demo-swatch-color inj-bg-base inj-border"></div>
+              <span class="demo-swatch-label">--inj-color-bg</span>
+            </li>
+            <li class="demo-swatch">
+              <div class="demo-swatch-color inj-bg-subtle"></div>
+              <span class="demo-swatch-label">--inj-color-bg-subtle</span>
+            </li>
+            <li class="demo-swatch">
+              <div class="demo-swatch-color" style="background: var(--inj-color-fg)"></div>
+              <span class="demo-swatch-label">--inj-color-fg</span>
+            </li>
+          </ul>
+
+          <hr class="demo-divider" />
+
+          <div class="demo-grid-2">
+            <div>
+              <h3>Spacing şkalası</h3>
+              <div class="inj-stack" style="gap: 0.5rem">
+                <div class="demo-row" style="gap: 0.75rem">
+                  <code class="inj-text-xs">space-1</code>
+                  <div class="inj-bg-primary" style="height: 0.75rem; width: 0.25rem"></div>
+                </div>
+                <div class="demo-row" style="gap: 0.75rem">
+                  <code class="inj-text-xs">space-2</code>
+                  <div class="inj-bg-primary" style="height: 0.75rem; width: 0.5rem"></div>
+                </div>
+                <div class="demo-row" style="gap: 0.75rem">
+                  <code class="inj-text-xs">space-4</code>
+                  <div class="inj-bg-primary" style="height: 0.75rem; width: 1rem"></div>
+                </div>
+                <div class="demo-row" style="gap: 0.75rem">
+                  <code class="inj-text-xs">space-8</code>
+                  <div class="inj-bg-primary" style="height: 0.75rem; width: 2rem"></div>
+                </div>
+                <div class="demo-row" style="gap: 0.75rem">
+                  <code class="inj-text-xs">space-16</code>
+                  <div class="inj-bg-primary" style="height: 0.75rem; width: 4rem"></div>
+                </div>
+              </div>
+
+              <h3 style="margin-block-start: 2rem">Radius</h3>
+              <div class="demo-row">
+                <div class="demo-box inj-rounded-sm" style="width: 4rem; min-height: 4rem">sm</div>
+                <div class="demo-box inj-rounded-md" style="width: 4rem; min-height: 4rem">md</div>
+                <div class="demo-box inj-rounded-lg" style="width: 4rem; min-height: 4rem">lg</div>
+                <div class="demo-box inj-rounded-full" style="width: 4rem; min-height: 4rem">full</div>
+              </div>
+            </div>
+
+            <div>
+              <h3>Kölgələr</h3>
+              <div class="inj-grid inj-grid-cols-2" style="gap: 1rem">
+                <div class="inj-bg-base inj-shadow-sm inj-p-3 inj-rounded-md">xs</div>
+                <div class="inj-bg-base inj-shadow-sm inj-p-3 inj-rounded-md">sm</div>
+                <div class="inj-bg-base inj-shadow-md inj-p-3 inj-rounded-md">md</div>
+                <div class="inj-bg-base inj-shadow-lg inj-p-3 inj-rounded-md">lg</div>
+                <div class="inj-bg-base inj-shadow-xl inj-p-3 inj-rounded-md">xl</div>
+                <div class="inj-bg-base inj-shadow-2xl inj-p-3 inj-rounded-md">2xl</div>
+              </div>
+
+              <h3 style="margin-block-start: 2rem">Motion</h3>
+              <div class="demo-table-wrap">
+                <table class="inj-table-compact">
+                  <tbody>
+                    <tr><td><code>--inj-dur-fast</code></td><td>150ms</td></tr>
+                    <tr><td><code>--inj-dur-base</code></td><td>250ms</td></tr>
+                    <tr><td><code>--inj-dur-slow</code></td><td>400ms</td></tr>
+                    <tr><td><code>--inj-ease-out</code></td><td>cubic-bezier(0, 0, .2, 1)</td></tr>
+                    <tr><td><code>--inj-ease-bounce</code></td><td>cubic-bezier(.34, 1.56, .64, 1)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Layers -->
+      <section class="demo-section" id="layers">
+        <div class="inj-container">
+          <p class="demo-eyebrow">03</p>
+          <h2>Cascade layer sıralaması</h2>
+          <p class="demo-section-intro">
+            Sonrakı layer əvvəlkini üstələyir. Layer xaricində yazdığınız CSS isə
+            hamısından güclüdür — framework sizinlə yarışmır.
+          </p>
+
+          <ol class="inj-stack" style="list-style: none; padding: 0; gap: 0.375rem">
+            <li class="inj-cluster inj-gap-2">
+              <span class="inj-badge" style="min-width: 2rem; justify-content: center">1</span>
+              <code>injecsia.reset</code>
+              <span class="inj-text-muted inj-text-sm">brauzer default-ları</span>
+            </li>
+            <li class="inj-cluster inj-gap-2">
+              <span class="inj-badge" style="min-width: 2rem; justify-content: center">2</span>
+              <code>injecsia.tokens</code>
+              <span class="inj-text-muted inj-text-sm">design token-lər</span>
+            </li>
+            <li class="inj-cluster inj-gap-2">
+              <span class="inj-badge" style="min-width: 2rem; justify-content: center">3</span>
+              <code>injecsia.base</code>
+              <span class="inj-text-muted inj-text-sm">tipografiya, link, cədvəl</span>
+            </li>
+            <li class="inj-cluster inj-gap-2">
+              <span class="inj-badge" style="min-width: 2rem; justify-content: center">4</span>
+              <code>injecsia.elements</code>
+              <span class="inj-text-muted inj-text-sm">formalar, dialog, media</span>
+            </li>
+            <li class="inj-cluster inj-gap-2">
+              <span class="inj-badge" style="min-width: 2rem; justify-content: center">5</span>
+              <code>injecsia.attributes</code>
+              <span class="inj-text-muted inj-text-sm">atribut-driven state</span>
+            </li>
+            <li class="inj-cluster inj-gap-2">
+              <span class="inj-badge" style="min-width: 2rem; justify-content: center">6</span>
+              <code>injecsia.states</code>
+              <span class="inj-text-muted inj-text-sm">focus, target, validasiya</span>
+            </li>
+            <li class="inj-cluster inj-gap-2">
+              <span class="inj-badge" style="min-width: 2rem; justify-content: center">7</span>
+              <code>injecsia.layout</code>
+              <span class="inj-text-muted inj-text-sm">container, stack, grid</span>
+            </li>
+            <li class="inj-cluster inj-gap-2">
+              <span class="inj-badge" style="min-width: 2rem; justify-content: center">8</span>
+              <code>injecsia.components</code>
+              <span class="inj-text-muted inj-text-sm">btn, card, alert, tabs</span>
+            </li>
+            <li class="inj-cluster inj-gap-2">
+              <span class="inj-badge" style="min-width: 2rem; justify-content: center">9</span>
+              <code>injecsia.animations</code>
+              <span class="inj-text-muted inj-text-sm">107 keyframe</span>
+            </li>
+            <li class="inj-cluster inj-gap-2">
+              <span class="inj-badge" style="min-width: 2rem; justify-content: center">10</span>
+              <code>injecsia.utilities</code>
+              <span class="inj-text-muted inj-text-sm">ən güclü layer</span>
+            </li>
+            <li class="inj-cluster inj-gap-2">
+              <span class="inj-badge" style="min-width: 2rem; justify-content: center">11</span>
+              <code>injecsia.themes</code>
+              <span class="inj-text-muted inj-text-sm">token remap</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Override -->
+      <section class="demo-section" id="override">
+        <div class="inj-container">
+          <p class="demo-eyebrow">04</p>
+          <h2>Brend override</h2>
+          <p class="demo-section-intro">
+            Token-ləri <code>:root</code>-da dəyişin — komponentlərə toxunmadan
+            bütün framework brendinizə uyğunlaşır.
+          </p>
+
+          <div class="demo-grid-2">
+            <div class="demo-code">
+              <button type="button" class="inj-btn" data-variant="secondary" data-size="sm" data-copy>
+                Kopyala
+              </button>
+              <pre><code>@layer injecsia.tokens {
+  :root {
+    --inj-color-primary: #ff006e;
+    --inj-color-primary-hover: #d9005d;
+    --inj-color-on-primary: #ffffff;
+
+    --inj-font-sans: "Inter", system-ui, sans-serif;
+    --inj-radius-md: 12px;
+    --inj-container-width: 72rem;
+  }
+}</code></pre>
+            </div>
+
+            <div>
+              <p class="demo-note">
+                <strong>Layer davranışı:</strong> override-ı
+                <code>@layer injecsia.tokens</code> daxilində etsəniz, sonrakı
+                layer-lər (məsələn <code>components</code>) yenə də öz
+                qaydalarını tətbiq edəcək. Yalnız dəyər yox, qayda dəyişmək
+                lazımdırsa, adi (layer-siz) CSS yazın — o, həmişə üstündür.
+              </p>
+              <p class="demo-note" style="margin-block-start: 1rem">
+                <strong>Qaranlıq token:</strong> <code>data-theme="dark"</code>
+                və <code>@media (prefers-color-scheme: dark)</code> eyni
+                semantik dəyişənləri yenidən təyin edir. Yeni komponent yazmaq
+                lazım deyil.
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-grid-3" style="margin-block-start: 2rem">
+            <div class="demo-feature">
+              <h3>prefers-contrast</h3>
+              <p>Kontrast artırıldıqda sərhədlər və mətn güclənir.</p>
+            </div>
+            <div class="demo-feature">
+              <h3>forced-colors</h3>
+              <p>Windows High Contrast rejimində sistem rəngləri qorunur.</p>
+            </div>
+            <div class="demo-feature">
+              <h3>prefers-reduced-motion</h3>
+              <p>Hərəkət azaldıldıqda animasiyalar tamamilə söndürülür.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="demo-footer">
+      <div class="inj-container">
+        <div class="demo-footer-bottom" style="margin-block-start: 0; border-block-start: 0; padding-block-start: 0">
+          <span>© 2026 !NFECS!A · MIT · v1.3.7 Delta build 3117</span>
+          <span><a href="index.html">Sənədə qayıt →</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

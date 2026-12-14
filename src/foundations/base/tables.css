@@ -1,0 +1,56 @@
+/* ==========================================================================
+   INJECSIA · FOUNDATIONS · BASE · TABLES
+   Semantic table baseline.
+   ========================================================================== */
+@layer injecsia.base {
+  table {
+    width: 100%;
+    margin-block: 0 var(--inj-space-6);
+    font-size: var(--inj-fs-sm);
+    vertical-align: top;
+  }
+
+  caption {
+    caption-side: top;
+    padding-block: var(--inj-space-2);
+    color: var(--inj-color-fg-muted);
+    font-size: var(--inj-fs-sm);
+    text-align: start;
+  }
+
+  th {
+    text-align: start;
+    font-weight: var(--inj-fw-semibold);
+    color: var(--inj-color-fg);
+    padding: var(--inj-space-2_5) var(--inj-space-3);
+    border-block-end: 2px solid var(--inj-color-border-strong);
+    vertical-align: bottom;
+  }
+
+  td {
+    padding: var(--inj-space-2_5) var(--inj-space-3);
+    border-block-end: 1px solid var(--inj-color-border);
+    vertical-align: top;
+  }
+
+  tbody tr {
+    transition: background-color var(--inj-dur-fast) var(--inj-ease-out);
+  }
+
+  @media (hover: hover) {
+    tbody tr:hover {
+      background-color: var(--inj-color-bg-muted);
+    }
+  }
+
+  tbody tr:last-child td {
+    border-block-end: 0;
+  }
+
+  tfoot td,
+  tfoot th {
+    border-block-start: 2px solid var(--inj-color-border-strong);
+    border-block-end: 0;
+    font-weight: var(--inj-fw-semibold);
+  }
+}

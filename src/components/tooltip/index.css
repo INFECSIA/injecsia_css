@@ -1,0 +1,60 @@
+/* ==========================================================================
+   INJECSIA · COMPONENTS · TOOLTIP
+   ========================================================================== */
+@layer injecsia.components {
+  [data-tooltip] {
+    position: relative;
+  }
+
+  [data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    inset-block-end: calc(100% + 0.5rem);
+    inset-inline-start: 50%;
+    z-index: var(--inj-z-tooltip);
+    transform: translateX(-50%) translateY(0.25rem);
+    padding: var(--inj-space-1) var(--inj-space-2);
+    border-radius: var(--inj-radius-sm);
+    background-color: var(--inj-color-fg);
+    color: var(--inj-color-bg);
+    font-size: var(--inj-fs-xs);
+    font-weight: var(--inj-fw-medium);
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: min(18rem, calc(100vw - 2rem));
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--inj-dur-fast) var(--inj-ease-out),
+      transform var(--inj-dur-fast) var(--inj-ease-out);
+  }
+
+  [data-tooltip]::before {
+    content: "";
+    position: absolute;
+    inset-block-end: calc(100% + 0.25rem);
+    inset-inline-start: 50%;
+    z-index: var(--inj-z-tooltip);
+    transform: translateX(-50%) translateY(0.25rem);
+    border: 0.3rem solid transparent;
+    border-block-start-color: var(--inj-color-fg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--inj-dur-fast) var(--inj-ease-out);
+  }
+
+  @media (hover: hover) {
+    [data-tooltip]:hover::after,
+    [data-tooltip]:hover::before {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  }
+
+  [data-tooltip]:focus-visible::after,
+  [data-tooltip]:focus-visible::before {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}

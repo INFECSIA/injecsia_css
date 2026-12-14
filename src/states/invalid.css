@@ -1,0 +1,33 @@
+/* ==========================================================================
+   INJECSIA · STATES · INVALID & FORM FEEDBACK
+   ========================================================================== */
+@layer injecsia.states {
+  input:user-invalid,
+  select:user-invalid,
+  textarea:user-invalid {
+    border-color: var(--inj-color-danger);
+  }
+
+  input:user-invalid:focus-visible,
+  select:user-invalid:focus-visible,
+  textarea:user-invalid:focus-visible {
+    outline-color: var(--inj-color-danger);
+  }
+
+  input:out-of-range,
+  select:out-of-range {
+    border-color: var(--inj-color-warning);
+  }
+
+  input:placeholder-shown {
+    text-overflow: ellipsis;
+  }
+
+  input:autofill,
+  input:-webkit-autofill {
+    -webkit-text-fill-color: var(--inj-color-fg);
+    -webkit-box-shadow: 0 0 0 1000px var(--inj-color-bg-subtle) inset;
+    box-shadow: 0 0 0 1000px var(--inj-color-bg-subtle) inset;
+    caret-color: var(--inj-color-fg);
+  }
+}

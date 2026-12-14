@@ -1,0 +1,28 @@
+/* ==========================================================================
+   INJECSIA · COMPONENTS · ACCORDION
+   ========================================================================== */
+@layer injecsia.components {
+  .inj-accordion {
+    border: 1px solid var(--inj-color-border);
+    border-radius: var(--inj-radius-md);
+    overflow: hidden;
+  }
+
+  .inj-accordion > details {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .inj-accordion > details + details {
+    border-block-start: 1px solid var(--inj-color-border);
+  }
+
+  .inj-accordion > details > summary {
+    border-radius: 0;
+  }
+
+  .inj-accordion > details > summary:focus-visible {
+    outline-offset: -3px;
+  }
+}

@@ -1,0 +1,16 @@
+/* ==========================================================================
+   INJECSIA · ATTRIBUTES · DATA & PRESENTATION ATTRIBUTES
+   ========================================================================== */
+@layer injecsia.attributes {
+  [data-align="center"] {
+    text-align: center;
+  }
+
+  [data-align="end"] {
+    text-align: end;
+  }
+
+  [translate="no"] {
+    hyphens: manual;
+  }
+}

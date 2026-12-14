@@ -1,0 +1,42 @@
+/* ==========================================================================
+   INJECSIA · UTILITIES · POSITIONING & Z-INDEX
+   ========================================================================== */
+@layer injecsia.utilities {
+  .inj-static { position: static; }
+  .inj-relative { position: relative; }
+  .inj-absolute { position: absolute; }
+  .inj-fixed { position: fixed; }
+  .inj-sticky { position: sticky; }
+
+  .inj-inset-0 { inset: 0; }
+  .inj-inset-auto { inset: auto; }
+  .inj-inset-x-0 { inset-inline: 0; }
+  .inj-inset-y-0 { inset-block: 0; }
+  .inj-start-0 { inset-inline-start: 0; }
+  .inj-end-0 { inset-inline-end: 0; }
+  .inj-top-0 { inset-block-start: 0; }
+  .inj-bottom-0 { inset-block-end: 0; }
+  .inj-top-auto { inset-block-start: auto; }
+  .inj-bottom-auto { inset-block-end: auto; }
+
+  .inj-absolute-center {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+  }
+
+  .inj-z-0 { z-index: 0; }
+  .inj-z-10 { z-index: 10; }
+  .inj-z-20 { z-index: 20; }
+  .inj-z-30 { z-index: 30; }
+  .inj-z-40 { z-index: 40; }
+  .inj-z-50 { z-index: 50; }
+  .inj-z-auto { z-index: auto; }
+  .inj-z-dropdown { z-index: var(--inj-z-dropdown); }
+  .inj-z-sticky { z-index: var(--inj-z-sticky); }
+  .inj-z-overlay { z-index: var(--inj-z-overlay); }
+  .inj-z-modal { z-index: var(--inj-z-modal); }
+  .inj-z-popover { z-index: var(--inj-z-popover); }
+  .inj-z-tooltip { z-index: var(--inj-z-tooltip); }
+  .inj-z-toast { z-index: var(--inj-z-toast); }
+}

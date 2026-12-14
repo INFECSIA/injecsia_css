@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>!NJECS!A — Components</title>
+    <link rel="stylesheet" href="../../dist/injecsia.css" />
+  </head>
+  <body>
+    <a class="inj-skip-link" href="#main">Məzmuna keç</a>
+    <main id="main" class="inj-container inj-stack inj-py-8">
+      <h1>Komponentlər</h1>
+
+      <section class="inj-cluster">
+        <button class="inj-btn" data-variant="primary">Primary</button>
+        <button class="inj-btn" data-variant="secondary">Secondary</button>
+        <button class="inj-btn" data-variant="success">Success</button>
+        <button class="inj-btn" data-variant="danger">Danger</button>
+        <button class="inj-btn" data-variant="outline">Outline</button>
+      </section>
+
+      <section class="inj-stack">
+        <div class="inj-alert" data-variant="info">
+          <div>
+            <p class="inj-alert-title">Məlumat</p>
+            <p class="inj-alert-text">Bütün komponentlər <code>@layer injecsia.components</code> içindədir.</p>
+          </div>
+        </div>
+        <div class="inj-alert" data-variant="success">
+          <div>
+            <p class="inj-alert-title">Hazırdır</p>
+            <p class="inj-alert-text">Dəyişikliklər yadda saxlanıldı.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="inj-accordion">
+        <details open>
+          <summary>Sual 1: Runtime JS lazımdırmı?</summary>
+          <p>Xeyr, <code>details</code>, <code>dialog</code> və <code>popover</code> native HTML üzərindən işləyir.</p>
+        </details>
+      </section>
+    </main>
+  </body>
+</html>

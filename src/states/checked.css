@@ -1,0 +1,17 @@
+/* ==========================================================================
+   INJECSIA · STATES · CHECKED & TARGET
+   ========================================================================== */
+@layer injecsia.states {
+  :target {
+    animation: inj-highlight var(--inj-dur-slower) var(--inj-ease-out);
+  }
+
+  input:checked,
+  input:indeterminate {
+    accent-color: var(--inj-color-primary);
+  }
+
+  label:has(input:checked) {
+    color: var(--inj-color-fg);
+  }
+}

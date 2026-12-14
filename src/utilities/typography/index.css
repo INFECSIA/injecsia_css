@@ -1,0 +1,80 @@
+/* ==========================================================================
+   INJECSIA · UTILITIES · TYPOGRAPHY
+   Font sizes, weights, families, leading, tracking, alignment & wrapping.
+   ========================================================================== */
+@layer injecsia.utilities {
+  .inj-text-xs { font-size: var(--inj-fs-xs); }
+  .inj-text-sm { font-size: var(--inj-fs-sm); }
+  .inj-text-base { font-size: var(--inj-fs-base); }
+  .inj-text-lg { font-size: var(--inj-fs-lg); }
+  .inj-text-xl { font-size: var(--inj-fs-xl); }
+  .inj-text-2xl { font-size: var(--inj-fs-2xl); }
+  .inj-text-3xl { font-size: var(--inj-fs-3xl); }
+  .inj-text-4xl { font-size: var(--inj-fs-4xl); }
+  .inj-text-5xl { font-size: var(--inj-fs-5xl); }
+  .inj-text-6xl { font-size: var(--inj-fs-6xl); }
+
+  .inj-font-thin { font-weight: var(--inj-fw-thin); }
+  .inj-font-extralight { font-weight: var(--inj-fw-extralight); }
+  .inj-font-light { font-weight: var(--inj-fw-light); }
+  .inj-font-normal { font-weight: var(--inj-fw-normal); }
+  .inj-font-medium { font-weight: var(--inj-fw-medium); }
+  .inj-font-semibold { font-weight: var(--inj-fw-semibold); }
+  .inj-font-bold { font-weight: var(--inj-fw-bold); }
+  .inj-font-extrabold { font-weight: var(--inj-fw-extrabold); }
+  .inj-font-black { font-weight: var(--inj-fw-black); }
+
+  .inj-font-sans { font-family: var(--inj-font-sans); }
+  .inj-font-serif { font-family: var(--inj-font-serif); }
+  .inj-font-mono { font-family: var(--inj-font-mono); }
+
+  .inj-leading-none { line-height: var(--inj-lh-none); }
+  .inj-leading-tight { line-height: var(--inj-lh-tight); }
+  .inj-leading-snug { line-height: var(--inj-lh-snug); }
+  .inj-leading-base { line-height: var(--inj-lh-base); }
+  .inj-leading-relaxed { line-height: var(--inj-lh-relaxed); }
+  .inj-leading-loose { line-height: var(--inj-lh-loose); }
+
+  .inj-tracking-tighter { letter-spacing: var(--inj-ls-tighter); }
+  .inj-tracking-tight { letter-spacing: var(--inj-ls-tight); }
+  .inj-tracking-normal { letter-spacing: var(--inj-ls-normal); }
+  .inj-tracking-wide { letter-spacing: var(--inj-ls-wide); }
+  .inj-tracking-wider { letter-spacing: var(--inj-ls-wider); }
+  .inj-tracking-widest { letter-spacing: var(--inj-ls-widest); }
+
+  .inj-italic { font-style: italic; }
+  .inj-not-italic { font-style: normal; }
+  .inj-uppercase { text-transform: uppercase; }
+  .inj-lowercase { text-transform: lowercase; }
+  .inj-capitalize { text-transform: capitalize; }
+  .inj-normal-case { text-transform: none; }
+  .inj-underline { text-decoration: underline; text-underline-offset: 0.2em; }
+  .inj-no-underline { text-decoration: none; }
+  .inj-line-through { text-decoration: line-through; }
+  .inj-tabular-nums { font-variant-numeric: tabular-nums; }
+
+  .inj-text-balance { text-wrap: balance; }
+  .inj-text-pretty { text-wrap: pretty; }
+  .inj-text-nowrap { white-space: nowrap; }
+  .inj-text-wrap { white-space: normal; }
+  .inj-break-words { overflow-wrap: break-word; }
+  .inj-break-all { overflow-wrap: anywhere; word-break: break-word; }
+  .inj-hyphens-auto { hyphens: auto; }
+  .inj-hyphens-none { hyphens: none; }
+
+  .inj-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .inj-line-clamp-2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .inj-line-clamp-3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .inj-line-clamp-4 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+
+  .inj-list-none { list-style: none; padding-inline-start: 0; }
+  .inj-list-disc { list-style: disc; }
+  .inj-list-decimal { list-style: decimal; }
+  .inj-list-inside { list-style-position: inside; }
+  .inj-list-outside { list-style-position: outside; }
+}

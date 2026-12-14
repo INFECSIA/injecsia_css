@@ -1,0 +1,48 @@
+/* ==========================================================================
+   INJECSIA · ANIMATIONS · TRANSITIONS
+   ========================================================================== */
+@layer injecsia.utilities {
+  .inj-transition {
+    transition: var(--inj-transition-base);
+  }
+
+  .inj-transition-none {
+    transition: none;
+  }
+
+  .inj-transition-all {
+    transition: all var(--inj-dur-base) var(--inj-ease-out);
+  }
+
+  .inj-transition-colors {
+    transition: color var(--inj-dur-base) var(--inj-ease-out),
+      background-color var(--inj-dur-base) var(--inj-ease-out),
+      border-color var(--inj-dur-base) var(--inj-ease-out),
+      fill var(--inj-dur-base) var(--inj-ease-out),
+      stroke var(--inj-dur-base) var(--inj-ease-out);
+  }
+
+  .inj-transition-opacity {
+    transition: opacity var(--inj-dur-base) var(--inj-ease-out);
+  }
+
+  .inj-transition-shadow {
+    transition: box-shadow var(--inj-dur-base) var(--inj-ease-out);
+  }
+
+  .inj-transition-transform {
+    transition: transform var(--inj-dur-base) var(--inj-ease-out);
+  }
+
+  .inj-transition-fast {
+    transition-duration: var(--inj-dur-fast);
+  }
+
+  .inj-transition-base {
+    transition-duration: var(--inj-dur-base);
+  }
+
+  .inj-transition-slow {
+    transition-duration: var(--inj-dur-slow);
+  }
+}

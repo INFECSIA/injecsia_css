@@ -1,0 +1,23 @@
+{
+  "brand": "!NJECS!A",
+  "version": "1.3.7",
+  "codename": "Delta",
+  "build": "3117",
+  "pages": [
+    { "path": "index.html", "title": "Sənəd" },
+    { "path": "elements.html", "title": "Elementlər" },
+    { "path": "attributes.html", "title": "Atributlar" },
+    { "path": "animations.html", "title": "Animasiyalar" },
+    { "path": "utilities.html", "title": "Utility" },
+    { "path": "themes.html", "title": "Temalar" }
+  ],
+  "examples": [
+    "basic-html",
+    "landing-page",
+    "dashboard",
+    "forms",
+    "components",
+    "dark-mode",
+    "responsive-layout"
+  ]
+}

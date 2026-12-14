@@ -1,0 +1,17 @@
+# Architecture Decision Records (ADRs)
+
+## ADR-001: Native CSS + Cascade Layers Over Preprocessors
+- **Decision:** Author directly in modern CSS using `@layer`, custom properties, `:where()`, and `:has()`.
+- **Rationale:** Enables zero-dependency native browser imports (`src/index.css`) while keeping build tooling ultra-fast.
+
+## ADR-002: Zero-Duplication Modular Layering
+- **Decision:** Every leaf CSS module wraps its rules in its own `@layer injecsia.*`. Facade files in `src/accessibility/` (`focus-visible.css`, `reduced-motion.css`) re-export canonical rules via `@import`, while `build/config/entries.config.mjs` includes each canonical leaf file exactly once.
+- **Rationale:** Supports clean standalone imports without bloating concatenated `dist/` bundles.
+
+## ADR-003: Combinatorial Utility Generation
+- **Decision:** Generate spacing scales, grid/flex utilities, responsive breakpoint variants (`sm`–`2xl`), and `.inj-anim-*` helpers from `generators/`.
+- **Rationale:** Produces deterministic output (~2,989 classes) from concise token tables.
+
+## ADR-004: Curated Responsive Spacing Subset
+- **Decision:** Limit responsive spacing prefixes (`sm`–`2xl`) to `0, 1, 2, 3, 4, 6, 8, 12, 16`.
+- **Rationale:** Keeps the full gzipped bundle (~29.3 KB) well below the 50 KB budget.

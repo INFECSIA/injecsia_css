@@ -1,0 +1,20 @@
+@layer injecsia.reset,
+       injecsia.tokens,
+       injecsia.base,
+       injecsia.elements,
+       injecsia.attributes,
+       injecsia.states,
+       injecsia.layout,
+       injecsia.components,
+       injecsia.animations,
+       injecsia.utilities,
+       injecsia.themes;
+
+@import url("../foundations/reset/index.css");
+@import url("../foundations/tokens/index.css");
+@import url("../foundations/base/index.css");
+@import url("../elements/index.css");
+@import url("../attributes/index.css");
+@import url("../states/index.css");
+@import url("../themes/index.css");
+@import url("../accessibility/forced-colors.css");

@@ -1,0 +1,21 @@
+/* ==========================================================================
+   INJECSIA · UTILITIES · OVERFLOW & CONTAINMENT
+   ========================================================================== */
+@layer injecsia.utilities {
+  .inj-overflow-auto { overflow: auto; }
+  .inj-overflow-hidden { overflow: hidden; }
+  .inj-overflow-visible { overflow: visible; }
+  .inj-overflow-scroll { overflow: scroll; }
+  .inj-overflow-x-auto { overflow-x: auto; }
+  .inj-overflow-x-hidden { overflow-x: hidden; }
+  .inj-overflow-y-auto { overflow-y: auto; }
+  .inj-overflow-y-hidden { overflow-y: hidden; }
+  .inj-overflow-clip { overflow: clip; }
+  .inj-overscroll-contain { overscroll-behavior: contain; }
+  .inj-overscroll-none { overscroll-behavior: none; }
+
+  .inj-isolate { isolation: isolate; }
+  .inj-content-auto { content-visibility: auto; }
+  .inj-contain-paint { contain: paint; }
+  .inj-contain-layout { contain: layout; }
+}

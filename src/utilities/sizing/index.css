@@ -1,0 +1,39 @@
+/* ==========================================================================
+   INJECSIA · UTILITIES · SIZING, OBJECT-FIT, ASPECT & TRANSFORMS
+   ========================================================================== */
+@layer injecsia.utilities {
+  .inj-object-cover { object-fit: cover; }
+  .inj-object-contain { object-fit: contain; }
+  .inj-object-fill { object-fit: fill; }
+  .inj-object-none { object-fit: none; }
+  .inj-object-scale-down { object-fit: scale-down; }
+  .inj-object-center { object-position: center; }
+  .inj-object-top { object-position: top; }
+  .inj-object-bottom { object-position: bottom; }
+  .inj-object-left { object-position: left; }
+  .inj-object-right { object-position: right; }
+
+  .inj-aspect-square { aspect-ratio: 1; }
+  .inj-aspect-video { aspect-ratio: 16 / 9; }
+  .inj-aspect-photo { aspect-ratio: 4 / 3; }
+  .inj-aspect-wide { aspect-ratio: 21 / 9; }
+  .inj-aspect-portrait { aspect-ratio: 3 / 4; }
+  .inj-aspect-auto { aspect-ratio: auto; }
+
+  .inj-transform-none { transform: none; }
+  .inj-transform-gpu { transform: translateZ(0); }
+  .inj-rotate-45 { transform: rotate(45deg); }
+  .inj-rotate-90 { transform: rotate(90deg); }
+  .inj-rotate-180 { transform: rotate(180deg); }
+  .inj-scale-95 { transform: scale(0.95); }
+  .inj-scale-100 { transform: scale(1); }
+  .inj-scale-105 { transform: scale(1.05); }
+  .inj-scale-110 { transform: scale(1.1); }
+  .inj-translate-center { transform: translate(-50%, -50%); }
+  .inj-translate-y-1 { transform: translateY(var(--inj-space-1)); }
+  .inj-translate-y-2 { transform: translateY(var(--inj-space-2)); }
+  .inj-translate-y-4 { transform: translateY(var(--inj-space-4)); }
+  .inj-translate-y-8 { transform: translateY(var(--inj-space-8)); }
+
+  .inj-w-prose { max-width: var(--inj-measure); }
+}

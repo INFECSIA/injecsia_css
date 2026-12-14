@@ -1,0 +1,28 @@
+/* ==========================================================================
+   INJECSIA · FOUNDATIONS · BASE · LINKS
+   Anchor defaults with zero-specificity :where() wrappers.
+   ========================================================================== */
+@layer injecsia.base {
+  :where(a:any-link) {
+    color: var(--inj-color-link);
+    text-decoration: underline;
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.2em;
+    transition: color var(--inj-dur-fast) var(--inj-ease-out);
+  }
+
+  :where(a:visited) {
+    color: var(--inj-color-visited);
+  }
+
+  @media (hover: hover) {
+    :where(a:any-link:hover) {
+      color: var(--inj-color-link-hover);
+      text-decoration-thickness: 0.125em;
+    }
+  }
+
+  :where(a:active) {
+    color: var(--inj-color-primary-active);
+  }
+}

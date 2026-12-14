@@ -1,0 +1,52 @@
+/* ==========================================================================
+   INJECSIA · COMPONENTS · BADGE
+   ========================================================================== */
+@layer injecsia.components {
+  .inj-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    padding: 0.15em 0.55em;
+    border: 1px solid transparent;
+    border-radius: var(--inj-radius-full);
+    background-color: var(--inj-color-bg-muted);
+    color: var(--inj-color-fg-muted);
+    font-size: var(--inj-fs-xs);
+    font-weight: var(--inj-fw-semibold);
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    vertical-align: middle;
+  }
+
+  :where(.inj-badge)[data-variant="primary"] {
+    background-color: var(--inj-color-primary-soft);
+    color: var(--inj-color-primary);
+  }
+
+  :where(.inj-badge)[data-variant="success"] {
+    background-color: var(--inj-color-success-soft);
+    color: var(--inj-color-success);
+  }
+
+  :where(.inj-badge)[data-variant="warning"] {
+    background-color: var(--inj-color-warning-soft);
+    color: var(--inj-color-warning);
+  }
+
+  :where(.inj-badge)[data-variant="danger"] {
+    background-color: var(--inj-color-danger-soft);
+    color: var(--inj-color-danger);
+  }
+
+  :where(.inj-badge)[data-variant="info"] {
+    background-color: var(--inj-color-info-soft);
+    color: var(--inj-color-info);
+  }
+
+  :where(.inj-badge)[data-variant="solid"] {
+    background-color: var(--inj-color-primary);
+    color: var(--inj-color-on-primary);
+  }
+}

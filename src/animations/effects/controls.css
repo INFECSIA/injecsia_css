@@ -1,0 +1,46 @@
+/* ==========================================================================
+   INJECSIA · ANIMATIONS · TIMING & PLAYBACK CONTROLS
+   ========================================================================== */
+@layer injecsia.utilities {
+  .inj-dur-instant { --inj-anim-duration: var(--inj-dur-instant); }
+  .inj-dur-fast { --inj-anim-duration: var(--inj-dur-fast); }
+  .inj-dur-base { --inj-anim-duration: var(--inj-dur-base); }
+  .inj-dur-slow { --inj-anim-duration: var(--inj-dur-slow); }
+  .inj-dur-slower { --inj-anim-duration: var(--inj-dur-slower); }
+
+  .inj-delay-none { --inj-anim-delay: 0ms; }
+  .inj-delay-75 { --inj-anim-delay: 75ms; }
+  .inj-delay-100 { --inj-anim-delay: 100ms; }
+  .inj-delay-150 { --inj-anim-delay: 150ms; }
+  .inj-delay-200 { --inj-anim-delay: 200ms; }
+  .inj-delay-300 { --inj-anim-delay: 300ms; }
+  .inj-delay-500 { --inj-anim-delay: 500ms; }
+  .inj-delay-700 { --inj-anim-delay: 700ms; }
+  .inj-delay-1000 { --inj-anim-delay: 1000ms; }
+
+  .inj-ease-linear { --inj-anim-easing: var(--inj-ease-linear); }
+  .inj-ease-in { --inj-anim-easing: var(--inj-ease-in); }
+  .inj-ease-out { --inj-anim-easing: var(--inj-ease-out); }
+  .inj-ease-in-out { --inj-anim-easing: var(--inj-ease-in-out); }
+  .inj-ease-bounce { --inj-anim-easing: var(--inj-ease-bounce); }
+  .inj-ease-smooth { --inj-anim-easing: var(--inj-ease-smooth); }
+  .inj-ease-elastic { --inj-anim-easing: var(--inj-ease-elastic); }
+
+  .inj-anim-once { --inj-anim-count: 1; }
+  .inj-anim-twice { --inj-anim-count: 2; }
+  .inj-anim-thrice { --inj-anim-count: 3; }
+  .inj-anim-infinite { --inj-anim-count: infinite; }
+
+  .inj-anim-normal { --inj-anim-direction: normal; }
+  .inj-anim-reverse { --inj-anim-direction: reverse; }
+  .inj-anim-alternate { --inj-anim-direction: alternate; }
+  .inj-anim-alternate-reverse { --inj-anim-direction: alternate-reverse; }
+
+  .inj-anim-fill-none { --inj-anim-fill: none; }
+  .inj-anim-forwards { --inj-anim-fill: forwards; }
+  .inj-anim-backwards { --inj-anim-fill: backwards; }
+  .inj-anim-both { --inj-anim-fill: both; }
+
+  .inj-anim-paused.inj-anim-paused { animation-play-state: paused; }
+  .inj-anim-running.inj-anim-running { animation-play-state: running; }
+}

@@ -1,0 +1,83 @@
+/* ==========================================================================
+   INJECSIA · ELEMENTS · BUTTONS
+   Semantic button, submit, reset, and .inj-btn baseline.
+   ========================================================================== */
+@layer injecsia.elements {
+  :where(button, input[type="button"], input[type="submit"], input[type="reset"], .inj-btn, [role="button"]) {
+    --inj-btn-bg: var(--inj-color-primary);
+    --inj-btn-bg-hover: var(--inj-color-primary-hover);
+    --inj-btn-bg-active: var(--inj-color-primary-active);
+    --inj-btn-fg: var(--inj-color-on-primary);
+    --inj-btn-border: transparent;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    -webkit-appearance: none;
+    appearance: none;
+    min-height: var(--inj-target-size);
+    min-width: var(--inj-target-size);
+    padding-block: var(--inj-space-2);
+    padding-inline: var(--inj-space-4);
+    border: 1px solid var(--inj-btn-border);
+    border-radius: var(--inj-radius-md);
+    background-color: var(--inj-btn-bg);
+    color: var(--inj-btn-fg);
+    font-family: inherit;
+    font-size: var(--inj-fs-base);
+    font-weight: var(--inj-fw-semibold);
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: var(--inj-shadow-xs);
+    transition: background-color var(--inj-dur-fast) var(--inj-ease-out),
+      border-color var(--inj-dur-fast) var(--inj-ease-out),
+      color var(--inj-dur-fast) var(--inj-ease-out),
+      box-shadow var(--inj-dur-fast) var(--inj-ease-out),
+      transform var(--inj-dur-fast) var(--inj-ease-out);
+  }
+
+  :where(a.inj-btn:any-link) {
+    color: var(--inj-btn-fg);
+    text-decoration: none;
+  }
+
+  :where(a.inj-btn:is(:hover, :active, :visited, :focus-visible)) {
+    color: var(--inj-btn-fg);
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    :where(button, input[type="button"], input[type="submit"], input[type="reset"], .inj-btn, [role="button"]):hover:not(:disabled, [aria-disabled="true"]) {
+      background-color: var(--inj-btn-bg-hover);
+      box-shadow: var(--inj-shadow-md);
+    }
+  }
+
+  :where(button, input[type="button"], input[type="submit"], input[type="reset"], .inj-btn, [role="button"]):active:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--inj-btn-bg-active);
+    box-shadow: none;
+    transform: translateY(1px);
+  }
+
+  :where(button, input[type="button"], input[type="submit"], input[type="reset"], .inj-btn, [role="button"]):disabled,
+  :where(button, .inj-btn, [role="button"])[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+  }
+
+  button[aria-busy="true"],
+  .inj-btn[aria-busy="true"],
+  [role="button"][aria-busy="true"] {
+    cursor: progress;
+  }
+}

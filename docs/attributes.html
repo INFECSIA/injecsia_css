@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="az" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atributlar və state-lər — !NJECS!A</title>
+    <meta name="author" content="!NFECS!A" />
+    <meta
+      name="description"
+      content="!NJECS!A-də state HTML atributları ilə idarə olunur: disabled, readonly, aria-invalid, aria-busy, aria-pressed, popover, contenteditable və s."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../dist/injecsia.css" />
+    <link rel="stylesheet" href="assets/demo.css" />
+    <script src="assets/demo.js" defer></script>
+  </head>
+  <body>
+    <a class="inj-skip-link" href="#main">Məzmuna keç</a>
+
+    <header class="demo-header">
+      <div class="inj-container demo-header-inner">
+        <a class="demo-brand" href="index.html">
+          <span class="demo-logo" aria-hidden="true">!</span>
+          <span>NJECS!A</span>
+        </a>
+        <nav aria-label="Əsas naviqasiya">
+          <div class="inj-nav">
+            <ul>
+              <li><a href="index.html">Sənəd</a></li>
+              <li><a href="elements.html">Elementlər</a></li>
+              <li><a href="attributes.html">Atributlar</a></li>
+              <li><a href="animations.html">Animasiyalar</a></li>
+              <li><a href="utilities.html">Utility</a></li>
+              <li><a href="themes.html">Temalar</a></li>
+            </ul>
+          </div>
+        </nav>
+        <div class="demo-theme">
+          <label for="theme-select">Tema</label>
+          <select id="theme-select" data-theme-select>
+            <option value="auto">Avtomatik</option>
+            <option value="light">İşıqlı</option>
+            <option value="dark">Qaranlıq</option>
+            <option value="hc">Yüksək kontrast</option>
+            <option value="sepia">Sepiya</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="demo-hero" style="padding-block: clamp(2.5rem, 6vw, 4rem)">
+        <div class="inj-container">
+          <span class="inj-badge" data-variant="primary">Atribut API</span>
+          <h1 style="font-size: clamp(2.25rem, 5vw, 3.5rem)">State markup&#8209;da yaşayır</h1>
+          <p class="demo-lead">
+            <code>disabled</code>, <code>aria-invalid</code>,
+            <code>aria-busy</code>, <code>open</code>, <code>popover</code> —
+            JavaScript yalnız atributu dəyişir, görünüş isə CSS-in işidir.
+          </p>
+        </div>
+      </section>
+
+      <!-- Disabled -->
+      <section class="demo-section" id="disabled">
+        <div class="inj-container">
+          <p class="demo-eyebrow">01</p>
+          <h2>Disabled &amp; read-only</h2>
+          <p class="demo-section-intro">
+            Həm native <code>disabled</code>, həm də <code>aria-disabled</code>
+            vizual olaraq fərqlənir. <code>aria-disabled</code> elementi
+            klaviatura fokusunda saxlayır — tooltip göstərmək lazım olduqda
+            düzgün seçimdir.
+          </p>
+
+          <div class="demo-grid-2">
+            <div class="demo-element">
+              <span class="demo-element-label">disabled</span>
+              <div class="inj-stack">
+                <button type="button" disabled>Disabled düymə</button>
+                <input type="text" value="Redaktə olunmur" disabled aria-label="Disabled mətn sahəsi" />
+                <label><input type="checkbox" checked disabled /> disabled checkbox</label>
+              </div>
+            </div>
+
+            <div class="demo-element">
+              <span class="demo-element-label">aria-disabled / readonly</span>
+              <div class="inj-stack">
+                <button type="button" aria-disabled="true" data-tooltip="Sadəcə vizual olaraq söndürülüb">
+                  aria-disabled
+                </button>
+                <input type="text" value="readonly dəyər" readonly aria-label="Readonly mətn sahəsi" />
+                <textarea readonly rows="2" aria-label="Readonly textarea">readonly textarea</textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Validasiya -->
+      <section class="demo-section" id="validasiya">
+        <div class="inj-container">
+          <p class="demo-eyebrow">02</p>
+          <h2>Validasiya halları</h2>
+          <p class="demo-section-intro">
+            <code>required</code>, <code>aria-required</code>,
+            <code>aria-invalid</code> və <code>aria-errormessage</code>. Xəta
+            yalnız rənglə deyil, mətnlə də bildirilir.
+          </p>
+
+          <div class="demo-grid-2">
+            <form class="demo-element" aria-label="Validasiya nümunəsi">
+              <div class="inj-field">
+                <label for="attr-name">Ad</label>
+                <input id="attr-name" type="text" required aria-required="true" />
+                <span class="inj-field-hint">required atributu ulduz işarəsi yaradır.</span>
+              </div>
+
+              <div class="inj-field">
+                <label for="attr-email">E-poçt</label>
+                <input
+                  id="attr-email"
+                  type="email"
+                  value="sehv@"
+                  aria-invalid="true"
+                  aria-errormessage="attr-email-error"
+                />
+                <span class="inj-field-error" id="attr-email-error" aria-live="polite">
+                  E-poçt formatı yanlışdır.
+                </span>
+              </div>
+
+              <div class="inj-field">
+                <label for="attr-code">Promo kod</label>
+                <input id="attr-code" type="text" pattern="[A-Z]{4}-[0-9]{3}" value="ABCD-123" />
+                <span class="inj-field-hint">Format: ABCD-123</span>
+              </div>
+
+              <button type="button" data-variant="secondary">Yoxla</button>
+            </form>
+
+            <div class="demo-element">
+              <span class="demo-element-label">aria-busy</span>
+              <p class="inj-text-sm inj-text-muted">
+                <code>aria-busy="true"</code> — cursor dəyişir, düymədə spinner
+                görünür.
+              </p>
+              <div class="demo-row">
+                <button type="button" id="busy-button" aria-busy="false">Yadda saxla</button>
+                <button
+                  type="button"
+                  data-variant="secondary"
+                  data-busy-toggle="busy-button"
+                  aria-controls="busy-button"
+                >
+                  Yükləməni göstər
+                </button>
+              </div>
+
+              <hr class="demo-divider" />
+
+              <span class="demo-element-label">aria-pressed</span>
+              <div class="demo-row">
+                <button type="button" aria-pressed="false" data-pressed-toggle data-variant="secondary">Bold</button>
+                <button type="button" aria-pressed="true" data-pressed-toggle data-variant="secondary">Italic</button>
+              </div>
+              <p class="inj-text-sm inj-text-muted" style="margin-block-start: 0.75rem">
+                <code>aria-pressed</code> toggle düymələri üçündür; görünən
+                kontur state-i bildirir.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seçim və cari -->
+      <section class="demo-section" id="secim">
+        <div class="inj-container">
+          <p class="demo-eyebrow">03</p>
+          <h2>Seçim, cari və sıralama</h2>
+
+          <div class="demo-grid-2">
+            <div class="demo-element">
+              <span class="demo-element-label">aria-current</span>
+              <nav class="inj-nav" aria-label="Cari səhifə nümunəsi">
+                <ul>
+                  <li><a href="#secim">Sənəd</a></li>
+                  <li><a href="#secim" aria-current="page">Elementlər</a></li>
+                  <li><a href="#secim">Atributlar</a></li>
+                </ul>
+              </nav>
+
+              <span class="demo-element-label" style="margin-block-start: 1.5rem">aria-selected</span>
+              <div class="inj-tabs">
+                <div role="tablist" aria-label="aria-selected nümunəsi">
+                  <button type="button" role="tab" id="at-tab-1" aria-controls="at-panel-1" aria-selected="true" tabindex="0">
+                    Seçilmiş
+                  </button>
+                  <button type="button" role="tab" id="at-tab-2" aria-controls="at-panel-2" aria-selected="false" tabindex="-1">
+                    Digər
+                  </button>
+                </div>
+                <div role="tabpanel" id="at-panel-1" aria-labelledby="at-tab-1" tabindex="0">
+                  <p style="margin: 0">Birinci panel.</p>
+                </div>
+                <div role="tabpanel" id="at-panel-2" aria-labelledby="at-tab-2" tabindex="0" hidden>
+                  <p style="margin: 0">İkinci panel.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-element">
+              <span class="demo-element-label">aria-sort</span>
+              <div class="demo-table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col" aria-sort="ascending">Ad</th>
+                      <th scope="col">Ölçü</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>core.css</td>
+                      <td>8.1 KB</td>
+                    </tr>
+                    <tr>
+                      <td>injecsia.min.css</td>
+                      <td>29.3 KB</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="inj-text-sm inj-text-muted" style="margin-block-start: 0.75rem">
+                Başlıqdaki <code>aria-sort</code> ox işarəsini avtomatik yaradır.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gizlətmə -->
+      <section class="demo-section" id="gizletme">
+        <div class="inj-container">
+          <p class="demo-eyebrow">04</p>
+          <h2>Gizlətmə və inert</h2>
+          <p class="demo-section-intro">
+            <code>hidden</code> elementi tamamilə gizlədir. <code>inert</code>
+            isə görünən qalır, amma fokus və klik qəbul etmir.
+          </p>
+
+          <div class="demo-grid-2">
+            <div class="demo-element">
+              <span class="demo-element-label">hidden</span>
+              <button
+                type="button"
+                data-variant="secondary"
+                id="toggle-hidden"
+                aria-controls="hidden-target"
+                aria-expanded="false"
+              >
+                Gizli elementi göstər / gizlət
+              </button>
+              <div id="hidden-target" class="demo-note" style="margin-block-start: 1rem" hidden>
+                Bu element <code>hidden</code> atributu ilə gizlədilib.
+              </div>
+            </div>
+
+            <div class="demo-element">
+              <span class="demo-element-label">inert</span>
+              <div inert>
+                <p class="inj-text-muted">Bu blok inert-dir.</p>
+                <button type="button">Kliklənməyəcək</button>
+              </div>
+              <p class="inj-text-sm inj-text-muted" style="margin-block-start: 0.75rem">
+                <code>inert</code> alt ağacda fokus, klik və seçimi söndürür.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contenteditable & draggable -->
+      <section class="demo-section" id="redakte">
+        <div class="inj-container">
+          <p class="demo-eyebrow">05</p>
+          <h2>Redaktə və sürükləmə</h2>
+
+          <div class="demo-grid-2">
+            <div class="demo-element">
+              <span class="demo-element-label">contenteditable</span>
+              <p class="inj-text-sm inj-text-muted">
+                Boş olduqda <code>data-placeholder</code> göstərilir.
+              </p>
+              <div contenteditable="true" data-placeholder="Buraya yazın…" role="textbox" aria-multiline="true" aria-label="Redaktə olunan qeyd"></div>
+            </div>
+
+            <div class="demo-element">
+              <span class="demo-element-label">draggable</span>
+              <div class="inj-row">
+                <span class="inj-badge" data-variant="primary" draggable="true">Sürüklə məni</span>
+                <span class="inj-badge" draggable="true">Kart 2</span>
+                <span class="inj-badge" draggable="true">Kart 3</span>
+              </div>
+              <p class="inj-text-sm inj-text-muted" style="margin-block-start: 0.75rem">
+                <code>draggable="true"</code> üçün grab / grabbing cursor.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popover & dialog -->
+      <section class="demo-section" id="popover">
+        <div class="inj-container">
+          <p class="demo-eyebrow">06</p>
+          <h2>Popover API</h2>
+          <p class="demo-section-intro">
+            Yeni <code>popover</code> atributu — avtomatik yuxarı qat, backdrop,
+            <kbd>Esc</kbd> ilə bağlanma və fokus idarəsi.
+          </p>
+
+          <div class="demo-element">
+            <div class="demo-row">
+              <button type="button" popovertarget="attr-popover">Popover aç</button>
+              <button type="button" popovertarget="attr-popover" popovertargetaction="hide" data-variant="secondary">
+                Popover bağla
+              </button>
+            </div>
+            <div id="attr-popover" popover>
+              <p style="margin-block-end: 0.5rem"><strong>Native popover</strong></p>
+              <p style="margin: 0" class="inj-text-sm">
+                Yalnız iki atribut: <code>popover</code> və
+                <code>popovertarget</code>. CSS framework-ü avtomatik stil verir.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RTL -->
+      <section class="demo-section" id="rtl">
+        <div class="inj-container">
+          <p class="demo-eyebrow">07</p>
+          <h2>RTL və dil</h2>
+          <p class="demo-section-intro">
+            <code>dir="rtl"</code> — bütün layout logical properties
+            (<code>margin-inline</code>, <code>padding-inline</code>) üzərində
+            qurulduğu üçün avtomatik güzgülənir.
+          </p>
+
+          <div class="demo-element" dir="rtl" lang="ar">
+            <span class="demo-element-label" dir="ltr">dir="rtl"</span>
+            <h3>مرحبا بالعالم</h3>
+            <p>
+              هذا نص تجريبي باللغة العربية. يتم عكس التخطيط تلقائيًا بفضل
+              الخصائص المنطقية.
+            </p>
+            <div class="inj-field">
+              <label for="rtl-name">الاسم</label>
+              <input id="rtl-name" type="text" placeholder="اكتب اسمك" />
+            </div>
+            <div class="demo-row">
+              <button type="button">إرسال</button>
+              <button type="button" data-variant="secondary">إلغاء</button>
+            </div>
+          </div>
+
+          <div class="demo-code" style="margin-block-start: 1.5rem">
+            <button type="button" class="inj-btn" data-variant="secondary" data-size="sm" data-copy>
+              Kopyala
+            </button>
+            <pre><code>&lt;html lang="ar" dir="rtl"&gt; … &lt;/html&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cədvəllər -->
+      <section class="demo-section" id="destek">
+        <div class="inj-container">
+          <p class="demo-eyebrow">08</p>
+          <h2>Atribut dəstəyi</h2>
+
+          <div class="demo-grid-2">
+            <div>
+              <h3>Qlobal atributlar</h3>
+              <div class="demo-table-wrap">
+                <table class="inj-table-compact">
+                  <thead>
+                    <tr>
+                      <th scope="col">Atribut</th>
+                      <th scope="col">Vizual davranış</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>hidden</code></td><td>display: none</td></tr>
+                    <tr><td><code>inert</code></td><td>fokus / klik söndürülür</td></tr>
+                    <tr><td><code>dir</code></td><td>RTL güzgüləmə</td></tr>
+                    <tr><td><code>lang</code></td><td>dil semantikası</td></tr>
+                    <tr><td><code>contenteditable</code></td><td>redaktə çərçivəsi</td></tr>
+                    <tr><td><code>draggable</code></td><td>grab cursor</td></tr>
+                    <tr><td><code>popover</code></td><td>qat + backdrop</td></tr>
+                    <tr><td><code>tabindex</code></td><td>fokus halqası</td></tr>
+                    <tr><td><code>translate</code></td><td>defisləmə (hyphenation) ipucu</td></tr>
+                    <tr><td><code>title</code></td><td>brauzer tooltip-i</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3>ARIA state-ləri</h3>
+              <div class="demo-table-wrap">
+                <table class="inj-table-compact">
+                  <thead>
+                    <tr>
+                      <th scope="col">State</th>
+                      <th scope="col">Vizual davranış</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>aria-invalid</code></td><td>qırmızı kontur</td></tr>
+                    <tr><td><code>aria-busy</code></td><td>progress cursor / spinner</td></tr>
+                    <tr><td><code>aria-disabled</code></td><td>solğun + not-allowed</td></tr>
+                    <tr><td><code>aria-pressed</code></td><td>daxili kontur</td></tr>
+                    <tr><td><code>aria-selected</code></td><td>vurğulanmış mətn</td></tr>
+                    <tr><td><code>aria-current</code></td><td>aktiv link</td></tr>
+                    <tr><td><code>aria-sort</code></td><td>sıralama oxu</td></tr>
+                    <tr><td><code>aria-expanded</code></td><td>JS hook (vizual yox)</td></tr>
+                    <tr><td><code>aria-hidden</code></td><td>yalnız AT üçün</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="demo-footer">
+      <div class="inj-container">
+        <div class="demo-footer-bottom" style="margin-block-start: 0; border-block-start: 0; padding-block-start: 0">
+          <span>© 2026 !NFECS!A · MIT · v1.3.7 Delta build 3117</span>
+          <span><a href="animations.html">Animasiyalar →</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.getElementById('toggle-hidden');
+      const target = document.getElementById('hidden-target');
+      if (toggle && target) {
+        toggle.addEventListener('click', () => {
+          target.hidden = !target.hidden;
+          toggle.setAttribute('aria-expanded', String(!target.hidden));
+        });
+      }
+    </script>
+  </body>
+</html>

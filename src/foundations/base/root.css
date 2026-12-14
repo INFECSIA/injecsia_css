@@ -1,0 +1,49 @@
+/* ==========================================================================
+   INJECSIA · FOUNDATIONS · BASE · ROOT
+   Document root, body surfaces, rules, selection, placeholder & scrollbars.
+   ========================================================================== */
+@layer injecsia.base {
+  html {
+    background-color: var(--inj-color-bg);
+    color: var(--inj-color-fg);
+    font-family: var(--inj-font-sans);
+    font-size: 100%;
+    line-height: var(--inj-lh-base);
+    accent-color: var(--inj-color-primary);
+  }
+
+  body {
+    background-color: var(--inj-color-bg);
+    color: var(--inj-color-fg);
+    font-family: var(--inj-font-sans);
+    font-size: var(--inj-fs-base);
+    line-height: var(--inj-lh-base);
+    padding: var(--inj-body-padding);
+  }
+
+  /* --- Rules & selection -------------------------------------------------- */
+  hr {
+    border: 0;
+    border-block-start: 1px solid var(--inj-color-border);
+    height: 0;
+    margin-block: var(--inj-space-8);
+  }
+
+  ::selection {
+    background-color: var(--inj-color-selection-bg);
+    color: var(--inj-color-selection-fg);
+  }
+
+  ::placeholder {
+    color: var(--inj-color-fg-subtle);
+    opacity: 1;
+  }
+
+  /* --- Scrollbars (progressive) ------------------------------------------ */
+  @supports (scrollbar-width: thin) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--inj-color-border-strong) transparent;
+    }
+  }
+}

@@ -1,0 +1,10 @@
+/* ==========================================================================
+   INJECSIA · THEMES · LIGHT
+   Light is the default surface theme.
+   ========================================================================== */
+@layer injecsia.themes {
+  :root,
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+}

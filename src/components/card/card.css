@@ -1,0 +1,36 @@
+/* ==========================================================================
+   INJECSIA · COMPONENTS · CARD
+   ========================================================================== */
+@layer injecsia.components {
+  .inj-card {
+    border: 1px solid var(--inj-color-border);
+    border-radius: var(--inj-radius-lg);
+    background-color: var(--inj-color-bg);
+    color: var(--inj-color-fg);
+    box-shadow: var(--inj-shadow-sm);
+    overflow: hidden;
+  }
+
+  .inj-card > :where(img, video, picture) {
+    display: block;
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .inj-card-interactive {
+    transition: transform var(--inj-dur-fast) var(--inj-ease-out),
+      box-shadow var(--inj-dur-fast) var(--inj-ease-out);
+  }
+
+  @media (hover: hover) {
+    .inj-card-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--inj-shadow-lg);
+    }
+  }
+
+  .inj-card-interactive:focus-within {
+    outline: var(--inj-focus-ring-width) solid var(--inj-color-focus);
+    outline-offset: var(--inj-focus-ring-offset);
+  }
+}

@@ -1,0 +1,56 @@
+/* ==========================================================================
+   INJECSIA · ELEMENTS · FORMS
+   Form containers, fieldsets, legends, labels, and shared control limits.
+   ========================================================================== */
+@layer injecsia.elements {
+  form {
+    display: grid;
+    gap: var(--inj-space-4);
+    margin-block: 0 var(--inj-space-4);
+  }
+
+  form:last-child {
+    margin-block-end: 0;
+  }
+
+  fieldset {
+    display: grid;
+    gap: var(--inj-space-3);
+    border: 1px solid var(--inj-color-border);
+    border-radius: var(--inj-radius-lg);
+    padding: var(--inj-space-4) var(--inj-space-5) var(--inj-space-5);
+    min-inline-size: 0;
+  }
+
+  fieldset + fieldset {
+    margin-block-start: var(--inj-space-4);
+  }
+
+  legend {
+    padding-inline: var(--inj-space-2);
+    font-weight: var(--inj-fw-semibold);
+    color: var(--inj-color-fg);
+  }
+
+  label {
+    display: inline-block;
+    font-weight: var(--inj-fw-medium);
+    color: var(--inj-color-fg);
+    margin-block-end: var(--inj-space-1_5);
+  }
+
+  label:has(:required)::after,
+  label:has(+ :required)::after,
+  label:has(+ [aria-required="true"])::after {
+    content: " *";
+    color: var(--inj-color-danger);
+    font-weight: var(--inj-fw-bold);
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    max-width: 100%;
+  }
+}

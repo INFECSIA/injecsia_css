@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="az" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Animasiyalar — !NJECS!A</title>
+    <meta name="author" content="!NFECS!A" />
+    <meta
+      name="description"
+      content="!NJECS!A-in 107 hazır animasiyası: entrance, exit, attention, loading, emphasis və scroll-driven. Hər biri bir class."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../dist/injecsia.css" />
+    <link rel="stylesheet" href="assets/demo.css" />
+    <script src="assets/animations.generated.js" defer></script>
+    <script src="assets/demo.js" defer></script>
+  </head>
+  <body>
+    <a class="inj-skip-link" href="#main">Məzmuna keç</a>
+
+    <header class="demo-header">
+      <div class="inj-container demo-header-inner">
+        <a class="demo-brand" href="index.html">
+          <span class="demo-logo" aria-hidden="true">!</span>
+          <span>NJECS!A</span>
+        </a>
+        <nav aria-label="Əsas naviqasiya">
+          <div class="inj-nav">
+            <ul>
+              <li><a href="index.html">Sənəd</a></li>
+              <li><a href="elements.html">Elementlər</a></li>
+              <li><a href="attributes.html">Atributlar</a></li>
+              <li><a href="animations.html">Animasiyalar</a></li>
+              <li><a href="utilities.html">Utility</a></li>
+              <li><a href="themes.html">Temalar</a></li>
+            </ul>
+          </div>
+        </nav>
+        <div class="demo-theme">
+          <label for="theme-select">Tema</label>
+          <select id="theme-select" data-theme-select>
+            <option value="auto">Avtomatik</option>
+            <option value="light">İşıqlı</option>
+            <option value="dark">Qaranlıq</option>
+            <option value="hc">Yüksək kontrast</option>
+            <option value="sepia">Sepiya</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="demo-hero" style="padding-block: clamp(2.5rem, 6vw, 4rem)">
+        <div class="inj-container">
+          <span class="inj-badge" data-variant="primary">107 keyframe</span>
+          <h1 style="font-size: clamp(2.25rem, 5vw, 3.5rem)">Animasiya bankı</h1>
+          <p class="demo-lead">
+            Hər animasiya bir class-dır. Müddət, gecikmə və easing ayrı
+            utility-lərlə idarə olunur — keyframe-lərə toxunmadan.
+          </p>
+
+          <div class="demo-code" style="max-width: 46rem">
+            <button type="button" class="inj-btn" data-variant="secondary" data-size="sm" data-copy>
+              Kopyala
+            </button>
+            <pre><code>&lt;div class="inj-anim-fade-in-up inj-dur-slow inj-delay-100"&gt;...&lt;/div&gt;</code></pre>
+          </div>
+
+          <p class="demo-kbd-hint">
+            <kbd>Tab</kbd> ilə kartlara keçin, <kbd>Enter</kbd> ilə təkrar oynadın.
+          </p>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <div class="inj-container">
+          <h2 class="inj-sr-only">Animasiya qalereyası</h2>
+          <noscript>
+            <p class="demo-note">
+              Qalereya üçün JavaScript lazımdır. Bütün class adları hər halda
+              işləyir: məsələn <code>inj-anim-fade-in-up</code>.
+            </p>
+          </noscript>
+          <div class="demo-anim-toolbar">
+            <div class="demo-anim-search">
+              <label class="inj-sr-only" for="anim-search">Animasiya axtar</label>
+              <input
+                id="anim-search"
+                data-anim-search
+                type="search"
+                placeholder="Ad ilə axtar: fade, slide, spin…"
+                autocomplete="off"
+              />
+            </div>
+            <span class="demo-anim-count" data-anim-count aria-live="polite"></span>
+          </div>
+          <p class="inj-text-sm inj-text-muted" style="margin-block-start: var(--inj-space-2)">
+            104 class animasiyası + 3 scroll-driven animasiya = 107 keyframe.
+          </p>
+
+          <div class="demo-anim-grid" data-anim-gallery></div>
+
+          <div class="demo-note" style="margin-block-start: 2rem">
+            <strong>Scroll-driven:</strong> üç əlavə animasiya
+            (<code>inj-scroll-fade</code>, <code>inj-scroll-parallax</code>,
+            <code>inj-scroll-progress</code>) <code>animation-timeline</code> ilə
+            işləyir və dəstəklənməyən brauzerlərdə sakitcə söndürülür. Onlar
+            qalereyada göstərilmir.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="demo-footer">
+      <div class="inj-container">
+        <div class="demo-footer-bottom" style="margin-block-start: 0; border-block-start: 0; padding-block-start: 0">
+          <span>© 2026 !NFECS!A · MIT · v1.3.7 Delta build 3117</span>
+          <span><a href="index.html">← Sənədə qayıt</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

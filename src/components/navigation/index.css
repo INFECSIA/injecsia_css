@@ -1,0 +1,40 @@
+/* ==========================================================================
+   INJECSIA · COMPONENTS · NAVIGATION
+   ========================================================================== */
+@layer injecsia.components {
+  :where(.inj-nav) ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--inj-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :where(.inj-nav) a,
+  :where(.inj-nav) button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--inj-space-2);
+    min-height: var(--inj-target-size);
+    padding: var(--inj-space-1) var(--inj-space-3);
+    border-radius: var(--inj-radius-md);
+    background-color: transparent;
+    color: var(--inj-color-fg-muted);
+    font-weight: var(--inj-fw-medium);
+    box-shadow: none;
+    text-decoration: none;
+  }
+
+  :where(.inj-nav) a:hover,
+  :where(.inj-nav) button:hover {
+    background-color: var(--inj-color-bg-subtle);
+    color: var(--inj-color-fg);
+  }
+
+  .inj-nav [aria-current="page"] {
+    background-color: var(--inj-color-primary-soft);
+    color: var(--inj-color-primary);
+  }
+}

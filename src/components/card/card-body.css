@@ -1,0 +1,24 @@
+/* ==========================================================================
+   INJECSIA · COMPONENTS · CARD BODY
+   ========================================================================== */
+@layer injecsia.components {
+  .inj-card-body {
+    padding: var(--inj-space-5);
+  }
+
+  .inj-card-title {
+    margin: 0;
+    font-size: var(--inj-fs-lg);
+    font-weight: var(--inj-fw-semibold);
+    line-height: var(--inj-lh-snug);
+  }
+
+  .inj-card-text {
+    margin: 0;
+    color: var(--inj-color-fg-muted);
+  }
+
+  .inj-card-text + .inj-card-text {
+    margin-block-start: var(--inj-space-2);
+  }
+}
