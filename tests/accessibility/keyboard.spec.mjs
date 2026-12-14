@@ -100,6 +100,9 @@ test('real Chromium keyboard navigation: skip link, ARIA tabs (LTR & RTL), and d
     await browser.page.pressKey('Escape');
     const isClosed = await browser.page.evaluate(() => !document.getElementById('demo-dialog').open);
     assert.equal(isClosed, true, 'Escape key must close modal dialog');
+    assert.deepEqual(browser.page.pageErrors, []);
+    assert.deepEqual(browser.page.failedRequests, []);
+    assert.deepEqual(browser.page.cspViolations, []);
   } finally {
     await browser.close();
   }

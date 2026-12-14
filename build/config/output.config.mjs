@@ -3,7 +3,7 @@ export const OUTPUTS = {
   core: 'injecsia.core.css',
   tokens: 'injecsia.tokens.css',
   reset: 'injecsia.reset.css',
-  animations: 'injecsia.animations.css',
   utilities: 'injecsia.utilities.css',
+  animations: 'injecsia.animations.css',
   components: 'injecsia.components.css',
 };

@@ -1,13 +1,8 @@
 /**
  * INJECSIA CSS Quality Engine — zero dependencies.
- *
- * Parses assembled CSS into structural rules, declarations, at-rule contexts,
- * custom-property dependency graphs, selector specificity tuples, progressive
- * browser feature checks, and SHA-256 integrity digests.
  */
 import { createHash } from 'node:crypto';
 
-/** Strip CSS comments while preserving line count offsets for diagnostics. */
 export function stripComments(css) {
   let out = '';
   let quote = null;
@@ -41,7 +36,6 @@ export function stripComments(css) {
   return out;
 }
 
-/** Validate bracket/paren/brace/string balance and basic function calls. */
 export function validateStructure(css, label = 'css') {
   const clean = stripComments(css);
   let quote = null;
@@ -75,14 +69,12 @@ export function validateStructure(css, label = 'css') {
     throw new Error(`${label}:${line}: unclosed '${unclosed.ch}'`);
   }
 
-  // Validate empty var() or unbalanced empty functional calls
   if (/\bvar\(\s*\)/.test(clean)) {
     throw new Error(`${label}: empty var() function detected`);
   }
   return clean;
 }
 
-/** Split a CSS string on top-level delimiter outside strings and brackets. */
 function splitTopLevel(input, delimiter = ',') {
   const parts = [];
   let start = 0;
@@ -116,7 +108,6 @@ function splitTopLevel(input, delimiter = ',') {
   return parts;
 }
 
-/** Parse declarations inside a CSS declaration block body. */
 function parseDeclarations(body) {
   const declarations = [];
   const rawItems = splitTopLevel(body, ';');
@@ -133,7 +124,6 @@ function parseDeclarations(body) {
 
 const AT_RULE_WITH_BLOCK_RE = /^@(layer|media|supports|container|keyframes|-webkit-keyframes|document|scope|starting-style)\b/i;
 
-/** Parse CSS text into flat rule records annotated with active layer/media/supports/container context. */
 export function parseCssRules(css) {
   const clean = stripComments(css);
   const rules = [];
@@ -148,7 +138,6 @@ export function parseCssRules(css) {
       while (i < len && /\s/.test(text[i])) i += 1;
       if (i >= len) break;
 
-      // Scan header until top-level '{' or ';'
       let quote = null;
       let paren = 0;
       let bracket = 0;
@@ -200,7 +189,6 @@ export function parseCssRules(css) {
 
       if (kind === 'eof') break;
 
-      // Match closing brace
       let depth = 1;
       let cursor = headerEnd + 1;
       quote = null;
@@ -242,7 +230,6 @@ export function parseCssRules(css) {
         }
         walkBlock(body, nextContext);
       } else if (header.startsWith('@')) {
-        // Other at-rules like @font-face or @property
         rules.push({
           selector: header,
           selectors: [header],
@@ -271,7 +258,6 @@ export function parseCssRules(css) {
   return { rules, keyframes, layersDeclared };
 }
 
-/** Compute specificity tuple [id, classAttrPseudo, type] for a single complex selector. */
 export function computeSpecificity(selector) {
   let id = 0;
   let cls = 0;
@@ -347,7 +333,7 @@ export function computeSpecificity(selector) {
         }
         const inner = s.slice(innerStart, i - 1);
         if (fnName === 'where') {
-          // :where() always contributes 0 specificity
+          // 0 specificity
         } else if (fnName === 'is' || fnName === 'not' || fnName === 'has') {
           let maxTuple = [0, 0, 0];
           for (const part of splitTopLevel(inner, ',')) {
@@ -396,10 +382,9 @@ function extractVarRefs(value) {
   return refs;
 }
 
-/** Detect cycles in custom property dependency graph. */
 function findTokenCycles(edges) {
   const cycles = [];
-  const state = new Map(); // 0=visiting, 1=done
+  const state = new Map();
 
   function dfs(node, stack) {
     state.set(node, 0);
@@ -421,18 +406,17 @@ function findTokenCycles(edges) {
   return cycles;
 }
 
-/** Analyze assembled CSS and emit comprehensive quality metrics. */
 export function analyzeCss(css, { label = 'injecsia.css' } = {}) {
   validateStructure(css, label);
   const { rules, keyframes, layersDeclared } = parseCssRules(css);
 
   const duplicateDeclarations = [];
-  const seenScopeDeclarations = new Map(); // scopeSelKey -> Map(prop -> layer)
+  const seenScopeDeclarations = new Map();
   const collidingRules = [];
   const modularSplitSelectors = new Set();
   const declaredTokens = new Set();
   const tokenEdges = new Map();
-  const referencedTokens = new Map(); // name -> { count, withoutFallback }
+  const referencedTokens = new Map();
   const specificityByLayer = {};
 
   for (const rule of rules) {
@@ -479,7 +463,6 @@ export function analyzeCss(css, { label = 'injecsia.css' } = {}) {
       }
     }
 
-    // Check duplicate declarations in the same rule block (allowing consecutive fallback patterns)
     const propIndices = new Map();
     for (let idx = 0; idx < rule.declarations.length; idx++) {
       const { prop, value } = rule.declarations[idx];

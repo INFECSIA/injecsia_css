@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>!NJECS!A — Dark Mode & Themes</title>
     <link rel="stylesheet" href="../../dist/injecsia.css" />
+    <script src="theme.js" defer></script>
   </head>
   <body>
     <a class="inj-skip-link" href="#main">Məzmuna keç</a>
@@ -12,10 +13,10 @@
       <h1>Tema Dəyişdirmə</h1>
       <p>Yalnız <code>data-theme</code> atributunu dəyişməklə bütün tokenlər yenilənir:</p>
       <div class="inj-cluster">
-        <button type="button" onclick="document.documentElement.setAttribute('data-theme', 'light')">Light</button>
-        <button type="button" onclick="document.documentElement.setAttribute('data-theme', 'dark')">Dark</button>
-        <button type="button" onclick="document.documentElement.setAttribute('data-theme', 'hc')">High Contrast</button>
-        <button type="button" onclick="document.documentElement.setAttribute('data-theme', 'sepia')">Sepia</button>
+        <button type="button" data-theme-set="light">Light</button>
+        <button type="button" data-theme-set="dark">Dark</button>
+        <button type="button" data-theme-set="hc">High Contrast</button>
+        <button type="button" data-theme-set="sepia">Sepia</button>
       </div>
       <article class="inj-card">
         <div class="inj-card-body">

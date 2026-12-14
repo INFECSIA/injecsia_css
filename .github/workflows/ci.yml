@@ -11,12 +11,15 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [20, 22]
+        node-version: [22]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
+          cache: "npm"
+      - name: Install devDependencies (axe-core)
+        run: npm ci
       - name: Clean build, validate, audit, unit, integration, and security tests
         run: npm run check
       - name: Verify package exports and npm pack dry-run

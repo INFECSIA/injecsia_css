@@ -55,9 +55,17 @@ test('theme tokens and user override CSS cascade compatibility hold in Chromium'
     const autoDarkBg = await browser.page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     assert.equal(autoDarkBg, snapshots.dark.bg, 'auto theme must follow prefers-color-scheme: dark');
 
-    // Verify custom override cascade wins cleanly over @layer injecsia.*
-    await browser.page.goto('/tests/fixtures/html/sample.html').catch(() => {});
-    // Also verify runtime unlayered override style beats @layer injecsia.tokens
+    // Verify /examples/dark-mode/index.html interactive theme buttons work cleanly under strict CSP
+    await browser.page.goto('/examples/dark-mode/index.html');
+    for (const targetTheme of ['light', 'hc', 'sepia', 'dark']) {
+      await browser.page.evaluate((t) => {
+        document.querySelector(`[data-theme-set="${t}"]`)?.click();
+      }, targetTheme);
+      const attr = await browser.page.evaluate(() => document.documentElement.getAttribute('data-theme'));
+      assert.equal(attr, targetTheme);
+    }
+
+    // Verify runtime unlayered override style beats @layer injecsia.tokens
     await browser.page.goto('/docs/index.html');
     const overriddenPrimary = await browser.page.evaluate((overrideCss) => {
       const style = document.createElement('style');
@@ -72,6 +80,9 @@ test('theme tokens and user override CSS cascade compatibility hold in Chromium'
       return computed;
     }, override);
     assert.ok(overriddenPrimary, 'Unlayered override CSS must apply over @layer injecsia.tokens');
+    assert.deepEqual(browser.page.pageErrors, []);
+    assert.deepEqual(browser.page.failedRequests, []);
+    assert.deepEqual(browser.page.cspViolations, []);
   } finally {
     await browser.close();
   }

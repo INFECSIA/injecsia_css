@@ -67,6 +67,9 @@ test('real Chromium responsive viewports have zero horizontal overflow and RTL d
     });
     assert.equal(rtlMetrics.dir, 'rtl');
     assert.equal(rtlMetrics.navDir, 'rtl');
+    assert.deepEqual(browser.page.pageErrors, []);
+    assert.deepEqual(browser.page.failedRequests, []);
+    assert.deepEqual(browser.page.cspViolations, []);
   } finally {
     await browser.close();
   }

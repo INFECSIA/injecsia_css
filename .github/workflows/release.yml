@@ -13,6 +13,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: "npm"
+      - name: Install devDependencies (axe-core)
+        run: npm ci
       - name: Run full release verification
         run: node scripts/release.mjs
       - name: Verify npm pack tarball contents

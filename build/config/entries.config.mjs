@@ -1,11 +1,3 @@
-export const ANIMATION_KEYFRAME_FILES = [
-  'animations/keyframes/entrance.css',
-  'animations/keyframes/exit.css',
-  'animations/keyframes/attention.css',
-  'animations/keyframes/loading.css',
-  'animations/keyframes/emphasis.css',
-];
-
 export const PARTS = [
   {
     key: 'reset',
@@ -104,9 +96,18 @@ export const PARTS = [
     ],
   },
   {
-    key: 'animations',
+    key: 'anim-keyframes',
     files: [
-      ...ANIMATION_KEYFRAME_FILES,
+      'animations/keyframes/entrance.css',
+      'animations/keyframes/exit.css',
+      'animations/keyframes/attention.css',
+      'animations/keyframes/loading.css',
+      'animations/keyframes/emphasis.css',
+    ],
+  },
+  {
+    key: 'anim-extras',
+    files: [
       'animations/transitions/transitions.css',
       'animations/effects/controls.css',
       'animations/effects/helpers.css',
@@ -114,9 +115,12 @@ export const PARTS = [
     ],
   },
   {
+    key: 'a11y-sr',
+    files: ['accessibility/screen-reader.css'],
+  },
+  {
     key: 'utilities',
     files: [
-      'accessibility/screen-reader.css',
       'utilities/typography/index.css',
       'utilities/colors/index.css',
       'utilities/backgrounds/index.css',
@@ -138,18 +142,28 @@ export const PARTS = [
       'themes/auto.css',
       'themes/high-contrast.css',
       'themes/sepia.css',
-      'accessibility/forced-colors.css',
     ],
+  },
+  {
+    key: 'forced-colors',
+    files: ['accessibility/forced-colors.css'],
+  },
+  {
+    key: 'print',
+    files: ['print/index.css'],
   },
   {
     key: 'responsive',
     files: [
-      'print/index.css',
-      'responsive/orientation.css',
+      'responsive/breakpoints.css',
       'responsive/container-queries.css',
+      'responsive/orientation.css',
     ],
   },
 ];
+
+export const ANIMATION_KEYFRAME_FILES =
+  PARTS.find((p) => p.key === 'anim-keyframes')?.files || [];
 
 export const SUBSETS = {
   full: [
@@ -161,17 +175,30 @@ export const SUBSETS = {
     'states',
     'layout',
     'components',
-    'animations',
+    'anim-keyframes',
     'anim-utils',
-    'utilities',
+    'anim-extras',
+    'a11y-sr',
     'utilities-generated',
+    'utilities',
     'themes',
+    'forced-colors',
+    'print',
     'responsive',
   ],
-  core: ['reset', 'tokens', 'base', 'elements', 'attributes', 'states', 'themes'],
+  core: [
+    'reset',
+    'tokens',
+    'base',
+    'elements',
+    'attributes',
+    'states',
+    'themes',
+    'forced-colors',
+  ],
   tokens: ['tokens'],
   reset: ['reset'],
-  animations: ['tokens', 'animations', 'anim-utils'],
-  utilities: ['tokens', 'utilities', 'utilities-generated', 'responsive'],
+  utilities: ['tokens', 'a11y-sr', 'utilities-generated', 'utilities', 'print', 'responsive'],
+  animations: ['tokens', 'anim-keyframes', 'anim-utils', 'anim-extras'],
   components: ['tokens', 'components'],
 };

@@ -284,6 +284,45 @@
     }
   }
 
+  /* --- Attributes & Element page helpers --------------------------------- */
+  function initHiddenToggle() {
+    const toggle = document.getElementById('toggle-hidden');
+    const target = document.getElementById('hidden-target');
+    if (toggle && target) {
+      toggle.addEventListener('click', () => {
+        target.hidden = !target.hidden;
+        toggle.setAttribute('aria-expanded', String(!target.hidden));
+      });
+    }
+  }
+
+  function initElementDemos() {
+    const template = document.getElementById('demo-card-template');
+    if (template && !customElements.get('demo-card')) {
+      class DemoCard extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' }).append(template.content.cloneNode(true));
+        }
+      }
+      customElements.define('demo-card', DemoCard);
+    }
+
+    const canvas = document.getElementById('demo-canvas');
+    if (canvas) {
+      const context = canvas.getContext('2d');
+      const gradient = context.createLinearGradient(0, 0, 400, 160);
+      gradient.addColorStop(0, '#4f46e5');
+      gradient.addColorStop(1, '#10b981');
+      context.fillStyle = gradient;
+      context.fillRect(0, 0, 400, 160);
+      context.fillStyle = '#ffffff';
+      context.font = '600 22px system-ui, sans-serif';
+      context.textAlign = 'center';
+      context.fillText('canvas', 200, 90);
+    }
+  }
+
   function init() {
     initTheme();
     initTabs();
@@ -291,6 +330,8 @@
     initGallery();
     initCopy();
     initStateDemos();
+    initHiddenToggle();
+    initElementDemos();
     initNav();
   }
 

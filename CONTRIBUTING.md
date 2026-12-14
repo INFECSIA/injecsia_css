@@ -5,7 +5,7 @@ asılılıqsızdır — başlamaq üçün `npm install` lazım deyil.
 
 ## Tələblər
 
-- Node.js ≥ 18 (tövsiyə: 22)
+- Node.js ≥ 22 (LTS)
 - Müasir brauzer (Chrome/Edge, Firefox, Safari)
 
 ## Quraşdırma

@@ -85,6 +85,9 @@
     "url": "https://github.com/INFECSIA/injecsia_css/issues"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1"
   }
 }

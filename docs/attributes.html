@@ -446,16 +446,5 @@
         </div>
       </div>
     </footer>
-
-    <script>
-      const toggle = document.getElementById('toggle-hidden');
-      const target = document.getElementById('hidden-target');
-      if (toggle && target) {
-        toggle.addEventListener('click', () => {
-          target.hidden = !target.hidden;
-          toggle.setAttribute('aria-expanded', String(!target.hidden));
-        });
-      }
-    </script>
   </body>
 </html>

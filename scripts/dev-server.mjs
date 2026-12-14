@@ -4,7 +4,8 @@
  * Usage: node scripts/dev-server.mjs [--port 3000] [--host 127.0.0.1]
  */
 import { createServer } from 'node:http';
-import { access, readdir, readFile, realpath, stat } from 'node:fs/promises';
+import { constants as fsConstants } from 'node:fs';
+import { access, open, readdir, realpath, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runBuild } from '../build/index.mjs';
@@ -31,12 +32,13 @@ const MIME = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
-const SECURITY_HEADERS = {
+// Strict CSP: zero 'unsafe-inline' in script-src; restricts object/base/frame-ancestors
+export const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'SAMEORIGIN',
   'Referrer-Policy': 'no-referrer',
   'Content-Security-Policy':
-    "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:",
+    "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:",
   'Cache-Control': 'no-store',
 };
 
@@ -50,7 +52,7 @@ export function resolveBindHost(argv = process.argv.slice(2), env = process.env)
 
 export function resolveBindPort(argv = process.argv.slice(2), env = process.env) {
   const portFlag = argv.indexOf('--port');
-  if (portFlag !== -1 && argv[portFlag + 1]) return Number(argv[portFlag + 1]);
+  if (portFlag !== -1 && argv[portFlag + 1]) return Number(portFlag + 1);
   return Number(env.PORT) || 3000;
 }
 
@@ -70,13 +72,13 @@ function isAllowedPublicPath(relPath) {
 }
 
 /**
- * Safely resolves an incoming HTTP URL pathname against `rootDir`, enforcing:
- * - valid URI decoding and null-byte rejection (400)
+ * Safely resolves and reads an incoming HTTP URL pathname against `rootDir`, enforcing:
+ * - valid URI decoding, null-byte & backslash rejection (400)
  * - canonical `path.relative` root containment (403)
  * - public allowlist & dotfile blocking (403)
- * - symlink escape prevention via `realpath` (403)
+ * - symlink escape prevention via `realpath` + O_NOFOLLOW file descriptor read (403)
  */
-export async function resolveSafePath(rawPathname, rootDir = ROOT) {
+export async function resolveAndReadSafeFile(rawPathname, rootDir = ROOT, { readBody = true } = {}) {
   if (rawPathname.includes('\0')) {
     return { status: 400, error: 'Bad Request' };
   }
@@ -88,6 +90,7 @@ export async function resolveSafePath(rawPathname, rootDir = ROOT) {
     return { status: 400, error: 'Bad Request' };
   }
 
+  // Reject null bytes, backslashes, or double-encoded traversal markers
   if (pathname.includes('\0') || pathname.includes('\\')) {
     return { status: 400, error: 'Bad Request' };
   }
@@ -123,49 +126,76 @@ export async function resolveSafePath(rawPathname, rootDir = ROOT) {
     return { status: 403, error: 'Forbidden' };
   }
 
-  let info;
+  // Eliminate TOCTOU window by opening resolved target with O_NOFOLLOW and reading from the same fd
+  const flags = fsConstants.O_RDONLY | (fsConstants.O_NOFOLLOW || 0);
+  let handle;
   try {
-    info = await stat(realCandidate);
-  } catch {
+    handle = await open(realCandidate, flags);
+  } catch (err) {
+    if (err.code === 'ELOOP') return { status: 403, error: 'Forbidden' };
     return { status: 404, error: 'Not found' };
   }
 
-  if (!info.isFile()) {
-    return { status: 404, error: 'Not found' };
+  try {
+    const info = await handle.stat();
+    if (!info.isFile()) {
+      return { status: 404, error: 'Not found' };
+    }
+    const contentType = MIME[path.extname(realCandidate)] ?? 'application/octet-stream';
+    const body = readBody ? await handle.readFile() : Buffer.alloc(0);
+    return {
+      status: 200,
+      file: realCandidate,
+      contentType,
+      size: info.size,
+      body,
+    };
+  } finally {
+    await handle.close();
   }
-
-  return { status: 200, file: realCandidate };
 }
 
-async function latestMtimeMs(dir) {
-  let latest = 0;
-  const entries = await readdir(dir, { withFileTypes: true });
+async function latestMtimeMs(targetPath) {
+  let info;
+  try {
+    info = await stat(targetPath);
+  } catch {
+    return 0;
+  }
+  if (!info.isDirectory()) return info.mtimeMs;
+
+  let latest = info.mtimeMs;
+  const entries = await readdir(targetPath, { withFileTypes: true });
   for (const entry of entries) {
-    const full = path.join(dir, entry.name);
+    const full = path.join(targetPath, entry.name);
     if (entry.isDirectory()) {
       latest = Math.max(latest, await latestMtimeMs(full));
     } else {
-      const info = await stat(full);
-      latest = Math.max(latest, info.mtimeMs);
+      const fInfo = await stat(full);
+      latest = Math.max(latest, fInfo.mtimeMs);
     }
   }
   return latest;
 }
 
 /**
- * Ensures dist/ and generated doc assets exist and are up to date before serving.
+ * Ensures dist/ and generated doc assets exist and are fresher than ALL build inputs:
+ * src/, generators/, build/, and package.json (metadata & exports).
  */
-export async function ensureBuild(rootDir = ROOT) {
-  const required = [
+export async function ensureBuild(rootDir = ROOT, { runBuildFn = runBuild } = {}) {
+  const requiredOutputs = [
     path.join(rootDir, 'dist', 'injecsia.css'),
+    path.join(rootDir, 'dist', 'injecsia.min.css'),
+    path.join(rootDir, 'dist', 'injecsia.core.css'),
     path.join(rootDir, 'dist', 'stats.json'),
+    path.join(rootDir, 'dist', 'quality-report.json'),
     path.join(rootDir, 'docs', 'assets', 'animations.generated.js'),
   ];
 
   let needsBuild = false;
   let distMtime = Infinity;
 
-  for (const file of required) {
+  for (const file of requiredOutputs) {
     try {
       await access(file);
       const info = await stat(file);
@@ -177,15 +207,21 @@ export async function ensureBuild(rootDir = ROOT) {
   }
 
   if (!needsBuild) {
-    const srcMtime = await latestMtimeMs(path.join(rootDir, 'src'));
-    const genMtime = await latestMtimeMs(path.join(rootDir, 'generators'));
-    if (Math.max(srcMtime, genMtime) > distMtime) {
+    const inputPaths = [
+      path.join(rootDir, 'src'),
+      path.join(rootDir, 'generators'),
+      path.join(rootDir, 'build'),
+      path.join(rootDir, 'package.json'),
+    ];
+    const mtimes = await Promise.all(inputPaths.map((p) => latestMtimeMs(p)));
+    const latestInput = Math.max(...mtimes);
+    if (latestInput > distMtime) {
       needsBuild = true;
     }
   }
 
   if (needsBuild) {
-    await runBuild();
+    await runBuildFn();
   }
   return needsBuild;
 }
@@ -215,7 +251,9 @@ export function createDevServer(rootDir = ROOT) {
       return;
     }
 
-    const resolved = await resolveSafePath(url.pathname, rootDir);
+    const resolved = await resolveAndReadSafeFile(url.pathname, rootDir, {
+      readBody: method !== 'HEAD',
+    });
 
     if (resolved.redirect) {
       response.writeHead(resolved.status, {
@@ -235,16 +273,15 @@ export function createDevServer(rootDir = ROOT) {
       return;
     }
 
-    const body = await readFile(resolved.file);
     response.writeHead(200, {
       ...SECURITY_HEADERS,
-      'Content-Type': MIME[path.extname(resolved.file)] ?? 'application/octet-stream',
-      'Content-Length': body.length,
+      'Content-Type': resolved.contentType,
+      'Content-Length': resolved.size,
     });
     if (method === 'HEAD') {
       response.end();
     } else {
-      response.end(body);
+      response.end(resolved.body);
     }
   });
 }

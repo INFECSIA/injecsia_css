@@ -738,32 +738,5 @@ console.log(theme ?? 'auto');</code></pre>
         Native popover. Yalnız atributlarla işləyir.
       </p>
     </div>
-
-    <script>
-      // Custom element for the slot demo.
-      class DemoCard extends HTMLElement {
-        constructor() {
-          super();
-          const template = document.getElementById('demo-card-template');
-          this.attachShadow({ mode: 'open' }).append(template.content.cloneNode(true));
-        }
-      }
-      customElements.define('demo-card', DemoCard);
-
-      // Canvas demo.
-      const canvas = document.getElementById('demo-canvas');
-      if (canvas) {
-        const context = canvas.getContext('2d');
-        const gradient = context.createLinearGradient(0, 0, 400, 160);
-        gradient.addColorStop(0, '#4f46e5');
-        gradient.addColorStop(1, '#10b981');
-        context.fillStyle = gradient;
-        context.fillRect(0, 0, 400, 160);
-        context.fillStyle = '#ffffff';
-        context.font = '600 22px system-ui, sans-serif';
-        context.textAlign = 'center';
-        context.fillText('canvas', 200, 90);
-      }
-    </script>
   </body>
 </html>

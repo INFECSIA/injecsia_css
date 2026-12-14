@@ -1,9 +1,6 @@
 #!/usr/bin/env node
 /**
  * INJECSIA build — zero dependencies.
- *
- * Orchestrates utility generation, CSS bundle concatenation/minification,
- * statistics generation, and generated documentation assets.
  */
 import { META } from './config/build.config.mjs';
 import { runGenerators } from './tasks/generate.mjs';

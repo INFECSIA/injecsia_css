@@ -1,57 +1,128 @@
+function isWhitespaceCode(code) {
+  return (
+    code === 32 ||
+    code === 9 ||
+    code === 10 ||
+    code === 13 ||
+    code === 12 ||
+    code === 11 ||
+    (code >= 128 && /\s/.test(String.fromCharCode(code)))
+  );
+}
+
+function isNoSpaceBefore(code) {
+  return (
+    code === -1 ||
+    code === 123 || // {
+    code === 125 || // }
+    code === 59 || // ;
+    code === 44 || // ,
+    code === 58 || // :
+    code === 62 || // >
+    code === 126 // ~
+  );
+}
+
+function isNoSpaceAfter(code) {
+  return (
+    code === -1 ||
+    code === 123 || // {
+    code === 125 || // }
+    code === 59 || // ;
+    code === 44 || // ,
+    code === 62 || // >
+    code === 126 // ~
+  );
+}
+
 /**
  * Conservative CSS minifier. Keeps string contents untouched, keeps the
  * whitespace that descendant selectors and calc()/media queries require, and
  * strips comments and the final semicolon of every block.
  */
 export function minifyCss(css) {
-  let out = '';
-  let quote = null;
+  const len = css.length;
+  const parts = [];
+  let chunkStart = 0;
+  let lastCode = -1;
 
-  for (let i = 0; i < css.length; i++) {
-    const ch = css[i];
+  for (let i = 0; i < len; i++) {
+    const code = css.charCodeAt(i);
 
-    if (quote) {
-      out += ch;
-      if (ch === '\\') {
-        out += css[++i] ?? '';
-      } else if (ch === quote) {
-        quote = null;
+    if (code === 34 || code === 39) {
+      // Flush preceding normal slice, then copy entire string literal in one slice
+      if (i > chunkStart) {
+        parts.push(css.slice(chunkStart, i));
       }
+      const strStart = i;
+      i += 1;
+      while (i < len) {
+        const sc = css.charCodeAt(i);
+        if (sc === 92) {
+          i += 2;
+          continue;
+        }
+        if (sc === code) {
+          break;
+        }
+        i += 1;
+      }
+      const sliceEnd = Math.min(i + 1, len);
+      const strSlice = css.slice(strStart, sliceEnd);
+      parts.push(strSlice);
+      lastCode = strSlice.charCodeAt(strSlice.length - 1);
+      chunkStart = sliceEnd;
       continue;
     }
 
-    if (ch === '"' || ch === "'") {
-      quote = ch;
-      out += ch;
-      continue;
-    }
-
-    if (ch === '/' && css[i + 1] === '*') {
+    if (code === 47 && css.charCodeAt(i + 1) === 42) {
+      if (i > chunkStart) {
+        parts.push(css.slice(chunkStart, i));
+        lastCode = css.charCodeAt(i - 1);
+      }
       const end = css.indexOf('*/', i + 2);
-      i = end === -1 ? css.length : end + 1;
+      if (end === -1) {
+        chunkStart = len;
+        break;
+      }
+      i = end + 1;
+      chunkStart = i + 1;
       continue;
     }
 
-    if (/\s/.test(ch)) {
-      let j = i;
-      while (j < css.length && /\s/.test(css[j])) j += 1;
-      const prev = out[out.length - 1];
-      const next = css[j];
-      const noSpaceBefore = prev === undefined || '{};,:>~'.includes(prev);
-      const noSpaceAfter = next === undefined || '{};,>~'.includes(next);
-      if (!noSpaceBefore && !noSpaceAfter) out += ' ';
-      i = j - 1;
-      continue;
-    }
-
-    if (ch === ';') {
+    if (isWhitespaceCode(code)) {
+      if (i > chunkStart) {
+        parts.push(css.slice(chunkStart, i));
+        lastCode = css.charCodeAt(i - 1);
+      }
       let j = i + 1;
-      while (j < css.length && /\s/.test(css[j])) j += 1;
-      if (css[j] === '}') continue;
+      while (j < len && isWhitespaceCode(css.charCodeAt(j))) j += 1;
+      const nextCode = j < len ? css.charCodeAt(j) : -1;
+      if (!isNoSpaceBefore(lastCode) && !isNoSpaceAfter(nextCode)) {
+        parts.push(' ');
+        lastCode = 32;
+      }
+      i = j - 1;
+      chunkStart = j;
+      continue;
     }
 
-    out += ch;
+    if (code === 59) {
+      let j = i + 1;
+      while (j < len && isWhitespaceCode(css.charCodeAt(j))) j += 1;
+      if (css.charCodeAt(j) === 125) {
+        if (i > chunkStart) {
+          parts.push(css.slice(chunkStart, i));
+          lastCode = css.charCodeAt(i - 1);
+        }
+        chunkStart = i + 1;
+      }
+    }
   }
 
-  return out.trim();
+  if (chunkStart < len) {
+    parts.push(css.slice(chunkStart, len));
+  }
+
+  return parts.join('').trim();
 }

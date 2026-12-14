@@ -7,21 +7,27 @@ import { PARTS } from '../config/entries.config.mjs';
 const readSource = (rel) => readFile(path.join(SRC, rel), 'utf8');
 
 export async function assembleBundle(keys, generated = {}) {
-  const chunks = [];
+  const keySet = new Set(keys);
+  const selectedParts = PARTS.filter((part) => keySet.has(part.key));
 
-  for (const part of PARTS) {
-    if (!keys.includes(part.key)) continue;
-    for (const file of part.files) {
-      const content = (await readSource(file)).trim();
+  // Read all matched source modules concurrently while preserving exact PARTS order
+  const fileReads = await Promise.all(
+    selectedParts.map((part) => Promise.all(part.files.map((file) => readSource(file))))
+  );
+
+  const chunks = [];
+  for (const contents of fileReads) {
+    for (const raw of contents) {
+      const content = raw.trim();
       if (content) chunks.push(content);
     }
   }
 
-  if (keys.includes('anim-utils') && generated.animationUtilities) {
+  if (keySet.has('anim-utils') && generated.animationUtilities) {
     chunks.push(generated.animationUtilities);
   }
 
-  if (keys.includes('utilities-generated') && generated.utilities) {
+  if (keySet.has('utilities-generated') && generated.utilities) {
     chunks.push(generated.utilities);
   }
 

@@ -1,7 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DOCS_PAGES, read } from '../config/test.config.mjs';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { DOCS_PAGES, ROOT, read } from '../config/test.config.mjs';
 import { launchBrowserSession } from '../helpers/chromium-cdp.mjs';
+
+const EXAMPLE_PAGES = [
+  '/examples/basic-html/index.html',
+  '/examples/components/index.html',
+  '/examples/dark-mode/index.html',
+  '/examples/dashboard/index.html',
+  '/examples/forms/index.html',
+  '/examples/landing-page/index.html',
+  '/examples/responsive-layout/index.html',
+];
 
 test('motion safety and reduced-transparency accessibility CSS tokens hold', async () => {
   const css = await read('dist/injecsia.css');
@@ -11,103 +23,42 @@ test('motion safety and reduced-transparency accessibility CSS tokens hold', asy
   assert.ok(css.includes('--inj-target-size: 2.75rem'));
 });
 
-test('Chromium DOM accessibility invariants pass across all docs pages and example apps', async () => {
+test('real axe-core WCAG 2.1/2.2 A & AA audit passes with zero violations across all docs and examples (AUD-006)', async () => {
+  const axeSource = await readFile(path.join(ROOT, 'node_modules', 'axe-core', 'axe.min.js'), 'utf8');
   const browser = await launchBrowserSession();
+
   try {
     const pagesToAudit = [
       ...DOCS_PAGES.map((p) => `/docs/${p}`),
-      '/examples/basic-html/index.html',
-      '/examples/components/index.html',
-      '/examples/forms/index.html',
-      '/examples/dashboard/index.html',
+      ...EXAMPLE_PAGES,
     ];
 
     for (const urlPath of pagesToAudit) {
       await browser.page.goto(urlPath);
-      const report = await browser.page.evaluate(() => {
-        const htmlLang = document.documentElement.getAttribute('lang');
-        const h1Count = Array.from(document.querySelectorAll('h1')).filter(
-          (el) => !el.closest('.demo-type-stack, .demo-element')
-        ).length;
-        const hasMain = Boolean(document.querySelector('main'));
+      const violations = await browser.page.evaluate(async (src) => {
+        (0, eval)(src);
+        const result = await window.axe.run(document, {
+          runOnly: {
+            type: 'tag',
+            values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'],
+          },
+        });
+        return result.violations.map((v) => ({
+          id: v.id,
+          impact: v.impact,
+          help: v.help,
+          nodes: v.nodes.slice(0, 3).map((n) => n.html),
+        }));
+      }, axeSource);
 
-        // Heading level sequence check (no skipping more than +1 level, ignoring hidden dialogs/specimens)
-        const headings = Array.from(document.querySelectorAll('h1, h2, h3, h4, h5, h6'))
-          .filter((el) => !el.closest('dialog:not([open]), .demo-type-stack, .demo-element'))
-          .map((el) => Number(el.tagName[1]));
-        const headingSkips = [];
-        for (let i = 1; i < headings.length; i++) {
-          if (headings[i] - headings[i - 1] > 1) {
-            headingSkips.push(`h${headings[i - 1]}->h${headings[i]}`);
-          }
-        }
-
-        // Images must carry alt attributes
-        const missingAlt = Array.from(document.querySelectorAll('img')).filter(
-          (img) => !img.hasAttribute('alt')
-        ).length;
-
-        // Visible form controls must carry an accessible name (label, aria-label, or aria-labelledby)
-        const unlabeledInputs = [];
-        for (const el of document.querySelectorAll('input, select, textarea')) {
-          if (el.type === 'hidden' || el.closest('[hidden], dialog:not([open])')) continue;
-          const id = el.getAttribute('id');
-          const hasForLabel = id ? Boolean(document.querySelector(`label[for="${CSS.escape(id)}"]`)) : false;
-          const wrappedByLabel = Boolean(el.closest('label'));
-          const hasAria = Boolean(el.getAttribute('aria-label') || el.getAttribute('aria-labelledby'));
-          if (!hasForLabel && !wrappedByLabel && !hasAria) {
-            unlabeledInputs.push(el.tagName.toLowerCase() + (id ? `#${id}` : ''));
-          }
-        }
-
-        // Every aria-controls / aria-labelledby / aria-describedby ID reference must exist
-        const brokenAriaRefs = [];
-        for (const attr of ['aria-controls', 'aria-labelledby', 'aria-describedby']) {
-          for (const el of document.querySelectorAll(`[${attr}]`)) {
-            const ids = el.getAttribute(attr).trim().split(/\s+/);
-            for (const targetId of ids) {
-              if (!document.getElementById(targetId)) {
-                brokenAriaRefs.push(`${attr}="${targetId}"`);
-              }
-            }
-          }
-        }
-
-        // Accessible names on buttons and links
-        const emptyInteractive = [];
-        for (const el of document.querySelectorAll('button, a[href]')) {
-          if (el.closest('[hidden], dialog:not([open])')) continue;
-          const text = (el.textContent || '').trim();
-          const aria = el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.getAttribute('title');
-          const imgAlt = el.querySelector('img[alt]:not([alt=""])');
-          if (!text && !aria && !imgAlt) {
-            emptyInteractive.push(el.tagName.toLowerCase());
-          }
-        }
-
-        return {
-          htmlLang,
-          h1Count,
-          hasMain,
-          headingSkips,
-          missingAlt,
-          unlabeledInputs,
-          brokenAriaRefs,
-          emptyInteractive,
-        };
-      });
-
-      assert.ok(report.htmlLang, `${urlPath}: missing <html lang>`);
-      assert.equal(report.h1Count, 1, `${urlPath}: expected 1 <h1>, found ${report.h1Count}`);
-      assert.equal(report.hasMain, true, `${urlPath}: missing <main> landmark`);
-      assert.deepEqual(report.headingSkips, [], `${urlPath}: heading hierarchy skip`);
-      assert.equal(report.missingAlt, 0, `${urlPath}: <img> missing alt attribute`);
-      assert.deepEqual(report.unlabeledInputs, [], `${urlPath}: unlabeled inputs`);
-      assert.deepEqual(report.brokenAriaRefs, [], `${urlPath}: broken ARIA ID references`);
-      assert.deepEqual(report.emptyInteractive, [], `${urlPath}: buttons/links missing accessible name`);
+      assert.deepEqual(
+        violations,
+        [],
+        `axe-core found ${violations.length} violation(s) on ${urlPath}: ${JSON.stringify(violations)}`
+      );
     }
 
-    // Verify prefers-reduced-motion media feature disables helper animation durations in Chromium
+    // Verify prefers-reduced-motion clamps animated elements in live Chromium
     await browser.page.goto('/docs/animations.html');
     await browser.page.emulateMedia([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
     const duration = await browser.page.evaluate(() => {

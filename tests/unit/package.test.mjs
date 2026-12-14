@@ -3,9 +3,17 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { ROOT, REQUIRED_BUNDLES, read } from '../config/test.config.mjs';
 
-test('package.json defines prepack and all documented exports resolve', async () => {
+test('package.json defines prepack, Node >=22 engines, and valid exports (AUD-002)', async () => {
   const pkg = JSON.parse(await read('package.json'));
+  const lock = JSON.parse(await read('package-lock.json'));
+  const nvmrc = (await read('.nvmrc')).trim();
+
   assert.equal(pkg.scripts.prepack, 'npm run build');
+  assert.equal(pkg.engines?.node, '>=22');
+  assert.equal(lock.packages?.['']?.engines?.node, '>=22');
+  assert.equal(nvmrc, '22');
+  assert.ok(Number(process.versions.node.split('.')[0]) >= 22);
+  assert.equal(typeof globalThis.WebSocket, 'function');
 
   for (const [subpath, target] of Object.entries(pkg.exports)) {
     assert.ok(typeof target === 'string' && target.startsWith('./'), `Export ${subpath} invalid`);
